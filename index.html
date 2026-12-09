@@ -395,11 +395,10 @@ progress::-moz-progress-bar { background: var(--teal); }
 .branch-scope { max-width: 90ch; }
 .library-catalog li[data-purpose]::after { content: attr(data-purpose); color: var(--teal); display: block; font-size: .88rem; }
 @media (min-width: 950px) {
-  .library-controls { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); }
+  .library-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 506px) and (max-width: 949px) {
   .library-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .library-controls label:first-child { grid-column: 1 / -1; }
 }
 </style>
 </head>
@@ -500,7 +499,7 @@ progress::-moz-progress-bar { background: var(--teal); }
               <li data-kind="Tutorial" data-purpose="Foundations"><a href="https://docs.ros.org/en/jazzy/Tutorials.html">ROS 2 Jazzy step-by-step tutorials ↗</a><small>Open Robotics · Tutorial</small></li>
               <li data-kind="Docs" data-purpose="Advanced methods"><a href="https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Quality-of-Service-Settings.html">ROS 2 QoS policies and compatibility ↗</a><small>Open Robotics · Docs</small></li>
               <li data-kind="Tutorial" data-purpose="Measure &amp; benchmark"><a href="https://docs.ros.org/en/jazzy/Tutorials/Advanced/ROS2-Tracing-Trace-and-Analyze.html">ROS 2 tracing and latency analysis ↗</a><small>Open Robotics · Tutorial</small></li>
-              <li data-kind="Course" data-purpose="Foundations"><a href="https://missing.csail.mit.edu/">The Missing Semester ↗</a><small>MIT course materials · Course</small></li>
+              <li data-kind="Course" data-purpose="Foundations" data-source-type="university"><a href="https://missing.csail.mit.edu/">The Missing Semester ↗</a><small>MIT course materials · Course</small></li>
               <li data-kind="Tutorial" data-purpose="Build &amp; reproduce"><a href="https://cmake.org/cmake/help/latest/guide/tutorial/index.html">Modern CMake tutorial ↗</a><small>Kitware · Tutorial</small></li>
               <li data-kind="Docs" data-purpose="Technical reference"><a href="https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines">C++ Core Guidelines ↗</a><small>Standard C++ Foundation authors · Docs</small></li>
             </ul>
@@ -557,8 +556,8 @@ progress::-moz-progress-bar { background: var(--teal); }
             </div>
             <h3>Read and practice in this order</h3>
             <ul class="reading">
-              <li data-kind="Docs" data-purpose="Measure &amp; benchmark"><a href="https://docs.nvidia.com/deeplearning/tensorrt/latest/performance/best-practices.html">TensorRT benchmarking, optimization and profiling ↗</a><small>NVIDIA · use the installed version selector · Docs</small></li>
-              <li data-kind="Docs" data-purpose="Advanced methods"><a href="https://docs.nvidia.com/cuda/cuda-programming-guide/">CUDA Programming Guide ↗</a><small>NVIDIA · Docs</small></li>
+              <li data-kind="Docs" data-purpose="Measure &amp; benchmark" data-source-type="company"><a href="https://docs.nvidia.com/deeplearning/tensorrt/latest/performance/best-practices.html">TensorRT benchmarking, optimization and profiling ↗</a><small>NVIDIA · use the installed version selector · Docs</small></li>
+              <li data-kind="Docs" data-purpose="Advanced methods" data-source-type="company"><a href="https://docs.nvidia.com/cuda/cuda-programming-guide/">CUDA Programming Guide ↗</a><small>NVIDIA · Docs</small></li>
               <li data-kind="Docs" data-purpose="Measure &amp; benchmark"><a href="https://docs.nvidia.com/nsight-systems/UserGuide/index.html">Nsight Systems User Guide ↗</a><small>NVIDIA · Docs</small></li>
               <li data-kind="Tutorial" data-purpose="Build &amp; reproduce"><a href="https://docs.pytorch.org/tutorials/beginner/onnx/intro_onnx.html">Export a PyTorch model to ONNX ↗</a><small>PyTorch · Tutorial</small></li>
               <li data-kind="Tutorial" data-purpose="Foundations"><a href="https://github.com/opencv/opencv/tree/4.x/doc/py_tutorials">OpenCV Python tutorials ↗</a><small>OpenCV project · Tutorial</small></li>
@@ -587,7 +586,7 @@ progress::-moz-progress-bar { background: var(--teal); }
             </div>
             <h3>Read and practice in this order</h3>
             <ul class="reading">
-              <li data-kind="Book" data-purpose="Foundations"><a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/">Modern Robotics textbook and videos ↗</a><small>Northwestern · rigid motions and mobile robots · Book</small></li>
+              <li data-kind="Book" data-purpose="Foundations" data-source-type="university"><a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/">Modern Robotics textbook and videos ↗</a><small>Northwestern · rigid motions and mobile robots · Book</small></li>
               <li data-kind="Course" data-topics="estimation" data-purpose="Advanced methods"><a href="https://underactuated.mit.edu/state_estimation.html">State estimation notes ↗</a><small>MIT · Underactuated Robotics · Course</small></li>
               <li data-kind="Docs" data-purpose="Technical reference"><a href="https://github.com/ros-infrastructure/rep/blob/master/rep-0105.rst">REP 105 mobile robot frames ↗</a><small>ROS community specification · Docs</small></li>
               <li data-kind="Repository" data-purpose="Build &amp; reproduce"><a href="https://github.com/cra-ros-pkg/robot_localization">robot_localization source and setup ↗</a><small>ROS package maintainers · Repository</small></li>
@@ -710,7 +709,7 @@ progress::-moz-progress-bar { background: var(--teal); }
             <h3>Read and practice in this order</h3>
             <ul class="reading">
               <li data-kind="Docs" data-purpose="Build &amp; reproduce"><a href="https://docs.nvidia.com/jetson/archives/r36.4.4/DeveloperGuide/SD/FlashingSupport.html">Jetson flashing support ↗</a><small>NVIDIA · match the guide to your L4T release · Docs</small></li>
-              <li data-kind="Docs" data-purpose="Build &amp; reproduce"><a href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/index.html">NVIDIA Container Toolkit ↗</a><small>NVIDIA · Docs</small></li>
+              <li data-kind="Docs" data-purpose="Build &amp; reproduce" data-source-type="company"><a href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/index.html">NVIDIA Container Toolkit ↗</a><small>NVIDIA · Docs</small></li>
               <li data-kind="Docs" data-purpose="Build &amp; reproduce"><a href="https://docs.docker.com/build/building/best-practices/">Docker build best practices ↗</a><small>Docker · Docs</small></li>
               <li data-kind="Tutorial" data-purpose="Advanced methods"><a href="https://docs.ros.org/en/jazzy/Tutorials/Demos/Real-Time-Programming.html">ROS 2 real-time programming ↗</a><small>Open Robotics · Tutorial</small></li>
               <li data-kind="Docs" data-purpose="Technical reference"><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/freertos.html">ESP-IDF FreeRTOS ↗</a><small>Espressif · Docs</small></li>
@@ -844,7 +843,7 @@ progress::-moz-progress-bar { background: var(--teal); }
 
       <section class="section" id="library" aria-labelledby="library-title">
         <div class="section-head">
-          <div><h2 id="library-title">Source library</h2><p>Choose a branch and what you want to do. Foundations teach the first model. Advanced methods explain its assumptions. Build and benchmark sources help you reproduce a result and measure where it fails.</p></div>
+          <div><h2 id="library-title">Source library</h2><p>Start with free materials from MIT, Stanford, ETH Zürich and other universities. Use official company tutorials, documentation and case reports to see how those methods are implemented. The publisher filter works alongside branch, learning purpose and resource type.</p></div>
         </div>
         <div class="library-panel" hidden>
           <details class="collection-menu" open>
@@ -878,6 +877,13 @@ progress::-moz-progress-bar { background: var(--teal); }
             <p class="library-guide" id="source-guide" hidden></p>
             <p class="purpose-hint">Research papers and labs lead to original work. News and releases track changes. Recent applications are dated examples from 2025–26, with the setting and evidence identified in each note.</p>
             <div class="library-controls">
+              <label for="source-publisher">Publisher selection
+                <select id="source-publisher">
+                  <option value="">All publishers</option>
+                  <option value="university">Free university course materials</option>
+                  <option value="company">Official company resources</option>
+                </select>
+              </label>
               <label for="source-query"><span id="source-query-label">Search sources</span>
                 <input id="source-query" type="search" placeholder="Try TensorRT, MIT, AMCL or LeRobot">
               </label>
@@ -922,7 +928,7 @@ progress::-moz-progress-bar { background: var(--teal); }
             <summary>Programming &amp; tooling</summary>
             <p>Start with MIT’s Missing Semester and the Python tutorial. Build a small C++ program with CMake, then use GDB and a memory checker to investigate a failure.</p>
             <ul class="reading">
-              <li data-kind="Course" data-purpose="Foundations">
+              <li data-kind="Course" data-purpose="Foundations" data-source-type="university">
                 <a href="https://missing.csail.mit.edu/">The Missing Semester ↗</a>
                 <small>MIT CSAIL · Course</small>
                 <span class="source-note">Learn the shell, Git and tooling by working through the exercises.</span>
@@ -972,7 +978,7 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <small>Anthony Williams · Manning · Book</small>
                 <span class="source-note">Study shared state, synchronization and the memory model after mastering RAII. Commercial book.</span>
               </li>
-              <li data-kind="Docs" data-topics="deployment" data-purpose="Measure &amp; benchmark">
+              <li data-kind="Docs" data-topics="deployment" data-purpose="Measure &amp; benchmark" data-source-type="company">
                 <a href="https://google.github.io/googletest/primer.html">GoogleTest primer ↗</a>
                 <small>Google · Docs</small>
                 <span class="source-note">Test parsing, timing logic and state machines independently of hardware.</span>
@@ -1104,7 +1110,7 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <small>ros2 GitHub organization · Repository</small>
                 <span class="source-note">Study the middleware interface and how implementations fit underneath ROS.</span>
               </li>
-              <li data-kind="Course" data-purpose="Foundations">
+              <li data-kind="Course" data-purpose="Foundations" data-source-type="university">
                 <a href="https://rsl.ethz.ch/education-students/lectures/ros.html">Programming for Robotics</a>
                 <small>Robotic Systems Lab · ETH Zürich · Course</small>
                 <span class="source-note">Use the published exercises and check their ROS distribution before reusing them.</span>
@@ -1181,7 +1187,7 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <small>Docker · Docs</small>
                 <span class="source-note">Build a reproducible runtime with a pinned base and minimal device access.</span>
               </li>
-              <li data-kind="Docs" data-topics="jetson" data-purpose="Build &amp; reproduce">
+              <li data-kind="Docs" data-topics="jetson" data-purpose="Build &amp; reproduce" data-source-type="company">
                 <a href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/index.html">NVIDIA Container Toolkit ↗</a>
                 <small>NVIDIA · Docs</small>
                 <span class="source-note">Configure GPU-enabled containers for the target platform.</span>
@@ -1252,7 +1258,7 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <small>Ultralytics · Docs</small>
                 <span class="source-note">Use the detection and export guides. Check model and package licensing for client work.</span>
               </li>
-              <li data-kind="Course" data-topics="navigation" data-purpose="Advanced methods">
+              <li data-kind="Course" data-topics="navigation" data-purpose="Advanced methods" data-source-type="university">
                 <a href="https://sites.google.com/seas.upenn.edu/cis5800fall2023">Machine Perception (CIS 5800) ↗</a>
                 <small>University of Pennsylvania · Penn Engineering · Course</small>
                 <span class="source-note">Study projective geometry, camera pose and 3D reconstruction.</span>
@@ -1302,13 +1308,18 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <small>NVIDIA Research · CVPR 2024 · Research paper</small>
                 <span class="source-note">Study 6D pose estimation and tracking for novel objects. Compare the inputs needed in the model-based and model-free settings.</span>
               </li>
+              <li data-kind="Course" data-purpose="Advanced methods" data-source-type="university" data-topics="estimation">
+                <a href="https://web.stanford.edu/class/cs231a/syllabus.html">Computer Vision (CS231A) · Open course notes</a>
+                <small>Stanford University · Course</small>
+                <span class="source-note">Use the public notes on camera models and epipolar geometry before trying a two-view reconstruction.</span>
+              </li>
             </ul>
           </details>
           <details data-topic="jetson">
             <summary>Jetson &amp; GPU acceleration</summary>
             <p>Pick your JetPack version first. Learn to profile a small CUDA workload, then build a TensorRT engine and time the complete ROS perception pipeline.</p>
             <ul class="reading">
-              <li data-kind="Tutorial" data-purpose="Foundations">
+              <li data-kind="Tutorial" data-purpose="Foundations" data-source-type="company">
                 <a href="https://developer.nvidia.com/embedded/learn/tutorials">Jetson learning tutorials ↗</a>
                 <small>NVIDIA Developer · Tutorial</small>
                 <span class="source-note">Use a board-compatible setup guide, then try an embedded AI workload.</span>
@@ -1378,7 +1389,7 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <small>Qualcomm · Engineering hub</small>
                 <span class="source-note">Explore edge AI, embedded hardware and SDKs such as the RB5 platform.</span>
               </li>
-              <li data-kind="Engineering hub" data-topics="camera" data-purpose="Build &amp; reproduce">
+              <li data-kind="Engineering hub" data-topics="camera" data-purpose="Build &amp; reproduce" data-source-type="company">
                 <a href="https://docs.openvino.ai/">Intel OpenVINO ↗</a>
                 <small>Intel · Engineering hub</small>
                 <span class="source-note">Compare deployment and optimization on supported Intel hardware.</span>
@@ -1402,6 +1413,11 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <a href="https://www.jetson-ai-lab.com/projects/">Jetson AI Lab project catalog</a>
                 <small>NVIDIA Jetson AI Lab · Engineering hub</small>
                 <span class="source-note">Find a project compatible with your board and compare its model and runtime requirements.</span>
+              </li>
+              <li data-kind="Tutorial" data-purpose="Build &amp; reproduce" data-source-type="company">
+                <a href="https://www.intel.com/content/www/us/en/developer/tools/openvino-toolkit/get-started.html">Get Started with OpenVINO</a>
+                <small>Intel · Tutorial</small>
+                <span class="source-note">Set up inference on supported hardware. Compare latency using the same model, input size and batch size.</span>
               </li>
             </ul>
           </details>
@@ -1475,7 +1491,7 @@ progress::-moz-progress-bar { background: var(--teal); }
             <summary>Kinematics, dynamics &amp; control</summary>
             <p>Model a simple robot. Work through frames, Jacobians and dynamics, then compare one controller against a repeatable simulation.</p>
             <ul class="reading">
-              <li data-kind="Book" data-topics="arms geometry motion" data-purpose="Foundations">
+              <li data-kind="Book" data-topics="arms geometry motion" data-purpose="Foundations" data-source-type="university">
                 <a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/">Modern Robotics textbook and videos ↗</a>
                 <small>Kevin Lynch and Frank Park · Northwestern · Book</small>
                 <span class="source-note">Study rigid motion, kinematics, planning and mobile robot models.</span>
@@ -1485,7 +1501,7 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <small>Northwestern University · Coursera · Course</small>
                 <span class="source-note">Follow the lecture and exercise sequence for kinematics, planning and control.</span>
               </li>
-              <li data-kind="Course" data-topics="arms" data-purpose="Foundations">
+              <li data-kind="Course" data-topics="arms" data-purpose="Foundations" data-source-type="university">
                 <a href="https://ocw.mit.edu/courses/2-12-introduction-to-robotics-fall-2005/">Introduction to Robotics ↗</a>
                 <small>MIT OpenCourseWare · Course</small>
                 <span class="source-note">Use the lecture notes and assignments for manipulation, dynamics and control.</span>
@@ -1515,17 +1531,17 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <small>ros-controls maintainers · Repository</small>
                 <span class="source-note">Inspect controller manager, component APIs and hardware interfaces.</span>
               </li>
-              <li data-kind="Course" data-purpose="Foundations">
+              <li data-kind="Course" data-purpose="Foundations" data-source-type="university">
                 <a href="https://see.stanford.edu/Course/CS223A">Introduction to Robotics (CS223A)</a>
                 <small>Oussama Khatib · Stanford University · Course</small>
                 <span class="source-note">Use the lectures and course handouts for kinematics, dynamics and force control.</span>
               </li>
-              <li data-kind="Book" data-topics="locomotion motion" data-purpose="Advanced methods">
+              <li data-kind="Book" data-topics="locomotion motion" data-purpose="Advanced methods" data-source-type="university">
                 <a href="https://underactuated.mit.edu/">Underactuated Robotics</a>
                 <small>Russ Tedrake · MIT · Book</small>
                 <span class="source-note">Work through optimization-based control, stability and nonlinear robotic systems.</span>
               </li>
-              <li data-kind="Course" data-topics="locomotion" data-purpose="Advanced methods">
+              <li data-kind="Course" data-topics="locomotion" data-purpose="Advanced methods" data-source-type="university">
                 <a href="https://rsl.ethz.ch/education-students/lectures/robotdynamics.html">Robot Dynamics</a>
                 <small>Robotic Systems Lab · ETH Zürich · Course</small>
                 <span class="source-note">Use the notes to develop kinematics and dynamics models for articulated robots.</span>
@@ -1550,6 +1566,11 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <small>NTU Singapore · Research collection</small>
                 <span class="source-note">Study the research programme’s scope and find projects in advanced robotics.</span>
               </li>
+              <li data-kind="Course" data-purpose="Foundations" data-source-type="university" data-topics="locomotion">
+                <a href="https://ocw.mit.edu/courses/16-30-feedback-control-systems-fall-2010/">Feedback Control Systems (16.30)</a>
+                <small>MIT OpenCourseWare · Course</small>
+                <span class="source-note">Use the lecture notes and assignments to derive a feedback controller and measure step response and stability.</span>
+              </li>
             </ul>
           </details>
           <details data-topic="simulation">
@@ -1571,7 +1592,7 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <small>NVIDIA · Docs</small>
                 <span class="source-note">Use task environments for learning policies and study how observations, rewards and evaluation are defined.</span>
               </li>
-              <li data-kind="Docs" data-topics="locomotion control" data-purpose="Technical reference">
+              <li data-kind="Docs" data-topics="locomotion control" data-purpose="Technical reference" data-source-type="company">
                 <a href="https://mujoco.readthedocs.io/en/stable/overview.html">MuJoCo documentation</a>
                 <small>Google DeepMind and MuJoCo contributors · Docs</small>
                 <span class="source-note">Start with rigid bodies, joints, actuators and contacts for models of arms or legged robots.</span>
@@ -1605,6 +1626,11 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <a href="https://developer.nvidia.com/blog/train-a-quadruped-locomotion-policy-and-simulate-cloth-manipulation-with-nvidia-isaac-lab-and-newton">Newton and Isaac Lab workflow</a>
                 <small>NVIDIA Technical Blog · Engineering article</small>
                 <span class="source-note">Follow a practical physics and robot learning workflow and record the versions it uses.</span>
+              </li>
+              <li data-kind="Tutorial" data-purpose="Build &amp; reproduce" data-source-type="company">
+                <a href="https://docs.nvidia.com/learning/physical-ai/getting-started-with-isaac-sim/latest/index.html">Getting Started with Isaac Sim</a>
+                <small>NVIDIA · Tutorial</small>
+                <span class="source-note">Follow the modules to set up a robot and run a simulation. Check hardware requirements and record which Isaac Sim version you used.</span>
               </li>
             </ul>
           </details>
@@ -1790,10 +1816,10 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <small>University of Pennsylvania · Research collection</small>
                 <span class="source-note">Browse research in robot perception, autonomy, aerial robotics and manipulation.</span>
               </li>
-              <li data-kind="Course" data-topics="industry" data-purpose="Foundations">
-                <a href="https://academy.universal-robots.com/">Universal Robots Academy</a>
+              <li data-kind="Course" data-topics="industry" data-purpose="Foundations" data-source-type="company">
+                <a href="https://academy.universal-robots.com/free-e-learning/">Universal Robots Academy · Free e-learning</a>
                 <small>Universal Robots · Denmark · Course</small>
-                <span class="source-note">Find cobot training and check which modules and workcell exercises match your controller.</span>
+                <span class="source-note">Start with the free core modules and practice cobot setup and programming in the simulator. The academy may require a free account.</span>
               </li>
               <li data-kind="Repository" data-topics="ros industry" data-purpose="Build &amp; reproduce">
                 <a href="https://github.com/UniversalRobots/Universal_Robots_ROS2_Driver">Universal Robots ROS 2 driver</a>
@@ -1805,7 +1831,7 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <small>National University of Singapore · Research collection</small>
                 <span class="source-note">Find university research groups and follow their robotics projects and publications.</span>
               </li>
-              <li data-kind="Course" data-purpose="Advanced methods" data-topics="vla">
+              <li data-kind="Course" data-purpose="Advanced methods" data-topics="vla" data-source-type="university">
                 <a href="https://manipulation.csail.mit.edu/">Robotic Manipulation</a>
                 <small>MIT · Russ Tedrake · Course</small>
                 <span class="source-note">Use the pick-and-place exercises to establish a model-based baseline. Change object poses to see which assumptions the grasp depends on.</span>
@@ -1943,7 +1969,7 @@ progress::-moz-progress-bar { background: var(--teal); }
             <summary>Geometry &amp; probability</summary>
             <p>Start with coordinate frames and probability. Transform a noisy measurement into the world frame and explain which uncertainties propagate.</p>
             <ul class="reading">
-              <li data-kind="Book" data-purpose="Foundations" data-topics="navigation field">
+              <li data-kind="Book" data-purpose="Foundations" data-topics="navigation field" data-source-type="university">
                 <a href="https://www.roboticsbook.org/intro.html">Introduction to Robotics and Perception</a>
                 <small>Frank Dellaert and Seth Hutchinson · Book</small>
                 <span class="source-note">Work from the vacuum robot to the warehouse robot. Draw the states, measurements and actions before coding an estimator.</span>
@@ -2171,7 +2197,7 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <small>IEEE Spectrum · News feed</small>
                 <span class="source-note">Follow reported developments across robotics. For a result in your branch, open the underlying paper or operator report and check what was measured.</span>
               </li>
-              <li data-kind="Course" data-purpose="Advanced methods" data-topics="services">
+              <li data-kind="Course" data-purpose="Advanced methods" data-topics="services" data-source-type="university">
                 <a href="https://oceanai.mit.edu/2.680/pdfs/lab_class_06_multivehicle.pdf">Marine multi-vehicle operations lab</a>
                 <small>MIT Marine Autonomy Lab · Course</small>
                 <span class="source-note">Work through launch configurations for multiple simulated vehicles. Inspect how each vehicle keeps its own data distinct during a coordinated mission.</span>
@@ -2187,12 +2213,12 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <small>Mobile Industrial Robots · Engineering article</small>
                 <span class="source-note">September 2025 · Vendor account of hospital deployment. Trace how 37 robots share lifts and doors across four workflows. Identify which decisions require the fleet manager.</span>
               </li>
-              <li data-kind="Engineering article" data-purpose="Recent applications" data-topics="arms control locomotion">
+              <li data-kind="Engineering article" data-purpose="Recent applications" data-topics="arms control locomotion" data-source-type="company">
                 <a href="https://www.bmwgroup.com/en/news/general/2026/humanoid-robot-in-leipzig.html">Humanoid manipulation at BMW plants</a>
                 <small>BMW Group · Engineering article</small>
                 <span class="source-note">2026 operator report on a 2025 factory pilot. Examine how Figure 02 positioned sheet metal at Spartanburg and how the work cell constrained the task.</span>
               </li>
-              <li data-kind="Engineering article" data-purpose="Recent applications" data-topics="camera arms">
+              <li data-kind="Engineering article" data-purpose="Recent applications" data-topics="camera arms" data-source-type="company">
                 <a href="https://www.aboutamazon.com/news/operations/amazon-vulcan-robot-pick-stow-touch">Vulcan tactile warehouse handling</a>
                 <small>Amazon · Engineering article</small>
                 <span class="source-note">2025 · Warehouse operator report. Trace where vision selects an item and where force feedback governs contact during picking or stowing.</span>
@@ -2387,6 +2413,7 @@ progress::-moz-progress-bar { background: var(--teal); }
   const topicList = document.querySelector("#source-topics");
   const caseScope = document.querySelector("#case-source-scope");
   const purpose = document.querySelector("#source-purpose");
+  const publisherSelect = document.querySelector("#source-publisher");
   const purposes = [...purpose.options].map(option => option.value).filter(Boolean);
   const subjects = new Map(domainButtons.filter(button => button.dataset.domain).map(button => [
     button.dataset.domain,
@@ -2433,9 +2460,11 @@ progress::-moz-progress-bar { background: var(--teal); }
         link, publisher, kind: classification, purpose: item.dataset.purpose,
         note: item.querySelector(".source-note")?.textContent || "",
         topics: new Set(), cases: new Set(), stages: new Set(),
+        sourceType: "",
       });
     }
     const source = sources.get(key);
+    if (item.dataset.sourceType) source.sourceType = item.dataset.sourceType;
     sourceTopics.forEach(value => source.topics.add(value));
     sourceCases.forEach(value => source.cases.add(value));
     if (stage) source.stages.add(stage);
@@ -2464,7 +2493,7 @@ progress::-moz-progress-bar { background: var(--teal); }
   });
   document.querySelectorAll(".inline-links a").forEach(link => addSource(link, ["deployment"]));
 
-  const allSources = [...sources.values()];
+  const allSources = [...sources.values()].sort((a, b) => Number(Boolean(b.sourceType)) - Number(Boolean(a.sourceType)));
   const pageSize = 8;
   let subject = "";
   let topic = "";
@@ -2534,6 +2563,7 @@ progress::-moz-progress-bar { background: var(--teal); }
   function updateLibrary() {
     const terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
     const matches = allSources.filter(source => {
+      if (publisherSelect.value && source.sourceType !== publisherSelect.value) return false;
       if (purpose.value && source.purpose !== purpose.value) return false;
       if (kind.value && source.kind !== kind.value) return false;
       if (caseStudy && !source.cases.has(caseStudy)) return false;
@@ -2615,7 +2645,7 @@ progress::-moz-progress-bar { background: var(--teal); }
   const syncCategoryMenu = () => { menu.open = !compactLibrary.matches; };
   compactLibrary.addEventListener("change", syncCategoryMenu);
   syncCategoryMenu();
-  [kind, purpose].forEach(select => select.addEventListener("change", () => {
+  [kind, purpose, publisherSelect].forEach(select => select.addEventListener("change", () => {
     expanded = false;
     updateLibrary();
   }));
@@ -2634,6 +2664,7 @@ progress::-moz-progress-bar { background: var(--teal); }
       const target = link.dataset;
       kind.value = "";
       purpose.value = "";
+      publisherSelect.value = "";
       search.value = "";
       const subjectKey = target.libraryDomain || topicSubjects.get(target.libraryTopic) || cases.get(target.libraryCase)?.subject || "";
       selectSubject(subjectKey, target.libraryTopic, target.libraryCase);
