@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Build reproducible robotics projects and explore portfolios and system architectures.">
+<title>Portfolio Projects | Robotics Field Guide</title>
+<link rel="icon" href="robot-icon.png" type="image/png" sizes="64x64">
+<meta name="theme-color" content="#f3f7f8">
+<link rel="stylesheet" href="roadmap.css">
+<script src="navigation.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true"><span class="robot-head"><span class="robot-eyes"></span></span></span>
+      <span>Robotics Field Guide</span>
+    </a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="page-nav" aria-expanded="false" hidden>Menu</button>
+    <nav id="page-nav" aria-label="Main navigation">
+      <a href="./">Home</a>
+      <a href="learn.html">Learning paths</a>
+      <a href="sources.html">Source library</a>
+      <a href="robots.html">See robots</a>
+      <a href="projects.html" aria-current="page">Build projects</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap content-page" id="main">
+  <section class="section" id="portfolio" aria-labelledby="portfolio-title">
+    <div class="section-head">
+      <div><h1 id="portfolio-title">Build portfolio projects</h1><p>Match each profile claim to an artifact someone else can inspect and run.</p></div>
+    </div>
+    <nav class="page-jumps" aria-label="Project sections">
+    <a href="#examples">Project ideas</a>
+    <a href="#github-pages">GitHub Pages portfolios</a>
+    <a href="#architecture">Robot architecture</a>
+  </nav>
+    <div class="portfolio-list" id="examples">
+      <article class="project">
+        <p class="kicker">Stages 01–02 · Camera integration</p>
+        <h3>Sensor to ROS 2 on Orin</h3>
+        <p>Deliver a calibrated CSI stream, a versioned launch package and a capture stress test. Include a sensor/DT patch to demonstrate custom driver work.</p>
+        <small><b>Evidence</b> · Kernel logs, media graph, camera modes, test video and timestamp/drop results.</small>
+      </article>
+      <article class="project">
+        <p class="kicker">Stages 01–03, 08 · Edge perception</p>
+        <h3>TensorRT deployment and ROS 2 audit</h3>
+        <p>Optimize a real camera-to-detection workload. Isolate one latency or message-loss problem and show what changed in your trace.</p>
+        <small><b>Evidence</b> · Before/after p95 latency, FPS, drops and accuracy, plus a pinned build and clean-target install.</small>
+      </article>
+      <article class="project nav">
+        <p class="kicker">Stages 01, 04–05 · Mobile robotics</p>
+        <h3>Map, localize and navigate</h3>
+        <p>Run a repeatable waypoint course in Gazebo, then repeat on a real base when available. Explain one failed localization run and one planner or controller recovery.</p>
+        <small><b>Evidence</b> · Map, bags, localization error, completion rate, clearance and a demo labeled with its test environment.</small>
+      </article>
+      <article class="project vla">
+        <p class="kicker">Stages 06–07 · Robot learning</p>
+        <h3>Two-instruction pick-and-place</h3>
+        <p>Collect demonstrations and compare an ACT baseline against a VLA on held-out starts. Test whether changing only the instruction changes the selected action.</p>
+        <small><b>Evidence</b> · Dataset and policy cards, videos, successes and trials per task, latency, failure breakdown and stop behavior.</small>
+      </article>
+    </div>
+    <div class="reference-box plan">
+      <h3>A four-week starting plan</h3>
+      <ul>
+        <li><b>Week 1.</b> Build a C++ ROS 2 publisher/subscriber and use the graph and CLI to inspect it.</li>
+        <li><b>Week 2.</b> Record a bag and write a small timing report with queue depth, QoS and a CPU load experiment.</li>
+        <li><b>Week 3.</b> Choose a first branch. Use a USB camera for Jetson, a simulated differential-drive robot for navigation, or recorded demonstrations for robot learning.</li>
+        <li><b>Week 4.</b> Reproduce the branch lab from a clean workspace and publish a short write-up containing the versions, reproducible commands and one real failure you diagnosed.</li>
+      </ul>
+    </div>
+    <div class="reference-box plan">
+      <h3>From a working demo to a research result</h3>
+      <p>For localization, work through the <a href="https://gtsam.org/tutorials/intro.html">GTSAM pose-graph tutorial</a>. Add one loop closure and explain which poses moved. Then run an odometry baseline on a sequence from <a href="https://www.cvlibs.net/datasets/kitti/eval_odometry.php">KITTI</a>. Keep a second sequence untouched until you have chosen your settings.</p>
+      <p>Compare the baseline and your change on the held-out sequence using translation and rotation error. Share both trajectories, commands, settings and one failure. Then read <a href="https://www.jpl.nasa.gov/news/nasas-perseverance-now-autonomously-pinpoints-its-location-on-mars/">JPL’s Mars localization report</a> and identify which of your assumptions breaks when the reference map comes from orbit.</p>
+    </div>
+    <div class="reference-box plan" id="github-pages">
+      <h3>Robotics portfolios and projects on GitHub Pages</h3>
+      <p>Start with a build log, a research portfolio, or a dataset you can replay. Look for an architecture diagram, the commands you can run, and the measurements that support the result.</p>
+      <ul>
+        <li>Trace a differential-drive robot from the serial bridge to Nav2. <a href="https://ronishnadar.github.io/project7.html">OPEN-01 build log</a></li>
+        <li>See how a researcher connects papers about task and motion planning to runnable software. <a href="https://caelan.github.io/#software">Caelan Garrett’s software portfolio</a></li>
+        <li>Replay multi-robot ROS 2 bags with reference poses. <a href="https://dapengfeng.github.io/S3E/">S3E dataset</a></li>
+      </ul>
+      <p><a href="sources.html?collection=github-pages#library">Browse all GitHub Pages examples</a></p>
+    </div>
+    <p class="note">For the quoted profile, prioritize the camera and TensorRT projects on real hardware, then add the navigation and deployment evidence. Keep the “5+ years” line tied to your actual production experience. Add VLA to your profile once you have a reproducible policy evaluation.</p>
+  </section>
+
+  <section class="section" id="architecture" aria-labelledby="architecture-title">
+    <div class="section-head">
+      <div><h2 id="architecture-title">Robot system architecture</h2><p>Use the interfaces to decide which component to test first.</p></div>
+    </div>
+    <div class="reference-grid">
+      <article class="reference-box nav">
+        <h3>Mobile robot</h3>
+        <div class="contract" aria-label="Map to odometry to base link to sensors"><code>map</code> → <code>odom</code> → <code>base_link</code> → <code>sensors</code></div>
+        <ul>
+          <li><b>Odometry</b> tracks smooth local motion. Wheel/IMU fusion usually supplies <code>odom → base_link</code>.</li>
+          <li><b>Localization</b> estimates where the robot is on a map. AMCL on a saved map or SLAM during mapping supplies <code>map → odom</code>.</li>
+          <li><b>Navigation</b> turns a goal and current pose into motion. Nav2 plans paths, checks obstacles and produces velocity commands for the base controller.</li>
+        </ul>
+      </article>
+      <article class="reference-box vla">
+        <h3>Language-conditioned robot arm</h3>
+        <div class="contract" aria-label="Observations plus instruction to policy to controller"><code>image + state + text</code> → <code>policy</code> → <code>controller</code></div>
+        <ul>
+          <li>A VLA predicts actions or action chunks. The controller executes admissible commands and enforces limits.</li>
+          <li>Start by comparing a learned policy with teleoperation replay or ACT. Keep the evaluation scene and trial protocol consistent.</li>
+          <li>For a voice or text goal on a mobile robot, start at the task layer. Resolve a named destination to a validated pose, then send a Nav2 action goal.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+</main>
+<footer class="wrap footer"><span>Robotics Field Guide</span><a href="#top">Back to top</a></footer>
+</body>
+</html>

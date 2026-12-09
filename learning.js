@@ -1,0 +1,102 @@
+(() => {
+  const stages = [...document.querySelectorAll(".stage")];
+  const filters = [...document.querySelectorAll("[data-filter]")];
+  const sideLinks = [...document.querySelectorAll(".side-nav a")];
+  const visibleCount = document.querySelector("#visible-count");
+
+  function setTrack(track) {
+    filters.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.filter === track)));
+    let total = 0;
+    stages.forEach((stage, index) => {
+      const visible = track === "all" || stage.dataset.tracks.split(" ").includes(track);
+      stage.hidden = !visible;
+      sideLinks[index].hidden = !visible;
+      if (visible) total += 1;
+    });
+    visibleCount.textContent = `${total} of ${stages.length} stages`;
+  }
+
+  function revealStage(hash) {
+    const stage = stages.find(item => "#" + item.id === hash);
+    if (!stage) return;
+    if (stage.hidden) setTrack("all");
+    stage.open = true;
+    sideLinks.forEach(link => {
+      if (link.hash === hash) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
+  document.querySelector(".filters").hidden = false;
+  visibleCount.hidden = false;
+  filters.forEach(button => button.addEventListener("click", () => setTrack(button.dataset.filter)));
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener("click", () => {
+      revealStage(link.hash);
+    });
+  });
+  window.addEventListener("hashchange", () => revealStage(location.hash));
+  const requestedTrack = new URLSearchParams(location.search).get("track");
+  setTrack(filters.some(button => button.dataset.filter === requestedTrack) ? requestedTrack : "all");
+  revealStage(location.hash);
+  if (stages.some(stage => "#" + stage.id === location.hash)) {
+    requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
+  }
+
+  const storageKey = "robotics-roadmap-progress-v1";
+  const checkboxes = [...document.querySelectorAll("[data-stage]")];
+  let completed = new Set();
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+    if (Array.isArray(saved)) completed = new Set(saved);
+  } catch {
+    // The checklist still works for this page if storage is unavailable.
+  }
+
+  const progress = document.querySelector("#progress");
+  const progressLabel = document.querySelector("#progress-label");
+  const mobileProgress = document.querySelector("#mobile-progress");
+  function updateProgress() {
+    checkboxes.forEach(box => {
+      box.checked = completed.has(box.dataset.stage);
+      box.closest(".stage").dataset.completed = String(box.checked);
+    });
+    const count = checkboxes.filter(box => box.checked).length;
+    progress.value = count;
+    progress.textContent = `${count} of ${stages.length}`;
+    progressLabel.textContent = `${count} of ${stages.length} stages complete`;
+    mobileProgress.textContent = progressLabel.textContent;
+  }
+
+  checkboxes.forEach(box => {
+    box.closest("label").hidden = false;
+    box.addEventListener("change", () => {
+      if (box.checked) completed.add(box.dataset.stage);
+      else completed.delete(box.dataset.stage);
+      try {
+        localStorage.setItem(storageKey, JSON.stringify([...completed]));
+      } catch {
+        // Keep the in-memory completion state.
+      }
+      updateProgress();
+    });
+  });
+  document.querySelector(".progress-area").hidden = false;
+  mobileProgress.hidden = false;
+  updateProgress();
+
+  let printState;
+  window.addEventListener("beforeprint", () => {
+    printState = stages.map(stage => [stage.hidden, stage.open]);
+    stages.forEach(stage => {
+      stage.hidden = false;
+      stage.open = true;
+    });
+  });
+  window.addEventListener("afterprint", () => {
+    printState?.forEach(([hidden, open], i) => {
+      stages[i].hidden = hidden;
+      stages[i].open = open;
+    });
+  });
+})();
