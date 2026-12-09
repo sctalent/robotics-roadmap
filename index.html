@@ -402,6 +402,13 @@ progress::-moz-progress-bar { background: var(--teal); }
 }
 .github-pages-filter { display: flex; align-items: center; gap: .55rem; margin-top: 12px; }
 .github-pages-filter input { width: 1.05rem; height: 1.05rem; accent-color: var(--teal); }
+.showcase-heading { margin: 24px 0 10px; font-size: 1.18rem; }
+.showcase-grid h4 { margin: 0 0 8px; font-size: 1.06rem; }
+.showcase-grid p, .showcase-grid ul, .showcase-service ul { font-size: 1rem; line-height: 1.5; }
+.showcase-grid a, .showcase-service a { font-weight: 680; }
+.showcase-grid li span, .showcase-service li span { display: block; color: var(--muted); }
+.showcase-schedule li + li { margin-top: 9px; }
+.showcase-grid .showcase-note { margin: 12px 0 0; font-size: .88rem; }
 </style>
 </head>
 <body id="top">
@@ -783,7 +790,7 @@ progress::-moz-progress-bar { background: var(--teal); }
 
   <section class="section" id="in-practice" aria-labelledby="practice-title">
     <div class="section-head">
-      <div><h2 id="practice-title">Robotics in practice</h2><p>Replay a drive, bring up a sensor, or evaluate a robotics model.</p></div>
+      <div><h2 id="practice-title">Robotics in practice</h2><p>Replay a drive, bring up a sensor, or evaluate a robotics model. <a href="#see-robots">See robots online and in person</a>.</p></div>
     </div>
     <div class="case-grid">
       <article class="case-card case-openpilot" id="openpilot">
@@ -840,6 +847,86 @@ progress::-moz-progress-bar { background: var(--teal); }
           </div>
         </div>
       </article>
+    </div>
+  </section>
+
+  <section class="section" id="see-robots" aria-labelledby="see-robots-title">
+    <div class="section-head">
+      <div>
+        <h2 id="see-robots-title">See robots in action</h2>
+        <p>Explore four kinds of robots through engineering write-ups, demonstrations, exhibitions and live services.</p>
+      </div>
+    </div>
+
+    <h3 class="showcase-heading">Explore online</h3>
+    <div class="reference-grid showcase-grid">
+      <article class="reference-box">
+        <h4>Self-driving cars &amp; drones</h4>
+        <p>Compare the stages of each mission. A self-driving car interprets a changing road scene. A delivery drone must also place a package at a suitable drop point.</p>
+        <ul>
+          <li><a href="https://waymo.com/blog/2026/02/the-waymo-world-model-a-new-frontier-for-autonomous-driving-simulation/">Waymo · Driving simulation research</a> <span>See how the team generates scenarios for testing.</span></li>
+          <li><a href="https://go.zipline.com/technology">Zipline · Delivery system</a> <span>Follow the handoff from aircraft to delivery point.</span></li>
+        </ul>
+      </article>
+      <article class="reference-box">
+        <h4>Industrial &amp; warehouse robots</h4>
+        <p>Follow one item through the warehouse. Look for how the system detects a bad grasp, a blocked route or a failed handoff.</p>
+        <ul>
+          <li><a href="https://www.aboutamazon.com/news/operations/amazon-vulcan-robot-pick-stow-touch">Amazon · Vulcan picking and stowing</a> <span>Trace how vision and force feedback contribute to the task.</span></li>
+          <li><a href="https://www.ocadogroup.com/about-us/our-technology">Ocado · Fulfillment technology</a> <span>See how grid robots move inventory to picking stations.</span></li>
+        </ul>
+      </article>
+      <article class="reference-box">
+        <h4>Humanoids &amp; quadrupeds</h4>
+        <p>Read the task and deployment details before comparing demonstrations. Check what the operator sets up and how the robot responds to a failed attempt.</p>
+        <ul>
+          <li><a href="https://bostondynamics.com/blog/atlas-evolution-from-research-robot-to-industrial-humanoid/">Boston Dynamics · Atlas engineering</a> <span>Follow the design changes from research platform to industrial humanoid.</span></li>
+          <li><a href="https://bostondynamics.com/products/spot/">Boston Dynamics · Spot inspection</a> <span>Compare legged access and sensor payloads for inspection tasks.</span></li>
+          <li><a href="https://www.bmwgroup.com/en/news/general/2026/humanoid-robot-in-leipzig.html">BMW · Factory pilots</a> <span>Read the operator’s account of the sheet-metal handling task and work cell.</span></li>
+        </ul>
+      </article>
+      <article class="reference-box">
+        <h4>Home &amp; companion robots</h4>
+        <p>Check which objects, surfaces and room conditions the product supports. For companion robots, notice what cues the interaction depends on.</p>
+        <ul>
+          <li><a href="https://global.roborock.com/pages/roborock-saros-z70">Roborock · Vacuum with a pick-up arm</a> <span>Check the supported object types and grasp limits.</span></li>
+          <li><a href="https://us.aibo.com/">Sony · aibo</a> <span>Look at how the robot uses its head, eyes and body to signal intent.</span></li>
+        </ul>
+      </article>
+    </div>
+
+    <h3 class="showcase-heading">Visit an event or museum</h3>
+    <div class="reference-grid showcase-grid">
+      <article class="reference-box">
+        <h4>2027 events</h4>
+        <ul class="showcase-schedule">
+          <li><a href="https://www.ces.tech/plan-your-visit/dates-and-hours/">CES</a> <span>Las Vegas · 6–9 January · Consumer robotics</span></li>
+          <li><a href="https://sxsw.com/2026/south-by-southwest-2027-dates-announced/">SXSW</a> <span>Austin · 15–21 March · Check the Innovation program for robotics sessions</span></li>
+          <li><a href="https://www.hannover.de/Wirtschaft-Wissenschaft/Messen-Kongresse/Top-Messen/Hannover-Messe-2027">Hannover Messe</a> <span>Hannover · 5–8 April · Industrial automation</span></li>
+          <li><a href="https://www.automateshow.com/attend">Automate</a> <span>Las Vegas · 10–13 May · Robot arms, vision and integration</span></li>
+          <li><a href="https://www.roboticssummit.com/schedule-at-a-glance/">Robotics Summit &amp; Expo</a> <span>Boston · 2–3 June · Robotics systems and components</span></li>
+          <li><a href="https://www.openrobotics.org/blog/2026/10/6/roscon-global-2026-a-record-breaking-event">ROSCon Global</a> <span>Kraków · 12–14 October · ROS software and developer talks</span></li>
+          <li><a href="https://ifr.org/event/irex-2027">International Robot Exhibition (iREX)</a> <span>Tokyo · 1–4 December · Industrial and service robots</span></li>
+        </ul>
+        <p class="showcase-note">Dates checked 9 December 2026. Check the program and entry rules before booking.</p>
+      </article>
+      <article class="reference-box">
+        <h4>Museum exhibitions</h4>
+        <ul class="showcase-schedule">
+          <li><a href="https://www.deutsches-museum.de/en/museum-island/exhibitions/robotics">Deutsches Museum · Robotics</a> <span>Munich · Explore industrial robotics and check the museum’s schedule for demonstrations.</span></li>
+          <li><a href="https://www.miraikan.jst.go.jp/en/exhibitions/future/hellorobots/">Miraikan · Hello! Robots</a> <span>Tokyo · Explore robots designed to interact with people.</span></li>
+        </ul>
+      </article>
+    </div>
+
+    <h3 class="showcase-heading">Find robots in everyday use</h3>
+    <div class="reference-box showcase-service">
+      <ul class="showcase-schedule">
+        <li><a href="https://waymo.com/rides/">Waymo robotaxis</a> <span>Check the ride map for your pickup and destination. Some cities have limited or early access.</span></li>
+        <li><a href="https://www.starship.xyz/">Starship sidewalk delivery</a> <span>Check whether your campus or local retailer offers delivery. Look for how the robot handles a crowded walkway.</span></li>
+        <li><a href="https://wing.com/">Wing</a> and <a href="https://www.zipline.com/">Zipline drone delivery</a> <span>Check your address, participating merchants and delivery hours.</span></li>
+        <li><a href="https://www.changiairport.com/en/corporate/our-media-hub/publications/changi-journeys/2025/robotic-middleware-framework.html">Changi Airport cleaning robots</a> <span>Read how a public venue coordinates its cleaning fleet. Airport operations determine when and where robots are visible.</span></li>
+      </ul>
     </div>
   </section>
 
