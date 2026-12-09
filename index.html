@@ -400,6 +400,8 @@ progress::-moz-progress-bar { background: var(--teal); }
 @media (min-width: 506px) and (max-width: 949px) {
   .library-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+.github-pages-filter { display: flex; align-items: center; gap: .55rem; margin-top: 12px; }
+.github-pages-filter input { width: 1.05rem; height: 1.05rem; accent-color: var(--teal); }
 </style>
 </head>
 <body id="top">
@@ -918,6 +920,7 @@ progress::-moz-progress-bar { background: var(--teal); }
                 </select>
               </label>
             </div>
+            <label class="github-pages-filter"><input type="checkbox" id="source-github-pages"> GitHub Pages portfolios and projects</label>
             <p class="library-count" id="source-count" role="status"></p>
             <div id="source-list"></div>
             <button class="small-button" id="more-sources" type="button" aria-controls="source-list">Show all matching sources</button>
@@ -1485,6 +1488,11 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <small>OpenLoong project · China · Repository</small>
                 <span class="source-note">Inspect published humanoid design files and identify the mechanical and electrical interfaces.</span>
               </li>
+              <li data-kind="Engineering article" data-purpose="Build &amp; reproduce" data-topics="ros navigation production" data-github-pages>
+                <a href="https://ronishnadar.github.io/project7.html">OPEN-01 differential-drive robot</a>
+                <small>Ronish Nadar · Engineering portfolio · Engineering article</small>
+                <span class="source-note">Follow the project’s ROS 2 node graph from the serial bridge to localization and Nav2. Use its hardware bring-up checklist to structure your own build log.</span>
+              </li>
             </ul>
           </details>
           <details data-topic="control">
@@ -1632,6 +1640,11 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <small>NVIDIA · Tutorial</small>
                 <span class="source-note">Follow the modules to set up a robot and run a simulation. Check hardware requirements and record which Isaac Sim version you used.</span>
               </li>
+              <li data-kind="Research collection" data-purpose="Research papers &amp; labs" data-topics="locomotion vla" data-github-pages>
+                <a href="https://mayankm96.github.io/">Mayank Mittal’s robotics portfolio</a>
+                <small>Mayank Mittal · Research portfolio · Research collection</small>
+                <span class="source-note">Follow the Isaac Lab paper and code, then inspect an example for training and deploying a learned policy. Record which settings belong to simulation and which belong to the controller.</span>
+              </li>
             </ul>
           </details>
           <details data-topic="navigation">
@@ -1687,6 +1700,11 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <a href="https://www.sevensense.ai/our-technology">Visual SLAM technology overview</a>
                 <small>Sevensense · Switzerland · Engineering article</small>
                 <span class="source-note">Read how multi-camera localization is used for mobile robots and identify what you would measure in an independent test.</span>
+              </li>
+              <li data-kind="Engineering article" data-purpose="Build &amp; reproduce" data-topics="ros motion" data-github-pages>
+                <a href="https://pricolon.github.io/mobile-robotics-frontier-exploration/report/report.html">Autonomous frontier exploration project report</a>
+                <small>Arizona State University · RAS 598 project team · Engineering article</small>
+                <span class="source-note">Use the report as a portfolio example. Trace how the exploration node chooses a goal and document what happens when the robot cannot reach it.</span>
               </li>
             </ul>
           </details>
@@ -1836,6 +1854,16 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <small>MIT · Russ Tedrake · Course</small>
                 <span class="source-note">Use the pick-and-place exercises to establish a model-based baseline. Change object poses to see which assumptions the grasp depends on.</span>
               </li>
+              <li data-kind="Research collection" data-purpose="Build &amp; reproduce" data-topics="vla interaction navigation" data-github-pages>
+                <a href="https://mobile-aloha.github.io/index.html">Mobile ALOHA</a>
+                <small>Zipeng Fu, Tony Zhao and Chelsea Finn · CoRL 2024 · Research collection</small>
+                <span class="source-note">Inspect the teleoperation design, public demonstrations and hardware files. Compare the evaluation with and without training on static demonstrations.</span>
+              </li>
+              <li data-kind="Research collection" data-purpose="Build &amp; reproduce" data-topics="interaction camera vla" data-github-pages>
+                <a href="https://umi-gripper.github.io/">Universal Manipulation Interface (UMI)</a>
+                <small>Cheng Chi and coauthors · RSS 2024 · Research collection</small>
+                <span class="source-note">Follow the design and code links for collecting demonstrations with a handheld gripper. Note how the system aligns observations and actions before training.</span>
+              </li>
             </ul>
           </details>
           <details data-topic="vla">
@@ -1906,6 +1934,11 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <a href="https://www.pi.website/blog/pi05">π0.5 in unfamiliar homes</a>
                 <small>Physical Intelligence · Research paper</small>
                 <span class="source-note">April 2025 · Research demonstration. Read the held-out-home evaluation and check how the authors score progress on long household tasks.</span>
+              </li>
+              <li data-kind="Research collection" data-purpose="Research papers &amp; labs" data-topics="arms soft camera" data-github-pages>
+                <a href="https://shurans.github.io/">Shuran Song’s robotics portfolio</a>
+                <small>Shuran Song · Stanford REAL Lab · Research collection</small>
+                <span class="source-note">Pick one manipulation project with code and read its evaluation split. Record how it controls for objects or environments seen during training.</span>
               </li>
             </ul>
           </details>
@@ -2005,6 +2038,11 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <small>GTSAM · Docs</small>
                 <span class="source-note">Look up the pose and noise-model conventions for a factor before comparing the optimizer with your own implementation.</span>
               </li>
+              <li data-kind="Dataset" data-purpose="Measure &amp; benchmark" data-topics="camera navigation" data-github-pages>
+                <a href="https://lifelong-robotic-vision.github.io/dataset/scene">OpenLORIS-Scene</a>
+                <small>OpenLORIS research team · Dataset</small>
+                <span class="source-note">Compare localization across visits to the same indoor scene. Break down failures by lighting changes, moving people and rearranged objects.</span>
+              </li>
             </ul>
           </details>
           <details data-topic="motion">
@@ -2031,6 +2069,11 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <small>MIT CSAIL · Research collection</small>
                 <span class="source-note">Trace how an infeasible grasp can invalidate a high-level task sequence. Identify the information the motion planner must return.</span>
               </li>
+              <li data-kind="Research collection" data-purpose="Research papers &amp; labs" data-topics="arms fleets" data-github-pages>
+                <a href="https://caelan.github.io/#software">Caelan Garrett’s planning portfolio</a>
+                <small>Caelan Garrett · Research portfolio · Research collection</small>
+                <span class="source-note">Compare PDDLStream with a standalone motion planner. Use the linked software to see how a symbolic action calls a geometric sampler.</span>
+              </li>
             </ul>
           </details>
           <details data-topic="locomotion">
@@ -2041,6 +2084,16 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <a href="https://grandtour.leggedrobotics.com/">GrandTour legged robotics dataset</a>
                 <small>ETH Zürich Robotic Systems Lab · Dataset</small>
                 <span class="source-note">Compare localization error on two environments recorded with the same quadruped. Inspect timestamps, calibration and reference trajectories. Dataset access requires registration.</span>
+              </li>
+              <li data-kind="Research collection" data-purpose="Build &amp; reproduce" data-topics="hardware-engineering simulation arms" data-github-pages>
+                <a href="https://toddlerbot.github.io/">ToddlerBot</a>
+                <small>Stanford research team · CoRL 2025 · Research collection</small>
+                <span class="source-note">Open the hardware and code. Use the simulator descriptions to trace a joint from its physical actuator to the policy’s action interface.</span>
+              </li>
+              <li data-kind="Repository" data-purpose="Build &amp; reproduce" data-topics="simulation vla" data-github-pages>
+                <a href="https://leggedrobotics.github.io/legged_gym/">Legged Gym</a>
+                <small>ETH Zürich Robotic Systems Lab · Repository</small>
+                <span class="source-note">Inspect the terrain curriculum and domain randomization settings. Compare simulated performance with and without changes to friction.</span>
               </li>
             </ul>
           </details>
@@ -2140,6 +2193,11 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <small>Francesco Bullo, Jorge Cortés and Sonia Martínez · Book</small>
                 <span class="source-note">Draw a three-robot network and identify what each robot can learn from its neighbors during one communication round.</span>
               </li>
+              <li data-kind="Dataset" data-purpose="Measure &amp; benchmark" data-topics="estimation navigation ros" data-github-pages>
+                <a href="https://dapengfeng.github.io/S3E/">S3E collaborative SLAM dataset</a>
+                <small>S3E authors · Dataset</small>
+                <span class="source-note">Use the ROS 2 bags and ground-truth poses to compare single-robot and collaborative estimation. Inspect what each robot can observe on its own.</span>
+              </li>
             </ul>
           </details>
           <details data-topic="assurance">
@@ -2201,6 +2259,11 @@ progress::-moz-progress-bar { background: var(--teal); }
                 <a href="https://oceanai.mit.edu/2.680/pdfs/lab_class_06_multivehicle.pdf">Marine multi-vehicle operations lab</a>
                 <small>MIT Marine Autonomy Lab · Course</small>
                 <span class="source-note">Work through launch configurations for multiple simulated vehicles. Inspect how each vehicle keeps its own data distinct during a coordinated mission.</span>
+              </li>
+              <li data-kind="Research collection" data-purpose="Research papers &amp; labs" data-topics="arms vla" data-github-pages>
+                <a href="https://umi-under-water.github.io/">UMI-Underwater</a>
+                <small>Stanford research team · RSS 2026 · Research collection</small>
+                <span class="source-note">Read the paper and code. Identify what the capture setup must reproduce for a learned manipulation policy to transfer underwater.</span>
               </li>
             </ul>
           </details>
@@ -2302,6 +2365,16 @@ progress::-moz-progress-bar { background: var(--teal); }
           <h3>From a working demo to a research result</h3>
           <p>For localization, work through the <a href="https://gtsam.org/tutorials/intro.html">GTSAM pose-graph tutorial</a>. Add one loop closure and explain which poses moved. Then run an odometry baseline on a sequence from <a href="https://www.cvlibs.net/datasets/kitti/eval_odometry.php">KITTI</a>. Keep a second sequence untouched until you have chosen your settings.</p>
           <p>Compare the baseline and your change on the held-out sequence using translation and rotation error. Share both trajectories, commands, settings and one failure. Then read <a href="https://www.jpl.nasa.gov/news/nasas-perseverance-now-autonomously-pinpoints-its-location-on-mars/">JPL’s Mars localization report</a> and identify which of your assumptions breaks when the reference map comes from orbit.</p>
+        </div>
+        <div class="reference-box plan" id="github-pages">
+          <h3>Robotics portfolios and projects on GitHub Pages</h3>
+          <p>Start with a build log, a research portfolio, or a dataset you can replay. Look for an architecture diagram, the commands you can run, and the measurements that support the result.</p>
+          <ul>
+            <li>Trace a differential-drive robot from the serial bridge to Nav2. <a href="https://ronishnadar.github.io/project7.html">OPEN-01 build log</a></li>
+            <li>See how a researcher connects papers about task and motion planning to runnable software. <a href="https://caelan.github.io/#software">Caelan Garrett’s software portfolio</a></li>
+            <li>Replay multi-robot ROS 2 bags with reference poses. <a href="https://dapengfeng.github.io/S3E/">S3E dataset</a></li>
+          </ul>
+          <p><a href="#library" data-library-github-pages>Browse all GitHub Pages examples</a></p>
         </div>
         <p class="note">For the quoted profile, prioritize the camera and TensorRT projects on real hardware, then add the navigation and deployment evidence. Keep the “5+ years” line tied to your actual production experience. Add VLA to your profile once you have a reproducible policy evaluation.</p>
       </section>
@@ -2414,6 +2487,7 @@ progress::-moz-progress-bar { background: var(--teal); }
   const caseScope = document.querySelector("#case-source-scope");
   const purpose = document.querySelector("#source-purpose");
   const publisherSelect = document.querySelector("#source-publisher");
+  const githubPages = document.querySelector("#source-github-pages");
   const purposes = [...purpose.options].map(option => option.value).filter(Boolean);
   const subjects = new Map(domainButtons.filter(button => button.dataset.domain).map(button => [
     button.dataset.domain,
@@ -2460,11 +2534,12 @@ progress::-moz-progress-bar { background: var(--teal); }
         link, publisher, kind: classification, purpose: item.dataset.purpose,
         note: item.querySelector(".source-note")?.textContent || "",
         topics: new Set(), cases: new Set(), stages: new Set(),
-        sourceType: "",
+        sourceType: "", githubPages: false,
       });
     }
     const source = sources.get(key);
     if (item.dataset.sourceType) source.sourceType = item.dataset.sourceType;
+    if (item.hasAttribute("data-github-pages")) source.githubPages = true;
     sourceTopics.forEach(value => source.topics.add(value));
     sourceCases.forEach(value => source.cases.add(value));
     if (stage) source.stages.add(stage);
@@ -2563,6 +2638,7 @@ progress::-moz-progress-bar { background: var(--teal); }
   function updateLibrary() {
     const terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
     const matches = allSources.filter(source => {
+      if (githubPages.checked && !source.githubPages) return false;
       if (publisherSelect.value && source.sourceType !== publisherSelect.value) return false;
       if (purpose.value && source.purpose !== purpose.value) return false;
       if (kind.value && source.kind !== kind.value) return false;
@@ -2645,7 +2721,7 @@ progress::-moz-progress-bar { background: var(--teal); }
   const syncCategoryMenu = () => { menu.open = !compactLibrary.matches; };
   compactLibrary.addEventListener("change", syncCategoryMenu);
   syncCategoryMenu();
-  [kind, purpose, publisherSelect].forEach(select => select.addEventListener("change", () => {
+  [kind, purpose, publisherSelect, githubPages].forEach(select => select.addEventListener("change", () => {
     expanded = false;
     updateLibrary();
   }));
@@ -2659,12 +2735,13 @@ progress::-moz-progress-bar { background: var(--teal); }
     selectSubject(subject);
     topicList.querySelector("button")?.focus({preventScroll: true});
   });
-  document.querySelectorAll("[data-library-domain], [data-library-topic], [data-library-case]").forEach(link => {
+  document.querySelectorAll("[data-library-domain], [data-library-topic], [data-library-case], [data-library-github-pages]").forEach(link => {
     link.addEventListener("click", () => {
       const target = link.dataset;
       kind.value = "";
       purpose.value = "";
       publisherSelect.value = "";
+      githubPages.checked = link.hasAttribute("data-library-github-pages");
       search.value = "";
       const subjectKey = target.libraryDomain || topicSubjects.get(target.libraryTopic) || cases.get(target.libraryCase)?.subject || "";
       selectSubject(subjectKey, target.libraryTopic, target.libraryCase);
