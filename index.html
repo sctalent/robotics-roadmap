@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="A practical learning roadmap for building Jetson and ROS 2 robots, from camera drivers and TensorRT to mobile navigation and vision-language-action models.">
 <title>Robotics Engineering Roadmap</title>
+<link rel="icon" href="robot-icon.png" type="image/png" sizes="64x64">
+<meta name="theme-color" content="#f3f7f8">
 <style>
 :root {
   color-scheme: light;
@@ -38,12 +40,11 @@ p:last-child, ul:last-child { margin-bottom: 0; }
 .skip { position: fixed; top: 8px; left: 12px; z-index: 9; padding: 10px 14px; background: white; transform: translateY(-150%); }
 .skip:focus { transform: translateY(0); }
 .site-header { position: sticky; top: 0; z-index: 5; background: #fff; border-bottom: 1px solid var(--line); }
-.header-inner { min-height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+
 .brand { color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 10px; font-weight: 760; letter-spacing: -.025em; }
-.brand-mark { display: grid; width: 31px; height: 31px; place-items: center; background: var(--deep); color: var(--mint); border-radius: 8px; font: 700 17px/1 var(--mono); }
-.header-inner nav { display: flex; gap: clamp(13px, 3vw, 35px); }
-.header-inner nav a { color: var(--ink); text-decoration: none; font-size: .97rem; font-weight: 720; white-space: nowrap; }
-.header-inner nav a:hover, .side-nav a:hover { color: var(--teal); text-decoration: underline; }
+
+
+.side-nav a:hover { color: var(--teal); text-decoration: underline; }
 .hero { margin-top: 28px; background: var(--deep); color: white; border-radius: 22px; display: grid; grid-template-columns: 1.08fr .92fr; isolation: isolate; position: relative; overflow: hidden; min-height: 396px; }
 .hero-copy { padding: clamp(32px, 5vw, 68px); align-self: center; z-index: 1; }
 .kicker { font: 700 .73rem/1.4 var(--mono); letter-spacing: .13em; text-transform: uppercase; margin-bottom: 15px; color: var(--teal); }
@@ -58,13 +59,8 @@ p:last-child, ul:last-child { margin-bottom: 0; }
 .cta-primary:hover { background: #c3f9e8; }
 .cta-secondary { border-color: #526677; color: white; }
 .cta-secondary:hover { background: #20394b; }
-.route-map { display: grid; grid-template-columns: 1.04fr 1fr 1fr 1fr; gap: 0; margin: 20px 0 52px; background: white; border: 1px solid var(--line); border-radius: 13px; overflow: hidden; }
-.route-map a { text-decoration: none; padding: 17px 18px 19px; color: var(--ink); min-width: 0; border-top: 3px solid var(--route, var(--teal)); }
-.route-map a + a { border-left: 1px solid var(--line); }
-.route-map a:hover { background: #f7fbfc; }
-.route-map strong { display: block; font-size: 1.08rem; line-height: 1.3; letter-spacing: -.02em; }
-.route-map span { color: var(--muted); font-size: .78rem; display: block; margin-top: 2px; }
-.route-map small { display: block; color: var(--route, var(--teal)); font: 760 .82rem/1.35 var(--display); margin-bottom: 6px; }
+
+
 .workspace { display: grid; grid-template-columns: 228px minmax(0, 1fr); gap: 38px; align-items: start; }
 .side { position: sticky; top: 90px; font-size: .84rem; }
 .side-panel { background: #fff; border: 1px solid var(--line); border-radius: 13px; overflow: hidden; padding: 19px 15px 15px; }
@@ -157,34 +153,28 @@ progress::-moz-progress-bar { background: var(--teal); }
 @media (max-width: 980px) {
   .wrap { width: calc(100% - 44px); }
   .workspace { grid-template-columns: 192px minmax(0,1fr); gap: 21px; }
-  .route-map a { padding-inline: 13px; }
+
 }
 @media (max-width: 760px) {
   .wrap { width: calc(100% - 32px); }
-  .header-inner { min-height: 58px; }
+
   .side { display: none; }
   #mobile-progress { display: block; margin: 0 0 8px; font-size: .79rem; color: var(--muted); }
   .workspace { display: block; }
   .hero { margin-top: 17px; min-height: 360px; }
   .hero-copy { padding: 28px; }
-  .route-map { margin-bottom: 37px; grid-template-columns: repeat(2, minmax(0,1fr)); }
-  .route-map a:nth-child(3) { border-left: 0; }
+
 }
 @media (max-width: 505px) {
   html { scroll-padding-top: 100px; }
-  .header-inner { flex-wrap: wrap; gap: 5px 12px; padding-block: 8px; }
-  .header-inner nav { gap: 15px; }
-  .header-inner nav a { font-size: .875rem; }
+
   .hero { grid-template-columns: 1fr; }
   .hero-copy { padding: 27px 22px 20px; }
   .hero h1 { font-size: clamp(2.55rem, 11vw, 3.5rem); }
   .hero-art { min-height: 175px; background-position: 50% 56%; }
   .hero-art::after { background: linear-gradient(180deg, var(--deep), transparent 26%); }
   .hero-actions { margin-top: 18px; }
-  .route-map a { padding: 11px; }
-  .route-map strong { font-size: .98rem; }
-  .route-map small { font-size: .78rem; }
-  .route-map span { font-size: .72rem; }
+
   .section-head { align-items: start; }
   .section-head h2 { font-size: 1.78rem; }
   .stage summary { grid-template-columns: 36px minmax(0,1fr) 12px; gap: 8px; padding: 11px 12px; }
@@ -217,17 +207,14 @@ progress::-moz-progress-bar { background: var(--teal); }
   --teal: #08745f;
   --width: 1190px;
 }
-.header-inner { min-height: 63px; }
-.header-inner nav a { padding-block: 12px; }
+
 .hero { grid-template-columns: 1.16fr .84fr; min-height: 325px; margin-top: 23px; }
 .hero-copy { padding: clamp(30px, 4vw, 53px); }
 .hero h1 { font-size: clamp(2.6rem, 4.4vw, 3.62rem); letter-spacing: -.06em; margin-bottom: 16px; }
 .hero-copy > p:not(.kicker) { max-width: 52ch; }
 .hero-actions { margin-top: 21px; }
 .hero-art { background-position: 52% 52%; }
-.route-map { margin-bottom: 38px; }
-.route-map a { padding-block: 13px 15px; }
-.route-map span { font-size: .86rem; }
+
 .workspace { gap: 30px; }
 .stage-body { font-size: .94rem; }
 .section-head { margin-bottom: 19px; }
@@ -262,10 +249,10 @@ progress::-moz-progress-bar { background: var(--teal); }
   .workspace { gap: 21px; }
 }
 @media (max-width: 760px) {
-  .header-inner { min-height: 58px; }
+
   .hero { min-height: 285px; margin-top: 17px; }
   .hero-copy { padding: 27px 24px; }
-  .route-map { margin-bottom: 32px; }
+
   .library-panel { display: block; }
   .collection-menu { border-right: 0; border-bottom: 1px solid var(--line); border-radius: 16px 16px 0 0; padding: 0; }
   .collection-menu > summary { display: flex; align-items: center; gap: 10px; justify-content: space-between; padding: 13px 16px; font-size: 1.06rem; font-weight: 770; color: #1b4c42; list-style: none; }
@@ -283,8 +270,7 @@ progress::-moz-progress-bar { background: var(--teal); }
   .hero-art { min-height: 118px; background-position: 50% 51%; }
   .hero-actions { margin-top: 14px; gap: 8px; }
   .hero-actions .cta { padding: 8px 10px; font-size: .81rem; }
-  .route-map a { padding: 10px; }
-  .route-map span { font-size: .81rem; }
+
   .library-controls { grid-template-columns: minmax(0, 1fr); }
   .source-content { padding: 17px 15px 19px; }
   .library-list a { font-size: .91rem; }
@@ -328,13 +314,6 @@ progress::-moz-progress-bar { background: var(--teal); }
   .case-card h3 { font-size: 1.6rem; }
   .case-card-head { padding: 14px 16px 11px; }
   .case-body { padding: 13px 16px; }
-}
-@media (max-width: 380px) {
-  .header-inner nav { gap: 8px; }
-}
-@media (max-width: 350px) {
-  .header-inner nav { gap: 4px; }
-  .header-inner nav a { font-size: .84rem; }
 }
 @media print {
   .case-card { break-inside: avoid-page; }
@@ -391,7 +370,7 @@ progress::-moz-progress-bar { background: var(--teal); }
 @media print {
   .topic-picker, .case-source-scope { display: none !important; }
 }
-.branch-scope, .purpose-hint { color: var(--muted); line-height: 1.55; margin: 15px 0; }
+.branch-scope { color: var(--muted); line-height: 1.55; margin: 15px 0; }
 .branch-scope { max-width: 90ch; }
 .library-catalog li[data-purpose]::after { content: attr(data-purpose); color: var(--teal); display: block; font-size: .88rem; }
 @media (min-width: 950px) {
@@ -400,7 +379,7 @@ progress::-moz-progress-bar { background: var(--teal); }
 @media (min-width: 506px) and (max-width: 949px) {
   .library-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-.github-pages-filter { display: flex; align-items: center; gap: .55rem; margin-top: 12px; }
+.github-pages-filter { display: flex; align-items: center; gap: .55rem; }
 .github-pages-filter input { width: 1.05rem; height: 1.05rem; accent-color: var(--teal); }
 .showcase-heading { margin: 24px 0 10px; font-size: 1.18rem; }
 .showcase-grid h4 { margin: 0 0 8px; font-size: 1.06rem; }
@@ -409,41 +388,163 @@ progress::-moz-progress-bar { background: var(--teal); }
 .showcase-grid li span, .showcase-service li span { display: block; color: var(--muted); }
 .showcase-schedule li + li { margin-top: 9px; }
 .showcase-grid .showcase-note { margin: 12px 0 0; font-size: .88rem; }
+.header-inner { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 14px; position: relative; }
+.site-header { background: #f9fcfde8; backdrop-filter: blur(14px); }
+.brand { flex-shrink: 0; gap: 9px; }
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  color: #a4f6df;
+  background: #102731;
+  border-radius: 10px;
+}
+.robot-head { position: relative; width: 20px; height: 15px; margin-top: 4px; border: 1.5px solid currentColor; border-radius: 4px; }
+.robot-head::before { content: ""; position: absolute; width: 2px; height: 5px; background: currentColor; top: -5px; left: 50%; transform: translateX(-50%); }
+.robot-head::after { content: ""; position: absolute; width: 4px; height: 4px; background: currentColor; border-radius: 50%; top: -7px; left: 50%; transform: translateX(-50%); }
+.robot-eyes { position: absolute; top: 4px; left: 3px; width: 4px; height: 4px; border-radius: 50%; background: currentColor; box-shadow: 7px 0 currentColor; }
+#page-nav { display: flex; align-items: center; gap: 4px; }
+#page-nav a { display: block; padding: 9px 10px; white-space: nowrap; border-radius: 8px; color: var(--muted); font-size: .88rem; font-weight: 720; text-decoration: none; }
+#page-nav a:hover, #page-nav a[aria-current] { color: #104c40; background: #e2f2eb; text-decoration: none; }
+.menu-toggle { min-width: 76px; min-height: 42px; padding: 7px 12px; border: 1px solid #c5d8d6; border-radius: 8px; background: white; color: var(--ink); font-size: .95rem; font-weight: 720; }
+.menu-toggle[aria-expanded="true"] { color: #104c40; border-color: #589786; background: #e2f2eb; }
+.path-overview { margin: 24px 0 42px; }
+.path-overview h2 { margin: 0 0 12px; font-size: 1.23rem; letter-spacing: -.025em; }
+.route-map { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.route-map a {
+  display: block;
+  min-width: 0;
+  padding: 15px 16px;
+  background: white;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--route, var(--teal));
+  border-radius: 10px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.route-map a:hover, .route-map a:focus-visible { background: var(--route-wash, #e6f5ef); }
+.route-map strong { display: block; font-size: 1.04rem; letter-spacing: -.018em; line-height: 1.22; }
+.route-map span { color: var(--muted); display: block; margin-top: 6px; font-size: .88rem; line-height: 1.45; }
+.library-controls { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.library-controls label:first-child { grid-column: 1 / -1; }
+.library-controls input[type="search"] { background: #f2f8f6; border-color: #94b9b2; }
+.library-options { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin: 12px 0 4px; }
+.library-options label { min-height: 40px; }
+.library-options button:disabled { opacity: .46; cursor: default; }
+.library-options button:disabled:hover { color: var(--ink); border-color: #bacdce; }
+.library-count { font: 520 .86rem/1.4 var(--display); }
+.library-list a { font-size: 1rem; }
+.library-list .source-note { font-size: .93rem; }
+.showcase-grid .reference-box, .showcase-service, .project { border-color: #ccdcdf; }
+@media screen {
+  body { background: radial-gradient(ellipse 75% 570px at 54% 0, #e6f4f3 0%, transparent 100%), var(--paper); }
+  .hero { border: 1px solid #173846; box-shadow: 0 18px 34px -25px #0e334eaa; }
+  .hero-copy { padding: clamp(26px, 4.4vw, 58px); }
+  .hero h1 { max-width: 13ch; line-height: 1.01; }
+  .hero-copy > p:not(.kicker) { font-size: clamp(1rem, 1.7vw, 1.12rem); }
+  .hero-art::after { background: linear-gradient(90deg, var(--deep), transparent 40%), linear-gradient(0deg, #08192735, transparent 70%); }
+  .hero-actions .cta { min-height: 44px; font-size: .94rem; }
+  .section-head { padding-bottom: 12px; border-bottom: 1px solid #c8dce2; }
+  .section-head p { font-size: 1rem; }
+  .stage[open] summary { background: var(--route-wash, #edf6f2); }
+  .stage[data-completed="true"] { border-color: #88b9a8; border-left-color: var(--teal); }
+  .stage[data-completed="true"] .stage-number { background: #d7eee4; color: #155347; }
+}
+@media (max-width: 1080px) {
+  .header-inner { min-height: 60px; flex-wrap: wrap; }
+  #page-nav { flex-wrap: wrap; }
+  .menu-toggle:not([hidden]) + #page-nav {
+    position: absolute;
+    top: calc(100% + 1px);
+    left: 0;
+    right: 0;
+    display: grid;
+    gap: 2px;
+    padding: 8px;
+    border: 1px solid #c5d8d6;
+    border-radius: 0 0 12px 12px;
+    background: white;
+    box-shadow: 0 14px 28px #1124351f;
+  }
+  #page-nav a { font-size: .96rem; min-height: 44px; }
+  .route-map { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 541px) and (max-width: 1020px) {
+  .library-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 540px) {
+  html { scroll-padding-top: 76px; }
+  .route-map a { padding: 11px 10px; }
+  .hero-copy { padding: 23px 20px 19px; }
+  .hero-art { min-height: 148px; background-position: center 64%; }
+  .hero-art::after { background: linear-gradient(180deg, var(--deep), transparent 28%); }
+  .library-controls { grid-template-columns: 1fr; }
+  .brand { font-size: .96rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cta, .route-map a, .research-card, .stage summary, #page-nav a, .menu-toggle {
+    transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+  }
+  .hero-copy { animation: hero-appear .38s ease-out both; }
+  @keyframes hero-appear {
+    from { opacity: .55; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .route-map a:hover, .research-card:hover { transform: translateY(-2px); box-shadow: 0 5px 15px #11374914; }
+  .cta:hover { transform: translateY(-1px); }
+}
+@media print {
+  .library-options { display: none; }
+}
 </style>
 </head>
 <body id="top">
-<a class="skip" href="#roadmap">Skip to roadmap</a>
+<a class="skip" href="#main">Skip to main content</a>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">↗</span> Robotics Field Guide</a>
-    <nav aria-label="Main navigation">
-      <a href="#roadmap">Study paths</a><a href="#in-practice">Case studies</a><a href="#library">Sources</a><a href="#portfolio">Portfolio</a>
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true"><span class="robot-head"><span class="robot-eyes"></span></span></span>
+      <span>Robotics Field Guide</span>
+    </a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="page-nav" aria-expanded="false" hidden>Menu</button>
+    <nav id="page-nav" aria-label="Main navigation">
+      <a href="#roadmap">Learning paths</a>
+      <a href="#research">Robotics branches</a>
+      <a href="#library">Source library</a>
+      <a href="#in-practice">Case studies</a>
+      <a href="#see-robots">See robots</a>
+      <a href="#portfolio">Build projects</a>
     </nav>
   </div>
 </header>
-<main class="wrap">
+<main class="wrap" id="main">
   <section class="hero" aria-labelledby="page-title">
     <div class="hero-copy">
-      <p class="kicker">Jetson · ROS 2 · Robot learning</p>
       <h1 id="page-title">Robotics Engineering Roadmap</h1>
-      <p>Learn Jetson and ROS 2 from working projects. Choose camera and GPU integration, mobile navigation, or vision-language-action models.</p>
+      <p>Build your first ROS 2 robot, choose a specialty, and use courses, experiments and real deployments to study it in depth.</p>
       <div class="hero-actions">
-        <a class="cta cta-primary" href="#research">Explore robotics branches</a>
-        <a class="cta cta-secondary" href="#foundation" data-jump="all">Start studying <span aria-hidden="true">↘</span></a>
+        <a class="cta cta-primary" href="#foundation" data-jump="all">Start with Linux &amp; ROS 2</a>
+        <a class="cta cta-secondary" href="#research">Explore branches</a>
       </div>
     </div>
     <div class="hero-art" aria-hidden="true"></div>
   </section>
-  <nav class="route-map" aria-label="Learning paths">
-    <a href="#foundation" data-jump="all"><small>START HERE</small><strong>Linux + ROS 2</strong><span>Packages → timing → rosbag</span></a>
-    <a class="jetson" href="#camera" data-jump="jetson"><small>JETSON PATH</small><strong>Cameras + CUDA</strong><span>USB camera → CSI → TensorRT</span></a>
-    <a class="nav" href="#localization" data-jump="navigation"><small>ROBOTICS PATH</small><strong>Localization + Nav2</strong><span>Odometry → SLAM → Nav2</span></a>
-    <a class="vla" href="#manipulation" data-jump="vla"><small>ROBOT LEARNING PATH</small><strong>Manipulation + VLA</strong><span>Teleoperate → train → evaluate</span></a>
-  </nav>
+  <section class="path-overview" aria-labelledby="path-overview-title">
+    <h2 id="path-overview-title">Choose a learning path</h2>
+    <nav class="route-map" aria-labelledby="path-overview-title">
+      <a href="#foundation" data-jump="all"><strong>Linux &amp; ROS 2</strong><span>Build a ROS node and record sensor data.</span></a>
+      <a class="jetson" href="#camera" data-jump="jetson"><strong>Cameras &amp; edge AI</strong><span>Connect cameras and run inference on Jetson.</span></a>
+      <a class="nav" href="#localization" data-jump="navigation"><strong>Mobile navigation</strong><span>Build a map, localize, and plan a route with Nav2.</span></a>
+      <a class="vla" href="#manipulation" data-jump="vla"><strong>Manipulation &amp; robot learning</strong><span>Collect demonstrations and evaluate a policy.</span></a>
+    </nav>
+  </section>
   <div class="workspace">
     <aside class="side" aria-label="Roadmap navigation">
       <div class="side-panel">
-        <h2>On this roadmap</h2>
+        <h2>Learning stages</h2>
         <nav class="side-nav" aria-label="Learning stages">
           <a href="#foundation"><span>01</span> Linux &amp; ROS 2</a>
           <a href="#camera"><span>02</span> Camera bring-up</a>
@@ -464,7 +565,7 @@ progress::-moz-progress-bar { background: var(--teal); }
     <div>
       <section class="section" id="roadmap" aria-labelledby="roadmap-title">
         <div class="section-head">
-          <div><h2 id="roadmap-title">Learning roadmap</h2><p>Start with Linux and ROS 2, then choose one specialty. Each stage includes a lab and an artifact you can put in your portfolio.</p></div>
+          <div><h2 id="roadmap-title">Learning paths</h2><p>Start with Linux and ROS 2, then choose one specialty. Each stage includes a lab and an artifact you can put in your portfolio.</p></div>
         </div>
         <div class="platform">
           <h3>Start with simulation on a PC</h3>
@@ -479,9 +580,9 @@ progress::-moz-progress-bar { background: var(--teal); }
         </div>
         <div class="filters" role="group" aria-label="Filter learning paths" hidden>
           <button type="button" data-filter="all" aria-pressed="true">All stages</button>
-          <button type="button" data-filter="jetson" aria-pressed="false">Jetson &amp; ROS 2</button>
-          <button type="button" data-filter="navigation" aria-pressed="false">Navigation</button>
-          <button type="button" data-filter="vla" aria-pressed="false">VLA &amp; manipulation</button>
+          <button type="button" data-filter="jetson" aria-pressed="false">Cameras &amp; edge AI</button>
+          <button type="button" data-filter="navigation" aria-pressed="false">Mobile navigation</button>
+          <button type="button" data-filter="vla" aria-pressed="false">Manipulation &amp; learning</button>
           <button type="button" data-filter="systems" aria-pressed="false">Production</button>
         </div>
         <p id="mobile-progress" role="status" hidden></p>
@@ -788,158 +889,16 @@ progress::-moz-progress-bar { background: var(--teal); }
     <p class="branch-scope">These subjects are entry points. Some specialties such as micro/nanorobotics, wearable robots, construction and underwater manipulation warrant their own study plans. Find their research communities in the <a href="https://www.ieee-ras.org/technical-committees/list-of-technical-committees/">IEEE Robotics and Automation Society directory</a>.</p>
   </section>
 
-  <section class="section" id="in-practice" aria-labelledby="practice-title">
-    <div class="section-head">
-      <div><h2 id="practice-title">Robotics in practice</h2><p>Replay a drive, bring up a sensor, or evaluate a robotics model. <a href="#see-robots">See robots online and in person</a>.</p></div>
-    </div>
-    <div class="case-grid">
-      <article class="case-card case-openpilot" id="openpilot">
-        <div class="case-card-head">
-          <p class="case-role">Open-source driver assistance</p>
-          <h3>openpilot</h3>
-          <p class="case-publisher">comma.ai</p>
-        </div>
-        <div class="case-body">
-          <p class="case-summary">A production driver-assistance stack you can study through source code, recorded drives, and replay tools.</p>
-          <div class="case-exercise">
-            <h4>Try it</h4>
-            <p>Replay a public demo drive on a PC. Pick one camera or log event and trace it through the tools used to inspect driving data.</p>
-          </div>
-          <div class="case-links">
-            <a href="#library" data-library-case="openpilot">openpilot sources <span aria-hidden="true">→</span></a>
-            <a href="https://docs.comma.ai/">Project docs <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </article>
-      <article class="case-card case-jetsonhacks" id="jetsonhacks">
-        <div class="case-card-head">
-          <p class="case-role">Independent Jetson tutorials</p>
-          <h3>JetsonHacks</h3>
-          <p class="case-publisher">Jim Benson / JetsonHacks</p>
-        </div>
-        <div class="case-body">
-          <p class="case-summary">Hands-on articles and small utilities for bringing up Jetson boards, cameras, and peripherals.</p>
-          <div class="case-exercise">
-            <h4>Try it</h4>
-            <p>Enumerate a USB camera’s formats and frame rates, then capture one supported mode and record the module, JetPack version, and pixel format.</p>
-          </div>
-          <div class="case-links">
-            <a href="#library" data-library-case="jetsonhacks">JetsonHacks sources <span aria-hidden="true">→</span></a>
-            <a href="https://jetsonhacks.com/">Tutorial site <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </article>
-      <article class="case-card case-gemini" id="gemini">
-        <div class="case-card-head">
-          <p class="case-role">Embodied AI research</p>
-          <h3>Gemini Robotics</h3>
-          <p class="case-publisher">Google DeepMind</p>
-        </div>
-        <div class="case-body">
-          <p class="case-summary">Gemini Robotics 2.5 is a vision-language-action model rolling out to partners. The Gemini Robotics ER 2 preview API supports spatial and task reasoning.</p>
-          <div class="case-exercise">
-            <h4>Try it</h4>
-            <p>Give ER 2 a fixed set of tabletop images. Score whether it points to the named object and correctly identifies the completed task.</p>
-          </div>
-          <div class="case-links">
-            <a href="#library" data-library-case="gemini">Gemini Robotics sources <span aria-hidden="true">→</span></a>
-            <a href="https://deepmind.google/models/gemini-robotics/">Model family <span aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section class="section" id="see-robots" aria-labelledby="see-robots-title">
-    <div class="section-head">
-      <div>
-        <h2 id="see-robots-title">See robots in action</h2>
-        <p>Explore four kinds of robots through engineering write-ups, demonstrations, exhibitions and live services.</p>
-      </div>
-    </div>
-
-    <h3 class="showcase-heading">Explore online</h3>
-    <div class="reference-grid showcase-grid">
-      <article class="reference-box">
-        <h4>Self-driving cars &amp; drones</h4>
-        <p>Compare the stages of each mission. A self-driving car interprets a changing road scene. A delivery drone must also place a package at a suitable drop point.</p>
-        <ul>
-          <li><a href="https://waymo.com/blog/2026/02/the-waymo-world-model-a-new-frontier-for-autonomous-driving-simulation/">Waymo · Driving simulation research</a> <span>See how the team generates scenarios for testing.</span></li>
-          <li><a href="https://go.zipline.com/technology">Zipline · Delivery system</a> <span>Follow the handoff from aircraft to delivery point.</span></li>
-        </ul>
-      </article>
-      <article class="reference-box">
-        <h4>Industrial &amp; warehouse robots</h4>
-        <p>Follow one item through the warehouse. Look for how the system detects a bad grasp, a blocked route or a failed handoff.</p>
-        <ul>
-          <li><a href="https://www.aboutamazon.com/news/operations/amazon-vulcan-robot-pick-stow-touch">Amazon · Vulcan picking and stowing</a> <span>Trace how vision and force feedback contribute to the task.</span></li>
-          <li><a href="https://www.ocadogroup.com/about-us/our-technology">Ocado · Fulfillment technology</a> <span>See how grid robots move inventory to picking stations.</span></li>
-        </ul>
-      </article>
-      <article class="reference-box">
-        <h4>Humanoids &amp; quadrupeds</h4>
-        <p>Read the task and deployment details before comparing demonstrations. Check what the operator sets up and how the robot responds to a failed attempt.</p>
-        <ul>
-          <li><a href="https://bostondynamics.com/blog/atlas-evolution-from-research-robot-to-industrial-humanoid/">Boston Dynamics · Atlas engineering</a> <span>Follow the design changes from research platform to industrial humanoid.</span></li>
-          <li><a href="https://bostondynamics.com/products/spot/">Boston Dynamics · Spot inspection</a> <span>Compare legged access and sensor payloads for inspection tasks.</span></li>
-          <li><a href="https://www.bmwgroup.com/en/news/general/2026/humanoid-robot-in-leipzig.html">BMW · Factory pilots</a> <span>Read the operator’s account of the sheet-metal handling task and work cell.</span></li>
-        </ul>
-      </article>
-      <article class="reference-box">
-        <h4>Home &amp; companion robots</h4>
-        <p>Check which objects, surfaces and room conditions the product supports. For companion robots, notice what cues the interaction depends on.</p>
-        <ul>
-          <li><a href="https://global.roborock.com/pages/roborock-saros-z70">Roborock · Vacuum with a pick-up arm</a> <span>Check the supported object types and grasp limits.</span></li>
-          <li><a href="https://us.aibo.com/">Sony · aibo</a> <span>Look at how the robot uses its head, eyes and body to signal intent.</span></li>
-        </ul>
-      </article>
-    </div>
-
-    <h3 class="showcase-heading">Visit an event or museum</h3>
-    <div class="reference-grid showcase-grid">
-      <article class="reference-box">
-        <h4>2027 events</h4>
-        <ul class="showcase-schedule">
-          <li><a href="https://www.ces.tech/plan-your-visit/dates-and-hours/">CES</a> <span>Las Vegas · 6–9 January · Consumer robotics</span></li>
-          <li><a href="https://sxsw.com/2026/south-by-southwest-2027-dates-announced/">SXSW</a> <span>Austin · 15–21 March · Check the Innovation program for robotics sessions</span></li>
-          <li><a href="https://www.hannover.de/Wirtschaft-Wissenschaft/Messen-Kongresse/Top-Messen/Hannover-Messe-2027">Hannover Messe</a> <span>Hannover · 5–8 April · Industrial automation</span></li>
-          <li><a href="https://www.automateshow.com/attend">Automate</a> <span>Las Vegas · 10–13 May · Robot arms, vision and integration</span></li>
-          <li><a href="https://www.roboticssummit.com/schedule-at-a-glance/">Robotics Summit &amp; Expo</a> <span>Boston · 2–3 June · Robotics systems and components</span></li>
-          <li><a href="https://www.openrobotics.org/blog/2026/10/6/roscon-global-2026-a-record-breaking-event">ROSCon Global</a> <span>Kraków · 12–14 October · ROS software and developer talks</span></li>
-          <li><a href="https://ifr.org/event/irex-2027">International Robot Exhibition (iREX)</a> <span>Tokyo · 1–4 December · Industrial and service robots</span></li>
-        </ul>
-        <p class="showcase-note">Dates checked 9 December 2026. Check the program and entry rules before booking.</p>
-      </article>
-      <article class="reference-box">
-        <h4>Museum exhibitions</h4>
-        <ul class="showcase-schedule">
-          <li><a href="https://www.deutsches-museum.de/en/museum-island/exhibitions/robotics">Deutsches Museum · Robotics</a> <span>Munich · Explore industrial robotics and check the museum’s schedule for demonstrations.</span></li>
-          <li><a href="https://www.miraikan.jst.go.jp/en/exhibitions/future/hellorobots/">Miraikan · Hello! Robots</a> <span>Tokyo · Explore robots designed to interact with people.</span></li>
-        </ul>
-      </article>
-    </div>
-
-    <h3 class="showcase-heading">Find robots in everyday use</h3>
-    <div class="reference-box showcase-service">
-      <ul class="showcase-schedule">
-        <li><a href="https://waymo.com/rides/">Waymo robotaxis</a> <span>Check the ride map for your pickup and destination. Some cities have limited or early access.</span></li>
-        <li><a href="https://www.starship.xyz/">Starship sidewalk delivery</a> <span>Check whether your campus or local retailer offers delivery. Look for how the robot handles a crowded walkway.</span></li>
-        <li><a href="https://wing.com/">Wing</a> and <a href="https://www.zipline.com/">Zipline drone delivery</a> <span>Check your address, participating merchants and delivery hours.</span></li>
-        <li><a href="https://www.changiairport.com/en/corporate/our-media-hub/publications/changi-journeys/2025/robotic-middleware-framework.html">Changi Airport cleaning robots</a> <span>Read how a public venue coordinates its cleaning fleet. Airport operations determine when and where robots are visible.</span></li>
-      </ul>
-    </div>
-  </section>
-
       <section class="section" id="library" aria-labelledby="library-title">
         <div class="section-head">
           <div><h2 id="library-title">Source library</h2><p>Start with free materials from MIT, Stanford, ETH Zürich and other universities. Use official company tutorials, documentation and case reports to see how those methods are implemented. The publisher filter works alongside branch, learning purpose and resource type.</p></div>
         </div>
         <div class="library-panel" hidden>
           <details class="collection-menu" open>
-            <summary>Subjects <span id="mobile-category">All subjects</span></summary>
-            <nav aria-label="Engineering subjects">
-              <h3 class="source-subject-heading">Engineering subjects</h3>
-              <button type="button" aria-pressed="true" data-domain=""><span>All subjects</span><span class="collection-count" aria-hidden="true"></span></button>
+            <summary>Choose a branch <span id="mobile-category">All branches</span></summary>
+            <nav aria-label="Library branches">
+              <h3 class="source-subject-heading">Choose a branch</h3>
+              <button type="button" aria-pressed="true" data-domain=""><span>All branches</span><span class="collection-count" aria-hidden="true"></span></button>
               <button type="button" aria-pressed="false" data-domain="software" data-domain-topics="systems linux ros production deployment"><span>Software &amp; embedded systems</span><span class="collection-count" aria-hidden="true"></span></button>
               <button type="button" aria-pressed="false" data-domain="sensing" data-domain-topics="camera jetson"><span>Sensing &amp; edge computing</span><span class="collection-count" aria-hidden="true"></span></button>
               <button type="button" aria-pressed="false" data-domain="design" data-domain-topics="hardware-engineering control simulation"><span>Robot design &amp; control</span><span class="collection-count" aria-hidden="true"></span></button>
@@ -956,7 +915,7 @@ progress::-moz-progress-bar { background: var(--teal); }
           <div class="source-content">
             <h3 id="source-title">All sources</h3>
             <div class="topic-picker" id="topic-picker" hidden>
-              <h4 id="topic-heading">Topics</h4>
+              <h4 id="topic-heading">Filter by topic</h4>
               <div class="topic-list" id="source-topics" role="group" aria-labelledby="topic-heading"></div>
             </div>
             <div class="case-source-scope" id="case-source-scope" hidden>
@@ -964,19 +923,18 @@ progress::-moz-progress-bar { background: var(--teal); }
               <button type="button" class="small-button" id="clear-case">Show all subject sources</button>
             </div>
             <p class="library-guide" id="source-guide" hidden></p>
-            <p class="purpose-hint">Research papers and labs lead to original work. News and releases track changes. Recent applications are dated examples from 2025–26, with the setting and evidence identified in each note.</p>
             <div class="library-controls">
-              <label for="source-publisher">Publisher selection
+              <label for="source-query"><span id="source-query-label">Search sources</span>
+                <input id="source-query" type="search" placeholder="Try TensorRT, MIT, AMCL or LeRobot">
+              </label>
+              <label for="source-publisher">Publisher
                 <select id="source-publisher">
                   <option value="">All publishers</option>
                   <option value="university">Free university course materials</option>
                   <option value="company">Official company resources</option>
                 </select>
               </label>
-              <label for="source-query"><span id="source-query-label">Search sources</span>
-                <input id="source-query" type="search" placeholder="Try TensorRT, MIT, AMCL or LeRobot">
-              </label>
-              <label for="source-purpose">Learning purpose
+              <label for="source-purpose">Learning goal
                 <select id="source-purpose">
                   <option value="">All purposes</option>
                   <option>Foundations</option>
@@ -1007,7 +965,10 @@ progress::-moz-progress-bar { background: var(--teal); }
                 </select>
               </label>
             </div>
-            <label class="github-pages-filter"><input type="checkbox" id="source-github-pages"> GitHub Pages portfolios and projects</label>
+            <div class="library-options">
+              <label class="github-pages-filter"><input type="checkbox" id="source-github-pages"> GitHub Pages portfolios &amp; projects</label>
+              <button class="small-button" id="clear-source-filters" type="button" disabled>Clear filters</button>
+            </div>
             <p class="library-count" id="source-count" role="status"></p>
             <div id="source-list"></div>
             <button class="small-button" id="more-sources" type="button" aria-controls="source-list">Show all matching sources</button>
@@ -2383,9 +2344,151 @@ progress::-moz-progress-bar { background: var(--teal); }
         </div>
       </section>
 
+  <section class="section" id="in-practice" aria-labelledby="practice-title">
+    <div class="section-head">
+      <div><h2 id="practice-title">Robotics case studies</h2><p>Replay a drive, bring up a sensor, or evaluate a robotics model. <a href="#see-robots">See robots online and in person</a>.</p></div>
+    </div>
+    <div class="case-grid">
+      <article class="case-card case-openpilot" id="openpilot">
+        <div class="case-card-head">
+          <p class="case-role">Open-source driver assistance</p>
+          <h3>openpilot</h3>
+          <p class="case-publisher">comma.ai</p>
+        </div>
+        <div class="case-body">
+          <p class="case-summary">A production driver-assistance stack you can study through source code, recorded drives, and replay tools.</p>
+          <div class="case-exercise">
+            <h4>Try it</h4>
+            <p>Replay a public demo drive on a PC. Pick one camera or log event and trace it through the tools used to inspect driving data.</p>
+          </div>
+          <div class="case-links">
+            <a href="#library" data-library-case="openpilot">openpilot sources <span aria-hidden="true">→</span></a>
+            <a href="https://docs.comma.ai/">Project docs <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="case-card case-jetsonhacks" id="jetsonhacks">
+        <div class="case-card-head">
+          <p class="case-role">Independent Jetson tutorials</p>
+          <h3>JetsonHacks</h3>
+          <p class="case-publisher">Jim Benson / JetsonHacks</p>
+        </div>
+        <div class="case-body">
+          <p class="case-summary">Hands-on articles and small utilities for bringing up Jetson boards, cameras, and peripherals.</p>
+          <div class="case-exercise">
+            <h4>Try it</h4>
+            <p>Enumerate a USB camera’s formats and frame rates, then capture one supported mode and record the module, JetPack version, and pixel format.</p>
+          </div>
+          <div class="case-links">
+            <a href="#library" data-library-case="jetsonhacks">JetsonHacks sources <span aria-hidden="true">→</span></a>
+            <a href="https://jetsonhacks.com/">Tutorial site <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="case-card case-gemini" id="gemini">
+        <div class="case-card-head">
+          <p class="case-role">Embodied AI research</p>
+          <h3>Gemini Robotics</h3>
+          <p class="case-publisher">Google DeepMind</p>
+        </div>
+        <div class="case-body">
+          <p class="case-summary">Gemini Robotics 2.5 is a vision-language-action model rolling out to partners. The Gemini Robotics ER 2 preview API supports spatial and task reasoning.</p>
+          <div class="case-exercise">
+            <h4>Try it</h4>
+            <p>Give ER 2 a fixed set of tabletop images. Score whether it points to the named object and correctly identifies the completed task.</p>
+          </div>
+          <div class="case-links">
+            <a href="#library" data-library-case="gemini">Gemini Robotics sources <span aria-hidden="true">→</span></a>
+            <a href="https://deepmind.google/models/gemini-robotics/">Model family <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="see-robots" aria-labelledby="see-robots-title">
+    <div class="section-head">
+      <div>
+        <h2 id="see-robots-title">See robots in action</h2>
+        <p>Explore four kinds of robots through engineering write-ups, demonstrations, exhibitions and live services.</p>
+      </div>
+    </div>
+
+    <h3 class="showcase-heading">Explore online</h3>
+    <div class="reference-grid showcase-grid">
+      <article class="reference-box">
+        <h4>Self-driving cars &amp; drones</h4>
+        <p>Compare the stages of each mission. A self-driving car interprets a changing road scene. A delivery drone must also place a package at a suitable drop point.</p>
+        <ul>
+          <li><a href="https://waymo.com/blog/2026/02/the-waymo-world-model-a-new-frontier-for-autonomous-driving-simulation/">Waymo · Driving simulation research</a> <span>See how the team generates scenarios for testing.</span></li>
+          <li><a href="https://go.zipline.com/technology">Zipline · Delivery system</a> <span>Follow the handoff from aircraft to delivery point.</span></li>
+        </ul>
+      </article>
+      <article class="reference-box">
+        <h4>Industrial &amp; warehouse robots</h4>
+        <p>Follow one item through the warehouse. Look for how the system detects a bad grasp, a blocked route or a failed handoff.</p>
+        <ul>
+          <li><a href="https://www.aboutamazon.com/news/operations/amazon-vulcan-robot-pick-stow-touch">Amazon · Vulcan picking and stowing</a> <span>Trace how vision and force feedback contribute to the task.</span></li>
+          <li><a href="https://www.ocadogroup.com/about-us/our-technology">Ocado · Fulfillment technology</a> <span>See how grid robots move inventory to picking stations.</span></li>
+        </ul>
+      </article>
+      <article class="reference-box">
+        <h4>Humanoids &amp; quadrupeds</h4>
+        <p>Read the task and deployment details before comparing demonstrations. Check what the operator sets up and how the robot responds to a failed attempt.</p>
+        <ul>
+          <li><a href="https://bostondynamics.com/blog/atlas-evolution-from-research-robot-to-industrial-humanoid/">Boston Dynamics · Atlas engineering</a> <span>Follow the design changes from research platform to industrial humanoid.</span></li>
+          <li><a href="https://bostondynamics.com/products/spot/">Boston Dynamics · Spot inspection</a> <span>Compare legged access and sensor payloads for inspection tasks.</span></li>
+          <li><a href="https://www.bmwgroup.com/en/news/general/2026/humanoid-robot-in-leipzig.html">BMW · Factory pilots</a> <span>Read the operator’s account of the sheet-metal handling task and work cell.</span></li>
+        </ul>
+      </article>
+      <article class="reference-box">
+        <h4>Home &amp; companion robots</h4>
+        <p>Check which objects, surfaces and room conditions the product supports. For companion robots, notice what cues the interaction depends on.</p>
+        <ul>
+          <li><a href="https://global.roborock.com/pages/roborock-saros-z70">Roborock · Vacuum with a pick-up arm</a> <span>Check the supported object types and grasp limits.</span></li>
+          <li><a href="https://us.aibo.com/">Sony · aibo</a> <span>Look at how the robot uses its head, eyes and body to signal intent.</span></li>
+        </ul>
+      </article>
+    </div>
+
+    <h3 class="showcase-heading">Visit an event or museum</h3>
+    <div class="reference-grid showcase-grid">
+      <article class="reference-box">
+        <h4>2027 events</h4>
+        <ul class="showcase-schedule">
+          <li><a href="https://www.ces.tech/plan-your-visit/dates-and-hours/">CES</a> <span>Las Vegas · 6–9 January · Consumer robotics</span></li>
+          <li><a href="https://sxsw.com/2026/south-by-southwest-2027-dates-announced/">SXSW</a> <span>Austin · 15–21 March · Check the Innovation program for robotics sessions</span></li>
+          <li><a href="https://www.hannover.de/Wirtschaft-Wissenschaft/Messen-Kongresse/Top-Messen/Hannover-Messe-2027">Hannover Messe</a> <span>Hannover · 5–8 April · Industrial automation</span></li>
+          <li><a href="https://www.automateshow.com/attend">Automate</a> <span>Las Vegas · 10–13 May · Robot arms, vision and integration</span></li>
+          <li><a href="https://www.roboticssummit.com/schedule-at-a-glance/">Robotics Summit &amp; Expo</a> <span>Boston · 2–3 June · Robotics systems and components</span></li>
+          <li><a href="https://www.openrobotics.org/blog/2026/10/6/roscon-global-2026-a-record-breaking-event">ROSCon Global</a> <span>Kraków · 12–14 October · ROS software and developer talks</span></li>
+          <li><a href="https://ifr.org/event/irex-2027">International Robot Exhibition (iREX)</a> <span>Tokyo · 1–4 December · Industrial and service robots</span></li>
+        </ul>
+        <p class="showcase-note">Dates checked 9 December 2026. Check the program and entry rules before booking.</p>
+      </article>
+      <article class="reference-box">
+        <h4>Museum exhibitions</h4>
+        <ul class="showcase-schedule">
+          <li><a href="https://www.deutsches-museum.de/en/museum-island/exhibitions/robotics">Deutsches Museum · Robotics</a> <span>Munich · Explore industrial robotics and check the museum’s schedule for demonstrations.</span></li>
+          <li><a href="https://www.miraikan.jst.go.jp/en/exhibitions/future/hellorobots/">Miraikan · Hello! Robots</a> <span>Tokyo · Explore robots designed to interact with people.</span></li>
+        </ul>
+      </article>
+    </div>
+
+    <h3 class="showcase-heading">Find robots in everyday use</h3>
+    <div class="reference-box showcase-service">
+      <ul class="showcase-schedule">
+        <li><a href="https://waymo.com/rides/">Waymo robotaxis</a> <span>Check the ride map for your pickup and destination. Some cities have limited or early access.</span></li>
+        <li><a href="https://www.starship.xyz/">Starship sidewalk delivery</a> <span>Check whether your campus or local retailer offers delivery. Look for how the robot handles a crowded walkway.</span></li>
+        <li><a href="https://wing.com/">Wing</a> and <a href="https://www.zipline.com/">Zipline drone delivery</a> <span>Check your address, participating merchants and delivery hours.</span></li>
+        <li><a href="https://www.changiairport.com/en/corporate/our-media-hub/publications/changi-journeys/2025/robotic-middleware-framework.html">Changi Airport cleaning robots</a> <span>Read how a public venue coordinates its cleaning fleet. Airport operations determine when and where robots are visible.</span></li>
+      </ul>
+    </div>
+  </section>
+
       <section class="section" id="architecture" aria-labelledby="architecture-title">
         <div class="section-head">
-          <div><h2 id="architecture-title">How the pieces fit</h2><p>Use the interfaces to decide which component to test first.</p></div>
+          <div><h2 id="architecture-title">Robot system architecture</h2><p>Use the interfaces to decide which component to test first.</p></div>
         </div>
         <div class="reference-grid">
           <article class="reference-box nav">
@@ -2411,7 +2514,7 @@ progress::-moz-progress-bar { background: var(--teal); }
 
       <section class="section" id="portfolio" aria-labelledby="portfolio-title">
         <div class="section-head">
-          <div><h2 id="portfolio-title">Build the portfolio</h2><p>Match each profile claim to an artifact someone else can inspect and run.</p></div>
+          <div><h2 id="portfolio-title">Build portfolio projects</h2><p>Match each profile claim to an artifact someone else can inspect and run.</p></div>
         </div>
         <div class="portfolio-list">
           <article class="project">
@@ -2470,6 +2573,60 @@ progress::-moz-progress-bar { background: var(--teal); }
 </main>
 <script>
 (() => {
+  const header = document.querySelector(".site-header");
+  const pageMenu = document.querySelector("#menu-toggle");
+  const pageNav = document.querySelector("#page-nav");
+  const compactHeader = matchMedia("(max-width: 1080px)");
+  const destinations = [...pageNav.querySelectorAll("a")].map(link => ({
+    link,
+    section: document.getElementById(link.hash.slice(1)),
+  }));
+
+  function setPageMenu(open) {
+    pageMenu.setAttribute("aria-expanded", String(open));
+    pageMenu.textContent = open ? "Close menu" : "Menu";
+    pageNav.hidden = compactHeader.matches && !open;
+  }
+
+  function syncPageMenu() {
+    pageMenu.hidden = !compactHeader.matches;
+    setPageMenu(false);
+  }
+
+  pageMenu.addEventListener("click", () => setPageMenu(pageMenu.getAttribute("aria-expanded") !== "true"));
+  header.addEventListener("keydown", event => {
+    if (event.key === "Escape" && pageMenu.getAttribute("aria-expanded") === "true") {
+      setPageMenu(false);
+      pageMenu.focus();
+    }
+  });
+  destinations.forEach(({link, section}) => link.addEventListener("click", event => {
+    if (!compactHeader.matches || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    section.tabIndex = -1;
+    section.focus({preventScroll: true});
+    setPageMenu(false);
+  }));
+  compactHeader.addEventListener("change", syncPageMenu);
+  syncPageMenu();
+
+  let navigationFrame = 0;
+  let activeDestination = null;
+  function refreshPageNav() {
+    navigationFrame = 0;
+    const stickyEdge = header.offsetHeight + 36;
+    const next = destinations.findLast(({section}) => section.getBoundingClientRect().top <= stickyEdge);
+    if (activeDestination === next) return;
+    activeDestination?.link.removeAttribute("aria-current");
+    next?.link.setAttribute("aria-current", "location");
+    activeDestination = next;
+  }
+  function queuePageNavRefresh() {
+    if (!navigationFrame) navigationFrame = requestAnimationFrame(refreshPageNav);
+  }
+  window.addEventListener("scroll", queuePageNavRefresh, {passive: true});
+  window.addEventListener("resize", queuePageNavRefresh);
+  queuePageNavRefresh();
+
   const stages = [...document.querySelectorAll(".stage")];
   const filters = [...document.querySelectorAll("[data-filter]")];
   const sideLinks = [...document.querySelectorAll(".side-nav a")];
@@ -2575,6 +2732,7 @@ progress::-moz-progress-bar { background: var(--teal); }
   const purpose = document.querySelector("#source-purpose");
   const publisherSelect = document.querySelector("#source-publisher");
   const githubPages = document.querySelector("#source-github-pages");
+  const clearSourceFilters = document.querySelector("#clear-source-filters");
   const purposes = [...purpose.options].map(option => option.value).filter(Boolean);
   const subjects = new Map(domainButtons.filter(button => button.dataset.domain).map(button => [
     button.dataset.domain,
@@ -2724,6 +2882,7 @@ progress::-moz-progress-bar { background: var(--teal); }
 
   function updateLibrary() {
     const terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    clearSourceFilters.disabled = !Boolean(topic || search.value || kind.value || purpose.value || publisherSelect.value || githubPages.checked);
     const matches = allSources.filter(source => {
       if (githubPages.checked && !source.githubPages) return false;
       if (publisherSelect.value && source.sourceType !== publisherSelect.value) return false;
@@ -2772,8 +2931,8 @@ progress::-moz-progress-bar { background: var(--teal); }
     subject = value;
     caseStudy = activeCase;
     const selected = subjects.get(subject);
-    mobileCategory.textContent = selected?.title || "All subjects";
-    searchLabel.textContent = selected ? "Search this subject" : "Search sources";
+    mobileCategory.textContent = selected?.title || "All branches";
+    searchLabel.textContent = selected ? "Search this branch" : "Search sources";
     caseScope.hidden = !caseStudy;
     topicPicker.hidden = !selected || Boolean(caseStudy);
     domainButtons.forEach(button => {
@@ -2812,7 +2971,16 @@ progress::-moz-progress-bar { background: var(--teal); }
     expanded = false;
     updateLibrary();
   }));
-  search.addEventListener("input", updateLibrary);
+  search.addEventListener("input", () => {
+    expanded = false;
+    updateLibrary();
+  });
+  clearSourceFilters.addEventListener("click", () => {
+    search.value = kind.value = purpose.value = publisherSelect.value = "";
+    githubPages.checked = false;
+    selectTopic("");
+    search.focus();
+  });
   more.addEventListener("click", () => {
     expanded = !expanded;
     updateLibrary();
