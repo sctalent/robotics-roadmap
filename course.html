@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A 17-module robotics engineering course with worked examples, practical assignments and knowledge checks.">
+<title>Robotics Engineering Course | Robotics Field Guide</title>
+<link rel="icon" href="robot-icon.png" type="image/png" sizes="64x64">
+<meta name="theme-color" content="#f3f7f8">
+<link rel="stylesheet" href="roadmap.css">
+<script src="navigation.js" defer></script>
+<script src="course.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true"><span class="robot-head"><span class="robot-eyes"></span></span></span>
+      <span>Robotics Field Guide</span>
+    </a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="page-nav" aria-expanded="false" hidden>Menu</button>
+    <nav id="page-nav" aria-label="Main navigation">
+      <a href="course.html" aria-current="page">Curriculum</a>
+      <a href="projects.html">Projects</a>
+      <a href="sources.html">Library</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap content-page" id="main" tabindex="-1" data-course>
+  <nav class="section-switcher" aria-label="Curriculum pages">
+    <a href="course.html" aria-current="page">Course</a>
+    <a href="learn.html">Stage labs</a>
+    <a href="specializations.html">Specializations</a>
+    <a href="embedded.html">Embedded labs</a>
+  </nav>
+
+  <section id="syllabus" aria-labelledby="course-title">
+    <div class="course-intro">
+      <div><p class="course-eyebrow">4 units · 17 modules · Self-paced</p>
+        <h1 id="course-title" tabindex="-1">Robotics engineering course</h1>
+        <p>Build from a single wheel measurement to a tested autonomous system. Each module pairs a worked example with a lab, a knowledge check and evidence to keep for your portfolio.</p>
+        <a id="course-resume" class="cta cta-primary" href="#robot-loop">Start module 01</a>
+      </div>
+      <aside class="course-brief"><h2>Before you start</h2>
+        <p>Bring basic algebra and access to a computer. The first unit introduces programming and sets up simulation. Physical hardware is optional. For a weekly schedule, use the <a href="learn.html#starter">four-week starter</a> alongside the first unit.</p>
+        <div id="course-progress" hidden><label for="module-count">Course progress on this device</label><progress id="module-count" max="17" value="0"></progress><small id="course-status" role="status"></small></div>
+      </aside>
+    </div>
+    <h2 class="syllabus-title">Course syllabus</h2>
+    <div class="unit-grid">
+      <section class="course-unit"><p class="course-eyebrow">Unit 01</p><h3>Foundations and simulation</h3><p>Program a mobile base and replay its motion.</p><ol start="1">
+        <li><a href="#robot-loop"><span class="module-number">01</span><span>How a robot works</span><span class="module-status" hidden>Complete</span></a></li>
+        <li><a href="#robot-programming"><span class="module-number">02</span><span>Programming for robots</span><span class="module-status" hidden>Complete</span></a></li>
+        <li><a href="#robot-math"><span class="module-number">03</span><span>Robot mathematics</span><span class="module-status" hidden>Complete</span></a></li>
+        <li><a href="#ros-interfaces"><span class="module-number">04</span><span>ROS 2 interfaces</span><span class="module-status" hidden>Complete</span></a></li>
+        <li><a href="#robot-simulation"><span class="module-number">05</span><span>Robot simulation</span><span class="module-status" hidden>Complete</span></a></li>
+      </ol></section>
+      <section class="course-unit"><p class="course-eyebrow">Unit 02</p><h3>Physical robot engineering</h3><p>Model the body, instrumentation and feedback loop.</p><ol start="6">
+        <li><a href="#mechanics"><span class="module-number">06</span><span>Forces and engineering mechanics</span><span class="module-status" hidden>Complete</span></a></li>
+        <li><a href="#mechanical-design"><span class="module-number">07</span><span>Mechanical design and CAD</span><span class="module-status" hidden>Complete</span></a></li>
+        <li><a href="#embedded-electronics"><span class="module-number">08</span><span>Electronics and embedded systems</span><span class="module-status" hidden>Complete</span></a></li>
+        <li><a href="#sensors-actuators"><span class="module-number">09</span><span>Sensors and actuators</span><span class="module-status" hidden>Complete</span></a></li>
+        <li><a href="#kinematics"><span class="module-number">10</span><span>Robot kinematics</span><span class="module-status" hidden>Complete</span></a></li>
+        <li><a href="#dynamics"><span class="module-number">11</span><span>Robot dynamics</span><span class="module-status" hidden>Complete</span></a></li>
+        <li><a href="#feedback-control"><span class="module-number">12</span><span>Feedback control</span><span class="module-status" hidden>Complete</span></a></li>
+      </ol></section>
+      <section class="course-unit"><p class="course-eyebrow">Unit 03</p><h3>Perception and autonomy</h3><p>Use observations to plan, navigate and learn.</p><ol start="13">
+        <li><a href="#computer-vision"><span class="module-number">13</span><span>Computer vision</span><span class="module-status" hidden>Complete</span></a></li>
+        <li><a href="#navigation-slam"><span class="module-number">14</span><span>Navigation, planning and SLAM</span><span class="module-status" hidden>Complete</span></a></li>
+        <li><a href="#robot-learning"><span class="module-number">15</span><span>Machine learning for robots</span><span class="module-status" hidden>Complete</span></a></li>
+      </ol></section>
+      <section class="course-unit"><p class="course-eyebrow">Unit 04</p><h3>Integration and capstone</h3><p>Test a whole system and publish the evidence.</p><ol start="16">
+        <li><a href="#system-integration"><span class="module-number">16</span><span>System integration and verification</span><span class="module-status" hidden>Complete</span></a></li>
+        <li><a href="#engineering-capstone"><span class="module-number">17</span><span>Final engineering project</span><span class="module-status" hidden>Complete</span></a></li>
+      </ol></section>
+    </div>
+  </section>
+  <article class="course-lesson" id="robot-loop" aria-labelledby="robot-loop-title">
+    <nav class="lesson-location" aria-label="Course location"><a href="#syllabus">Course syllabus</a> / Unit 01 · Foundations and simulation</nav>
+    <header class="lesson-head"><p class="course-eyebrow">Module 01 of 17</p>
+      <h1 id="robot-loop-title" tabindex="-1">How a robot works</h1><p>Trace a measurement from sensor to actuator and back.</p>
+    </header>
+    <div class="lesson-grid">
+      <div>
+        <section class="lesson-part"><h2>Concept and example</h2><p>On a delivery robot, a range sensor reports a wall ahead. Software requests a stop, the drive changes wheel torque, and encoders report how the wheels respond. Power flows through the driver to the motors. Information flows through the controller. Following both paths helps you find the component to test.</p></section>
+        <section class="lesson-part"><h2>Practical assignment</h2><p>Draw that loop for a wheeled robot. Label the power source, structure, sensor, controller, software and actuator. Mark a place to measure whether a stop command worked.</p>
+          <div class="evidence"><h3>What to submit</h3><p>Keep a diagram with arrows for power, commands and measurements, plus one observable sign of a failed stop.</p></div>
+        </section>
+        <section class="lesson-part"><h2>Knowledge check</h2>
+          <form class="course-quiz" data-answer="2" data-explanation="A command records an intention. Measured wheel speed tests the drive’s response. Checking whether the chassis slid would require another observation.">
+            <fieldset><legend>Which observation best checks whether the wheels actually stopped?</legend>
+              <label><input type="radio" name="choice" value="1" required> The stop command was sent</label>
+              <label><input type="radio" name="choice" value="2" required> Encoder speed fell to zero</label>
+              <label><input type="radio" name="choice" value="3" required> The goal was cleared</label>
+            </fieldset>
+            <button type="submit" class="small-button" hidden>Check answer</button>
+            <p class="quiz-result" role="status"></p>
+          </form>
+          <noscript><details><summary>Check your answer</summary><p>Encoder speed fell to zero. A command records an intention. Measured wheel speed tests the drive’s response. Checking whether the chassis slid would require another observation.</p></details></noscript>
+        </section>
+      </div>
+      <aside class="lesson-resources"><h2>Lab and readings</h2><ul><li><a href="projects.html#architecture">Inspect two robot architectures</a></li><li><a href="sources.html?topic=hardware-engineering#library">Robot hardware references</a></li></ul></aside>
+    </div>
+    <div class="lesson-finish"><label hidden><input type="checkbox" data-module="robot-loop"> Mark module complete</label>
+      <nav aria-label="Adjacent modules"> <a href="#robot-programming">Next · Programming for robots →</a></nav>
+    </div>
+  </article>
+  <article class="course-lesson" id="robot-programming" aria-labelledby="robot-programming-title">
+    <nav class="lesson-location" aria-label="Course location"><a href="#syllabus">Course syllabus</a> / Unit 01 · Foundations and simulation</nav>
+    <header class="lesson-head"><p class="course-eyebrow">Module 02 of 17</p>
+      <h1 id="robot-programming-title" tabindex="-1">Programming for robots</h1><p>Turn a sensor reading into a tested, reusable calculation.</p>
+    </header>
+    <div class="lesson-grid">
+      <div>
+        <section class="lesson-part"><h2>Concept and example</h2><p>An encoder reports counts. Your software gives them meaning using a scale, a sign and units. For a wheel with 100 counts per revolution and 0.20 m of travel per turn, a change of 250 counts means 0.50 m. The same test cases should pass in Python and C++.</p></section>
+        <section class="lesson-part"><h2>Practical assignment</h2><p>Write the conversion as a Python function. Test forward, reverse and zero motion. Port the function to C++ and compare results on the same inputs.</p>
+          <div class="evidence"><h3>What to submit</h3><p>Save the inputs, expected distances, both implementations and a command that runs the tests.</p></div>
+        </section>
+        <section class="lesson-part"><h2>Knowledge check</h2>
+          <form class="course-quiz" data-answer="1" data-explanation="Half a revolution covers 0.10 m. The sign preserves the direction of travel.">
+            <fieldset><legend>The count changes by −50. What distance should the function return?</legend>
+              <label><input type="radio" name="choice" value="1" required> −0.10 m</label>
+              <label><input type="radio" name="choice" value="2" required> −10 m</label>
+              <label><input type="radio" name="choice" value="3" required> 0.10 m</label>
+            </fieldset>
+            <button type="submit" class="small-button" hidden>Check answer</button>
+            <p class="quiz-result" role="status"></p>
+          </form>
+          <noscript><details><summary>Check your answer</summary><p>−0.10 m. Half a revolution covers 0.10 m. The sign preserves the direction of travel.</p></details></noscript>
+        </section>
+      </div>
+      <aside class="lesson-resources"><h2>Lab and readings</h2><ul><li><a href="learn.html#engineering">Open the programming lab</a></li><li><a href="sources.html?topic=systems#library">Programming and tooling</a></li></ul></aside>
+    </div>
+    <div class="lesson-finish"><label hidden><input type="checkbox" data-module="robot-programming"> Mark module complete</label>
+      <nav aria-label="Adjacent modules"><a href="#robot-loop">← Previous module</a> <a href="#robot-math">Next · Robot mathematics →</a></nav>
+    </div>
+  </article>
+  <article class="course-lesson" id="robot-math" aria-labelledby="robot-math-title">
+    <nav class="lesson-location" aria-label="Course location"><a href="#syllabus">Course syllabus</a> / Unit 01 · Foundations and simulation</nav>
+    <header class="lesson-head"><p class="course-eyebrow">Module 03 of 17</p>
+      <h1 id="robot-math-title" tabindex="-1">Robot mathematics</h1><p>Express the same point in sensor, robot and world coordinates.</p>
+    </header>
+    <div class="lesson-grid">
+      <div>
+        <section class="lesson-part"><h2>Concept and example</h2><p>A point’s coordinates depend on the origin and axes used to describe it. If a level sensor faces forward 0.20 m ahead of the robot origin and sees a wall 1.00 m ahead, the wall lies 1.20 m ahead of the robot origin. A rotated mount also rotates the measurement direction.</p></section>
+        <section class="lesson-part"><h2>Practical assignment</h2><p>Implement a 2D transform and its inverse. Check the worked example, rotate the mount by 90 degrees, and plot both point locations.</p>
+          <div class="evidence"><h3>What to submit</h3><p>Save a labeled plot, your frame convention and a round-trip test that recovers the original point.</p></div>
+        </section>
+        <section class="lesson-part"><h2>Knowledge check</h2>
+          <form class="course-quiz" data-answer="3" data-explanation="Rotation changes the direction of the sensor axes in the robot frame. Translation alone leaves their directions parallel.">
+            <fieldset><legend>Which change affects a measured direction as well as the sensor origin’s offset?</legend>
+              <label><input type="radio" name="choice" value="1" required> Changing the plot color</label>
+              <label><input type="radio" name="choice" value="2" required> Converting meters to centimeters</label>
+              <label><input type="radio" name="choice" value="3" required> Rotating the sensor mount</label>
+            </fieldset>
+            <button type="submit" class="small-button" hidden>Check answer</button>
+            <p class="quiz-result" role="status"></p>
+          </form>
+          <noscript><details><summary>Check your answer</summary><p>Rotating the sensor mount. Rotation changes the direction of the sensor axes in the robot frame. Translation alone leaves their directions parallel.</p></details></noscript>
+        </section>
+      </div>
+      <aside class="lesson-resources"><h2>Lab and readings</h2><ul><li><a href="learn.html#math">Open the transforms lab</a></li><li><a href="sources.html?topic=geometry#library">Mathematics and geometry</a></li></ul></aside>
+    </div>
+    <div class="lesson-finish"><label hidden><input type="checkbox" data-module="robot-math"> Mark module complete</label>
+      <nav aria-label="Adjacent modules"><a href="#robot-programming">← Previous module</a> <a href="#ros-interfaces">Next · ROS 2 interfaces →</a></nav>
+    </div>
+  </article>
+  <article class="course-lesson" id="ros-interfaces" aria-labelledby="ros-interfaces-title">
+    <nav class="lesson-location" aria-label="Course location"><a href="#syllabus">Course syllabus</a> / Unit 01 · Foundations and simulation</nav>
+    <header class="lesson-head"><p class="course-eyebrow">Module 04 of 17</p>
+      <h1 id="ros-interfaces-title" tabindex="-1">ROS 2 interfaces</h1><p>Trace a command and its resulting measurement across nodes.</p>
+    </header>
+    <div class="lesson-grid">
+      <div>
+        <section class="lesson-part"><h2>Concept and example</h2><p>A topic carries a stream such as wheel speed. A service returns a response to a request. An action suits a longer task such as reaching a goal, where feedback and cancellation matter. Write down who produces each message and who consumes it.</p></section>
+        <section class="lesson-part"><h2>Practical assignment</h2><p>Run turtlesim. Send a velocity command, inspect the pose topic, then stop the command and record what happens to the measured pose over time.</p>
+          <div class="evidence"><h3>What to submit</h3><p>Keep the launch commands and a diagram labeling the command and observation topics with their types.</p></div>
+        </section>
+        <section class="lesson-part"><h2>Knowledge check</h2>
+          <form class="course-quiz" data-answer="2" data-explanation="An action represents a goal with feedback, a result and a cancellation mechanism.">
+            <fieldset><legend>Which ROS 2 interface fits a navigation goal the operator may cancel?</legend>
+              <label><input type="radio" name="choice" value="1" required> A one-time parameter read</label>
+              <label><input type="radio" name="choice" value="2" required> An action</label>
+              <label><input type="radio" name="choice" value="3" required> A transform frame</label>
+            </fieldset>
+            <button type="submit" class="small-button" hidden>Check answer</button>
+            <p class="quiz-result" role="status"></p>
+          </form>
+          <noscript><details><summary>Check your answer</summary><p>An action. An action represents a goal with feedback, a result and a cancellation mechanism.</p></details></noscript>
+        </section>
+      </div>
+      <aside class="lesson-resources"><h2>Lab and readings</h2><ul><li><a href="learn.html#robot-software">Open the ROS 2 lab</a></li><li><a href="sources.html?topic=ros#library">ROS 2 references</a></li></ul></aside>
+    </div>
+    <div class="lesson-finish"><label hidden><input type="checkbox" data-module="ros-interfaces"> Mark module complete</label>
+      <nav aria-label="Adjacent modules"><a href="#robot-math">← Previous module</a> <a href="#robot-simulation">Next · Robot simulation →</a></nav>
+    </div>
+  </article>
+  <article class="course-lesson" id="robot-simulation" aria-labelledby="robot-simulation-title">
+    <nav class="lesson-location" aria-label="Course location"><a href="#syllabus">Course syllabus</a> / Unit 01 · Foundations and simulation</nav>
+    <header class="lesson-head"><p class="course-eyebrow">Module 05 of 17</p>
+      <h1 id="robot-simulation-title" tabindex="-1">Robot simulation</h1><p>Create a repeatable run that a second learner can replay.</p>
+    </header>
+    <div class="lesson-grid">
+      <div>
+        <section class="lesson-part"><h2>Concept and example</h2><p>A simulator gives you ground truth as well as modeled sensor observations. A robot can travel exactly one simulated meter while noisy encoders report a different distance. Keep both streams and use the same simulation clock to compare them.</p></section>
+        <section class="lesson-part"><h2>Practical assignment</h2><p>Launch a simulated base, drive a straight segment, and record its commands, odometry and reference pose. Replay the recording and compare the two distance estimates.</p>
+          <div class="evidence"><h3>What to submit</h3><p>Save the world, launch command, recording and distance error with units.</p></div>
+        </section>
+        <section class="lesson-part"><h2>Knowledge check</h2>
+          <form class="course-quiz" data-answer="1" data-explanation="World pose describes the simulated body’s actual motion. Comparing two copies of one estimate cannot reveal its error.">
+            <fieldset><legend>Which signal can serve as an independent reference for simulated encoder odometry?</legend>
+              <label><input type="radio" name="choice" value="1" required> Simulator world pose</label>
+              <label><input type="radio" name="choice" value="2" required> A second copy of the encoder message</label>
+              <label><input type="radio" name="choice" value="3" required> The commanded speed alone</label>
+            </fieldset>
+            <button type="submit" class="small-button" hidden>Check answer</button>
+            <p class="quiz-result" role="status"></p>
+          </form>
+          <noscript><details><summary>Check your answer</summary><p>Simulator world pose. World pose describes the simulated body’s actual motion. Comparing two copies of one estimate cannot reveal its error.</p></details></noscript>
+        </section>
+      </div>
+      <aside class="lesson-resources"><h2>Lab and readings</h2><ul><li><a href="learn.html#simulation-setup">Set up the simulator</a></li><li><a href="sources.html?topic=simulation#library">Simulation references</a></li></ul></aside>
+    </div>
+    <div class="lesson-finish"><label hidden><input type="checkbox" data-module="robot-simulation"> Mark module complete</label>
+      <nav aria-label="Adjacent modules"><a href="#ros-interfaces">← Previous module</a> <a href="#mechanics">Next · Forces and engineering mechanics →</a></nav>
+    </div>
+  </article>
+  <article class="course-lesson" id="mechanics" aria-labelledby="mechanics-title">
+    <nav class="lesson-location" aria-label="Course location"><a href="#syllabus">Course syllabus</a> / Unit 02 · Physical robot engineering</nav>
+    <header class="lesson-head"><p class="course-eyebrow">Module 06 of 17</p>
+      <h1 id="mechanics-title" tabindex="-1">Forces and engineering mechanics</h1><p>Estimate the load a wheel or joint must support.</p>
+    </header>
+    <div class="lesson-grid">
+      <div>
+        <section class="lesson-part"><h2>Concept and example</h2><p>Start with a free-body diagram. For a force perpendicular to a lever, torque equals force times lever length. A 10 N load acting 0.20 m from a pivot creates 2 N·m of torque. Tilting the lever changes the perpendicular moment arm.</p></section>
+        <section class="lesson-part"><h2>Practical assignment</h2><p>Sketch a loaded link in two poses. Predict the static torque in each pose, then compare it with a simulation or a hand calculation using the perpendicular distance.</p>
+          <div class="evidence"><h3>What to submit</h3><p>Save the diagrams, dimensions, units and an explanation of the pose with the greater load torque.</p></div>
+        </section>
+        <section class="lesson-part"><h2>Knowledge check</h2>
+          <form class="course-quiz" data-answer="3" data-explanation="Torque scales with perpendicular distance to the pivot when force stays constant.">
+            <fieldset><legend>With the same perpendicular force, what happens when the moment arm doubles?</legend>
+              <label><input type="radio" name="choice" value="1" required> Torque halves</label>
+              <label><input type="radio" name="choice" value="2" required> Torque stays constant</label>
+              <label><input type="radio" name="choice" value="3" required> Torque doubles</label>
+            </fieldset>
+            <button type="submit" class="small-button" hidden>Check answer</button>
+            <p class="quiz-result" role="status"></p>
+          </form>
+          <noscript><details><summary>Check your answer</summary><p>Torque doubles. Torque scales with perpendicular distance to the pivot when force stays constant.</p></details></noscript>
+        </section>
+      </div>
+      <aside class="lesson-resources"><h2>Lab and readings</h2><ul><li><a href="learn.html#modeling">Open the modeling lab</a></li><li><a href="sources.html?topic=mechanical-design#library">Mechanics and design readings</a></li></ul></aside>
+    </div>
+    <div class="lesson-finish"><label hidden><input type="checkbox" data-module="mechanics"> Mark module complete</label>
+      <nav aria-label="Adjacent modules"><a href="#robot-simulation">← Previous module</a> <a href="#mechanical-design">Next · Mechanical design and CAD →</a></nav>
+    </div>
+  </article>
+  <article class="course-lesson" id="mechanical-design" aria-labelledby="mechanical-design-title">
+    <nav class="lesson-location" aria-label="Course location"><a href="#syllabus">Course syllabus</a> / Unit 02 · Physical robot engineering</nav>
+    <header class="lesson-head"><p class="course-eyebrow">Module 07 of 17</p>
+      <h1 id="mechanical-design-title" tabindex="-1">Mechanical design and CAD</h1><p>Design a mount that locates a sensor and leaves room for assembly.</p>
+    </header>
+    <div class="lesson-grid">
+      <div>
+        <section class="lesson-part"><h2>Concept and example</h2><p>A sensor bracket defines the sensor pose as well as its physical support. Hole spacing controls fit, flex changes alignment, and a connector may need more clearance than the sensor body. Choose mounting faces and axes before drawing the part.</p></section>
+        <section class="lesson-part"><h2>Practical assignment</h2><p>Model a bracket using a sensor drawing. Dimension the holes, add connector clearance and export a drawing that someone else can check against the mating part.</p>
+          <div class="evidence"><h3>What to submit</h3><p>Keep a dimensioned drawing and a screenshot showing the sensor axes and connector clearance.</p></div>
+        </section>
+        <section class="lesson-part"><h2>Knowledge check</h2>
+          <form class="course-quiz" data-answer="1" data-explanation="Center spacing must match the mating pattern within the available tolerance. A visually similar model may still fail this check.">
+            <fieldset><legend>Which dimension directly controls whether the bracket holes align with the mating holes?</legend>
+              <label><input type="radio" name="choice" value="1" required> Hole center spacing</label>
+              <label><input type="radio" name="choice" value="2" required> Display scale</label>
+              <label><input type="radio" name="choice" value="3" required> Part color</label>
+            </fieldset>
+            <button type="submit" class="small-button" hidden>Check answer</button>
+            <p class="quiz-result" role="status"></p>
+          </form>
+          <noscript><details><summary>Check your answer</summary><p>Hole center spacing. Center spacing must match the mating pattern within the available tolerance. A visually similar model may still fail this check.</p></details></noscript>
+        </section>
+      </div>
+      <aside class="lesson-resources"><h2>Lab and readings</h2><ul><li><a href="sources.html?topic=mechanical-design#library">CAD courses and tools</a></li><li><a href="learn.html#modeling">Connect geometry to a robot model</a></li></ul></aside>
+    </div>
+    <div class="lesson-finish"><label hidden><input type="checkbox" data-module="mechanical-design"> Mark module complete</label>
+      <nav aria-label="Adjacent modules"><a href="#mechanics">← Previous module</a> <a href="#embedded-electronics">Next · Electronics and embedded systems →</a></nav>
+    </div>
+  </article>
+  <article class="course-lesson" id="embedded-electronics" aria-labelledby="embedded-electronics-title">
+    <nav class="lesson-location" aria-label="Course location"><a href="#syllabus">Course syllabus</a> / Unit 02 · Physical robot engineering</nav>
+    <header class="lesson-head"><p class="course-eyebrow">Module 08 of 17</p>
+      <h1 id="embedded-electronics-title" tabindex="-1">Electronics and embedded systems</h1><p>Trace a measurement through power, wiring, firmware and timestamps.</p>
+    </header>
+    <div class="lesson-grid">
+      <div>
+        <section class="lesson-part"><h2>Concept and example</h2><p>A microcontroller can receive a plausible number from the wrong configuration. For a digital sensor, check supply and logic levels, interface, address, units and sampling rate. Logging a timestamp beside each reading reveals timing gaps hidden by a correct average rate.</p></section>
+        <section class="lesson-part"><h2>Practical assignment</h2><p>Choose a sensor data sheet and sketch the interface. Acquire or simulate a timestamped stream. Drop a sample deliberately and make the logger flag the gap.</p>
+          <div class="evidence"><h3>What to submit</h3><p>Keep the interface sketch, expected sample period and a log containing the detected gap.</p></div>
+        </section>
+        <section class="lesson-part"><h2>Knowledge check</h2>
+          <form class="course-quiz" data-answer="2" data-explanation="One second divided by 100 samples is 0.01 seconds, or 10 milliseconds.">
+            <fieldset><legend>At 100 samples per second, what is the expected interval between adjacent samples?</legend>
+              <label><input type="radio" name="choice" value="1" required> 100 ms</label>
+              <label><input type="radio" name="choice" value="2" required> 10 ms</label>
+              <label><input type="radio" name="choice" value="3" required> 1 ms</label>
+            </fieldset>
+            <button type="submit" class="small-button" hidden>Check answer</button>
+            <p class="quiz-result" role="status"></p>
+          </form>
+          <noscript><details><summary>Check your answer</summary><p>10 ms. One second divided by 100 samples is 0.01 seconds, or 10 milliseconds.</p></details></noscript>
+        </section>
+      </div>
+      <aside class="lesson-resources"><h2>Lab and readings</h2><ul><li><a href="sources.html?topic=electronics#library">Electronics references</a></li><li><a href="sources.html?topic=production#library">Firmware and timing</a></li></ul></aside>
+    </div>
+    <div class="lesson-finish"><label hidden><input type="checkbox" data-module="embedded-electronics"> Mark module complete</label>
+      <nav aria-label="Adjacent modules"><a href="#mechanical-design">← Previous module</a> <a href="#sensors-actuators">Next · Sensors and actuators →</a></nav>
+    </div>
+  </article>
+  <article class="course-lesson" id="sensors-actuators" aria-labelledby="sensors-actuators-title">
+    <nav class="lesson-location" aria-label="Course location"><a href="#syllabus">Course syllabus</a> / Unit 02 · Physical robot engineering</nav>
+    <header class="lesson-head"><p class="course-eyebrow">Module 09 of 17</p>
+      <h1 id="sensors-actuators-title" tabindex="-1">Sensors and actuators</h1><p>Choose a measurement that can verify a physical action.</p>
+    </header>
+    <div class="lesson-grid">
+      <div>
+        <section class="lesson-part"><h2>Concept and example</h2><p>LiDAR measures range along a beam. Radar can estimate radial velocity. An IMU senses angular rate and specific force. An actuator changes the physical system. For example, a motor command can request a wheel turn while an encoder measures the resulting shaft rotation.</p></section>
+        <section class="lesson-part"><h2>Practical assignment</h2><p>Use the sensor lab to compare LiDAR and radar on one scene. Then sketch a drive with a motor and encoder. Label the command, the measured quantity, units and one cause of disagreement.</p>
+          <div class="evidence"><h3>What to submit</h3><p>Keep one annotated sensor comparison and a labeled actuator feedback loop.</p></div>
+        </section>
+        <section class="lesson-part"><h2>Knowledge check</h2>
+          <form class="course-quiz" data-answer="3" data-explanation="Doppler measures the radial component. Motion across the line of sight can produce little radial velocity.">
+            <fieldset><legend>Which motion does a single Doppler radar return measure most directly?</legend>
+              <label><input type="radio" name="choice" value="1" required> The complete 3D velocity vector</label>
+              <label><input type="radio" name="choice" value="2" required> The wheel’s shaft angle</label>
+              <label><input type="radio" name="choice" value="3" required> Relative velocity along the line of sight</label>
+            </fieldset>
+            <button type="submit" class="small-button" hidden>Check answer</button>
+            <p class="quiz-result" role="status"></p>
+          </form>
+          <noscript><details><summary>Check your answer</summary><p>Relative velocity along the line of sight. Doppler measures the radial component. Motion across the line of sight can produce little radial velocity.</p></details></noscript>
+        </section>
+      </div>
+      <aside class="lesson-resources"><h2>Lab and readings</h2><ul><li><a href="learn.html#sensing">LiDAR, radar and IMU lab</a></li><li><a href="projects.html#hardware-lab">Motor and encoder lab</a></li></ul></aside>
+    </div>
+    <div class="lesson-finish"><label hidden><input type="checkbox" data-module="sensors-actuators"> Mark module complete</label>
+      <nav aria-label="Adjacent modules"><a href="#embedded-electronics">← Previous module</a> <a href="#kinematics">Next · Robot kinematics →</a></nav>
+    </div>
+  </article>
+  <article class="course-lesson" id="kinematics" aria-labelledby="kinematics-title">
+    <nav class="lesson-location" aria-label="Course location"><a href="#syllabus">Course syllabus</a> / Unit 02 · Physical robot engineering</nav>
+    <header class="lesson-head"><p class="course-eyebrow">Module 10 of 17</p>
+      <h1 id="kinematics-title" tabindex="-1">Robot kinematics</h1><p>Predict where an arm can reach from its joint angles.</p>
+    </header>
+    <div class="lesson-grid">
+      <div>
+        <section class="lesson-part"><h2>Concept and example</h2><p>Forward kinematics maps joint positions to tool pose. Inverse kinematics finds joint positions for a requested pose. A planar two-link arm may reach a point with its elbow in two configurations. Joint limits and obstacles can rule one out.</p></section>
+        <section class="lesson-part"><h2>Practical assignment</h2><p>Compute the endpoint of a two-link arm for three joint configurations. Plot its reachable workspace and test a target beyond the maximum reach.</p>
+          <div class="evidence"><h3>What to submit</h3><p>Keep a workspace plot, link lengths, joint limits and a test for an unreachable target.</p></div>
+        </section>
+        <section class="lesson-part"><h2>Knowledge check</h2>
+          <form class="course-quiz" data-answer="2" data-explanation="At full extension the link lengths add. Joint limits can reduce the reachable set.">
+            <fieldset><legend>Two links are each 0.30 m long. How far can the tool reach from the base at full extension?</legend>
+              <label><input type="radio" name="choice" value="1" required> 0.30 m</label>
+              <label><input type="radio" name="choice" value="2" required> 0.60 m</label>
+              <label><input type="radio" name="choice" value="3" required> 0.90 m</label>
+            </fieldset>
+            <button type="submit" class="small-button" hidden>Check answer</button>
+            <p class="quiz-result" role="status"></p>
+          </form>
+          <noscript><details><summary>Check your answer</summary><p>0.60 m. At full extension the link lengths add. Joint limits can reduce the reachable set.</p></details></noscript>
+        </section>
+      </div>
+      <aside class="lesson-resources"><h2>Lab and readings</h2><ul><li><a href="learn.html#modeling">Model a two-link arm</a></li><li><a href="sources.html?topic=arms#library">Manipulation references</a></li></ul></aside>
+    </div>
+    <div class="lesson-finish"><label hidden><input type="checkbox" data-module="kinematics"> Mark module complete</label>
+      <nav aria-label="Adjacent modules"><a href="#sensors-actuators">← Previous module</a> <a href="#dynamics">Next · Robot dynamics →</a></nav>
+    </div>
+  </article>
+  <article class="course-lesson" id="dynamics" aria-labelledby="dynamics-title">
+    <nav class="lesson-location" aria-label="Course location"><a href="#syllabus">Course syllabus</a> / Unit 02 · Physical robot engineering</nav>
+    <header class="lesson-head"><p class="course-eyebrow">Module 11 of 17</p>
+      <h1 id="dynamics-title" tabindex="-1">Robot dynamics</h1><p>Predict how changing inertia affects acceleration.</p>
+    </header>
+    <div class="lesson-grid">
+      <div>
+        <section class="lesson-part"><h2>Concept and example</h2><p>Two arms can have identical geometry and different torque requirements. For a single rotary inertia with negligible friction and gravity torque, net torque equals inertia times angular acceleration. A payload farther from the axis usually increases inertia.</p></section>
+        <section class="lesson-part"><h2>Practical assignment</h2><p>Apply the same torque to two simulated joint models with different inertias. Measure initial acceleration, then repeat with friction and explain the change.</p>
+          <div class="evidence"><h3>What to submit</h3><p>Plot predicted and measured acceleration and record the assumptions behind the prediction.</p></div>
+        </section>
+        <section class="lesson-part"><h2>Knowledge check</h2>
+          <form class="course-quiz" data-answer="1" data-explanation="Angular acceleration equals net torque divided by inertia under the stated assumptions.">
+            <fieldset><legend>With constant net torque, doubling inertia produces what initial acceleration?</legend>
+              <label><input type="radio" name="choice" value="1" required> Half the original</label>
+              <label><input type="radio" name="choice" value="2" required> Twice the original</label>
+              <label><input type="radio" name="choice" value="3" required> The original</label>
+            </fieldset>
+            <button type="submit" class="small-button" hidden>Check answer</button>
+            <p class="quiz-result" role="status"></p>
+          </form>
+          <noscript><details><summary>Check your answer</summary><p>Half the original. Angular acceleration equals net torque divided by inertia under the stated assumptions.</p></details></noscript>
+        </section>
+      </div>
+      <aside class="lesson-resources"><h2>Lab and readings</h2><ul><li><a href="learn.html#modeling">Compare model and simulation</a></li><li><a href="sources.html?topic=control#library">Dynamics and control readings</a></li></ul></aside>
+    </div>
+    <div class="lesson-finish"><label hidden><input type="checkbox" data-module="dynamics"> Mark module complete</label>
+      <nav aria-label="Adjacent modules"><a href="#kinematics">← Previous module</a> <a href="#feedback-control">Next · Feedback control →</a></nav>
+    </div>
+  </article>
+  <article class="course-lesson" id="feedback-control" aria-labelledby="feedback-control-title">
+    <nav class="lesson-location" aria-label="Course location"><a href="#syllabus">Course syllabus</a> / Unit 02 · Physical robot engineering</nav>
+    <header class="lesson-head"><p class="course-eyebrow">Module 12 of 17</p>
+      <h1 id="feedback-control-title" tabindex="-1">Feedback control</h1><p>Tune a controller and compare error, effort and recovery.</p>
+    </header>
+    <div class="lesson-grid">
+      <div>
+        <section class="lesson-part"><h2>Concept and example</h2><p>A feedback controller changes its command in response to tracking error. A load disturbance can reveal a steady error even when the unloaded response looks good. Integral action can reduce that error, while actuator limits constrain the available correction.</p></section>
+        <section class="lesson-part"><h2>Practical assignment</h2><p>Track a reference with a baseline controller, change the load, and repeat with one controller improvement. Hold the reference, limits and disturbance timing fixed.</p>
+          <div class="evidence"><h3>What to submit</h3><p>Save tracking error, overshoot, settling time and control effort for both runs.</p></div>
+        </section>
+        <section class="lesson-part"><h2>Knowledge check</h2>
+          <form class="course-quiz" data-answer="3" data-explanation="Matching test conditions makes differences in tracking and control effort interpretable.">
+            <fieldset><legend>Which comparison isolates a controller change?</legend>
+              <label><input type="radio" name="choice" value="1" required> Different loads and different references</label>
+              <label><input type="radio" name="choice" value="2" required> Only the best run from each controller</label>
+              <label><input type="radio" name="choice" value="3" required> The same reference and disturbance for both controllers</label>
+            </fieldset>
+            <button type="submit" class="small-button" hidden>Check answer</button>
+            <p class="quiz-result" role="status"></p>
+          </form>
+          <noscript><details><summary>Check your answer</summary><p>The same reference and disturbance for both controllers. Matching test conditions makes differences in tracking and control effort interpretable.</p></details></noscript>
+        </section>
+      </div>
+      <aside class="lesson-resources"><h2>Lab and readings</h2><ul><li><a href="learn.html#feedback">Open the feedback lab</a></li><li><a href="projects.html#examples">Trajectory tracking project</a></li></ul></aside>
+    </div>
+    <div class="lesson-finish"><label hidden><input type="checkbox" data-module="feedback-control"> Mark module complete</label>
+      <nav aria-label="Adjacent modules"><a href="#dynamics">← Previous module</a> <a href="#computer-vision">Next · Computer vision →</a></nav>
+    </div>
+  </article>
+  <article class="course-lesson" id="computer-vision" aria-labelledby="computer-vision-title">
+    <nav class="lesson-location" aria-label="Course location"><a href="#syllabus">Course syllabus</a> / Unit 03 · Perception and autonomy</nav>
+    <header class="lesson-head"><p class="course-eyebrow">Module 13 of 17</p>
+      <h1 id="computer-vision-title" tabindex="-1">Computer vision</h1><p>Measure how calibration and scene conditions affect a visual estimate.</p>
+    </header>
+    <div class="lesson-grid">
+      <div>
+        <section class="lesson-part"><h2>Concept and example</h2><p>A pixel location gives an image coordinate. Turning it into a physical measurement requires assumptions about camera calibration and scene geometry or a depth measurement. A detector can keep finding an object while its distance estimate becomes unreliable.</p></section>
+        <section class="lesson-part"><h2>Practical assignment</h2><p>Estimate the distance to a target of known size in a calibrated scene. Keep a second set of distances or lighting conditions for evaluation and inspect one large error.</p>
+          <div class="evidence"><h3>What to submit</h3><p>Report distance error in meters on the held-out scenes and show a labeled failure image.</p></div>
+        </section>
+        <section class="lesson-part"><h2>Knowledge check</h2>
+          <form class="course-quiz" data-answer="2" data-explanation="Separately collected scenes test whether the calibration and method generalize beyond the data used to choose them.">
+            <fieldset><legend>What gives the most informative estimate of deployment error?</legend>
+              <label><input type="radio" name="choice" value="1" required> Reusing the calibration images</label>
+              <label><input type="radio" name="choice" value="2" required> Testing on separately collected scenes</label>
+              <label><input type="radio" name="choice" value="3" required> Discarding difficult images</label>
+            </fieldset>
+            <button type="submit" class="small-button" hidden>Check answer</button>
+            <p class="quiz-result" role="status"></p>
+          </form>
+          <noscript><details><summary>Check your answer</summary><p>Testing on separately collected scenes. Separately collected scenes test whether the calibration and method generalize beyond the data used to choose them.</p></details></noscript>
+        </section>
+      </div>
+      <aside class="lesson-resources"><h2>Lab and readings</h2><ul><li><a href="learn.html#sensing">Open the perception lab</a></li><li><a href="sources.html?topic=camera#library">Vision and camera references</a></li></ul></aside>
+    </div>
+    <div class="lesson-finish"><label hidden><input type="checkbox" data-module="computer-vision"> Mark module complete</label>
+      <nav aria-label="Adjacent modules"><a href="#feedback-control">← Previous module</a> <a href="#navigation-slam">Next · Navigation, planning and SLAM →</a></nav>
+    </div>
+  </article>
+  <article class="course-lesson" id="navigation-slam" aria-labelledby="navigation-slam-title">
+    <nav class="lesson-location" aria-label="Course location"><a href="#syllabus">Course syllabus</a> / Unit 03 · Perception and autonomy</nav>
+    <header class="lesson-head"><p class="course-eyebrow">Module 14 of 17</p>
+      <h1 id="navigation-slam-title" tabindex="-1">Navigation, planning and SLAM</h1><p>Use a pose estimate to plan a route and diagnose a missed goal.</p>
+    </header>
+    <div class="lesson-grid">
+      <div>
+        <section class="lesson-part"><h2>Concept and example</h2><p>Odometry accumulates small motion errors. A recognizable place can supply a loop closure that constrains earlier poses. A planner then uses an estimated pose and map to find a route. A robot can follow a computed path accurately and still miss its physical goal if its pose estimate has drifted.</p></section>
+        <section class="lesson-part"><h2>Practical assignment</h2><p>Replay a route with a return to the start. Compare odometry and a corrected estimate. Run the same planner with each estimate and check final position against an independent reference.</p>
+          <div class="evidence"><h3>What to submit</h3><p>Keep both trajectories, a map, endpoint error and one example showing how estimation affected navigation.</p></div>
+        </section>
+        <section class="lesson-part"><h2>Knowledge check</h2>
+          <form class="course-quiz" data-answer="1" data-explanation="A consistent tracking trace in a drifting frame can conceal localization error.">
+            <fieldset><legend>The path tracks well in the estimated map but misses the physical goal. What should you test first?</legend>
+              <label><input type="radio" name="choice" value="1" required> Pose and map alignment against a reference</label>
+              <label><input type="radio" name="choice" value="2" required> Display colors</label>
+              <label><input type="radio" name="choice" value="3" required> The length of the log filename</label>
+            </fieldset>
+            <button type="submit" class="small-button" hidden>Check answer</button>
+            <p class="quiz-result" role="status"></p>
+          </form>
+          <noscript><details><summary>Check your answer</summary><p>Pose and map alignment against a reference. A consistent tracking trace in a drifting frame can conceal localization error.</p></details></noscript>
+        </section>
+      </div>
+      <aside class="lesson-resources"><h2>Lab and readings</h2><ul><li><a href="learn.html#state-estimation">Localization and mapping lab</a></li><li><a href="learn.html#planning">Motion planning lab</a></li></ul></aside>
+    </div>
+    <div class="lesson-finish"><label hidden><input type="checkbox" data-module="navigation-slam"> Mark module complete</label>
+      <nav aria-label="Adjacent modules"><a href="#computer-vision">← Previous module</a> <a href="#robot-learning">Next · Machine learning for robots →</a></nav>
+    </div>
+  </article>
+  <article class="course-lesson" id="robot-learning" aria-labelledby="robot-learning-title">
+    <nav class="lesson-location" aria-label="Course location"><a href="#syllabus">Course syllabus</a> / Unit 03 · Perception and autonomy</nav>
+    <header class="lesson-head"><p class="course-eyebrow">Module 15 of 17</p>
+      <h1 id="robot-learning-title" tabindex="-1">Machine learning for robots</h1><p>Evaluate a learned policy against a simple baseline.</p>
+    </header>
+    <div class="lesson-grid">
+      <div>
+        <section class="lesson-part"><h2>Concept and example</h2><p>Choose a task with a measurable outcome before training. For a simulated reach, split demonstrations by entire trial or start pose. Adjacent frames from one trial are strongly related and can leak information into evaluation.</p></section>
+        <section class="lesson-part"><h2>Practical assignment</h2><p>Train or replay an imitation policy on a small reaching task. Compare it with a scripted baseline on the same held-out starts. Record successes, total trials and one failure pattern.</p>
+          <div class="evidence"><h3>What to submit</h3><p>Publish the split rule, baseline, success counts and a short explanation of when learning helped.</p></div>
+        </section>
+        <section class="lesson-part"><h2>Knowledge check</h2>
+          <form class="course-quiz" data-answer="3" data-explanation="Keeping whole trials separate reduces leakage and exercises the intended deployment variation.">
+            <fieldset><legend>Which split best tests generalization to new starts?</legend>
+              <label><input type="radio" name="choice" value="1" required> Random pixels from the same image</label>
+              <label><input type="radio" name="choice" value="2" required> Alternating adjacent frames from one trial</label>
+              <label><input type="radio" name="choice" value="3" required> Entire held-out trials with different starts</label>
+            </fieldset>
+            <button type="submit" class="small-button" hidden>Check answer</button>
+            <p class="quiz-result" role="status"></p>
+          </form>
+          <noscript><details><summary>Check your answer</summary><p>Entire held-out trials with different starts. Keeping whole trials separate reduces leakage and exercises the intended deployment variation.</p></details></noscript>
+        </section>
+      </div>
+      <aside class="lesson-resources"><h2>Lab and readings</h2><ul><li><a href="specializations.html">Choose a robot learning experiment</a></li><li><a href="sources.html?topic=vla#library">Robot learning resources</a></li></ul></aside>
+    </div>
+    <div class="lesson-finish"><label hidden><input type="checkbox" data-module="robot-learning"> Mark module complete</label>
+      <nav aria-label="Adjacent modules"><a href="#navigation-slam">← Previous module</a> <a href="#system-integration">Next · System integration and verification →</a></nav>
+    </div>
+  </article>
+  <article class="course-lesson" id="system-integration" aria-labelledby="system-integration-title">
+    <nav class="lesson-location" aria-label="Course location"><a href="#syllabus">Course syllabus</a> / Unit 04 · Integration and capstone</nav>
+    <header class="lesson-head"><p class="course-eyebrow">Module 16 of 17</p>
+      <h1 id="system-integration-title" tabindex="-1">System integration and verification</h1><p>Measure the whole robot’s response to a component fault.</p>
+    </header>
+    <div class="lesson-grid">
+      <div>
+        <section class="lesson-part"><h2>Concept and example</h2><p>A set of passing components can fail together when timestamps, units or recovery rules disagree. Define what the system should do with a stale observation, then measure from the last valid observation through detection and recovery.</p></section>
+        <section class="lesson-part"><h2>Practical assignment</h2><p>Integrate sensing, estimation, planning and control in simulation. Inject a stale sensor stream and a restart. Trace which component detects each fault and compare observed behavior with a criterion written before the run.</p>
+          <div class="evidence"><h3>What to submit</h3><p>Save the fault matrix, acceptance thresholds, timing traces and any missed criteria.</p></div>
+        </section>
+        <section class="lesson-part"><h2>Knowledge check</h2>
+          <form class="course-quiz" data-answer="2" data-explanation="Interrupting updates during operation exercises detection, downstream behavior and recovery together.">
+            <fieldset><legend>Which test directly checks the system’s stale-data behavior?</legend>
+              <label><input type="radio" name="choice" value="1" required> Restart the visualization only</label>
+              <label><input type="radio" name="choice" value="2" required> Stop sensor updates while the simulated task is running</label>
+              <label><input type="radio" name="choice" value="3" required> Measure CPU use with the robot idle</label>
+            </fieldset>
+            <button type="submit" class="small-button" hidden>Check answer</button>
+            <p class="quiz-result" role="status"></p>
+          </form>
+          <noscript><details><summary>Check your answer</summary><p>Stop sensor updates while the simulated task is running. Interrupting updates during operation exercises detection, downstream behavior and recovery together.</p></details></noscript>
+        </section>
+      </div>
+      <aside class="lesson-resources"><h2>Lab and readings</h2><ul><li><a href="learn.html#system-integration">Open the integration lab</a></li><li><a href="sources.html?topic=assurance#library">Verification methods</a></li></ul></aside>
+    </div>
+    <div class="lesson-finish"><label hidden><input type="checkbox" data-module="system-integration"> Mark module complete</label>
+      <nav aria-label="Adjacent modules"><a href="#robot-learning">← Previous module</a> <a href="#engineering-capstone">Next · Final engineering project →</a></nav>
+    </div>
+  </article>
+  <article class="course-lesson" id="engineering-capstone" aria-labelledby="engineering-capstone-title">
+    <nav class="lesson-location" aria-label="Course location"><a href="#syllabus">Course syllabus</a> / Unit 04 · Integration and capstone</nav>
+    <header class="lesson-head"><p class="course-eyebrow">Module 17 of 17</p>
+      <h1 id="engineering-capstone-title" tabindex="-1">Final engineering project</h1><p>Defend an engineering decision with repeatable evidence.</p>
+    </header>
+    <div class="lesson-grid">
+      <div>
+        <section class="lesson-part"><h2>Concept and example</h2><p>A useful capstone asks a narrow question. For example, does a fused pose estimate improve waypoint completion under intermittent observations? Decide the baseline, metric and test conditions in advance. A negative result still teaches something when the comparison is fair.</p></section>
+        <section class="lesson-part"><h2>Practical assignment</h2><p>Choose a platform and one method to change. Run repeated baseline and modified trials on held-out conditions. Package the environment, commands, results and one failure another engineer can reproduce.</p>
+          <div class="evidence"><h3>What to submit</h3><p>Submit a reproducible build, a results table with variation across trials, a failure analysis and a short account of where the conclusion applies.</p></div>
+        </section>
+        <section class="lesson-part"><h2>Knowledge check</h2>
+          <form class="course-quiz" data-answer="1" data-explanation="A matched comparison isolates the intended change. Repeated trials show how much results vary.">
+            <fieldset><legend>Which result most directly supports attributing a change to your method?</legend>
+              <label><input type="radio" name="choice" value="1" required> Paired baseline and modified trials under the same held-out conditions</label>
+              <label><input type="radio" name="choice" value="2" required> A single successful demonstration</label>
+              <label><input type="radio" name="choice" value="3" required> A different task for each method</label>
+            </fieldset>
+            <button type="submit" class="small-button" hidden>Check answer</button>
+            <p class="quiz-result" role="status"></p>
+          </form>
+          <noscript><details><summary>Check your answer</summary><p>Paired baseline and modified trials under the same held-out conditions. A matched comparison isolates the intended change. Repeated trials show how much results vary.</p></details></noscript>
+        </section>
+      </div>
+      <aside class="lesson-resources"><h2>Lab and readings</h2><ul><li><a href="learn.html#capstone">Capstone assessment criteria</a></li><li><a href="projects.html#github-pages">Portfolio examples</a></li></ul></aside>
+    </div>
+    <div class="lesson-finish"><label hidden><input type="checkbox" data-module="engineering-capstone"> Mark module complete</label>
+      <nav aria-label="Adjacent modules"><a href="#system-integration">← Previous module</a> <a href="#syllabus">Return to syllabus</a></nav>
+    </div>
+  </article>
+</main>
+<footer class="wrap footer"><span>Robotics Field Guide</span><a href="#syllabus">Course syllabus</a></footer>
+</body>
+</html>
