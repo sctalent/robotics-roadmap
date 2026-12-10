@@ -43,7 +43,7 @@
           <button type="button" aria-pressed="true" data-domain=""><span>All branches</span><span class="collection-count" aria-hidden="true"></span></button>
           <button type="button" aria-pressed="false" data-domain="software" data-domain-topics="systems linux ros production deployment"><span>Software &amp; embedded systems</span><span class="collection-count" aria-hidden="true"></span></button>
           <button type="button" aria-pressed="false" data-domain="sensing" data-domain-topics="camera jetson"><span>Sensing &amp; edge computing</span><span class="collection-count" aria-hidden="true"></span></button>
-          <button type="button" aria-pressed="false" data-domain="design" data-domain-topics="hardware-engineering control simulation"><span>Robot design &amp; control</span><span class="collection-count" aria-hidden="true"></span></button>
+          <button type="button" aria-pressed="false" data-domain="design" data-domain-topics="mechanical-design electronics hardware-engineering control simulation"><span>Robot design &amp; control</span><span class="collection-count" aria-hidden="true"></span></button>
           <button type="button" aria-pressed="false" data-domain="autonomy" data-domain-topics="navigation driving industry"><span>Navigation &amp; system integration</span><span class="collection-count" aria-hidden="true"></span></button>
           <button type="button" aria-pressed="false" data-domain="learning" data-domain-topics="arms vla datasets"><span>Manipulation &amp; robot learning</span><span class="collection-count" aria-hidden="true"></span></button>
           <button type="button" aria-pressed="false" data-domain="methods" data-domain-topics="geometry estimation motion"><span>Geometry, estimation &amp; planning</span><span class="collection-count" aria-hidden="true"></span></button>
@@ -331,6 +331,11 @@
             <small>Open Robotics · News feed</small>
             <span class="source-note">Follow official project announcements across ROS, Gazebo and the Open Robotics ecosystem.</span>
           </li>
+          <li data-kind="Docs" data-purpose="Build &amp; reproduce" data-topics="simulation camera">
+            <a href="https://docs.ros.org/en/lyrical/Developer-Tools/Visualization/RViz/RViz-User-Guide/RViz-User-Guide.html">RViz user guide · ROS 2 Lyrical</a>
+            <small>ROS 2 project · Docs</small>
+            <span class="source-note">Choose a fixed frame and inspect transforms, scans and point clouds. Save an RViz configuration you can reproduce from a bag.</span>
+          </li>
         </ul>
       </details>
       <details data-topic="production">
@@ -371,6 +376,21 @@
             <a href="https://www.espressif.com/en/products/devkits">ESP development kits ↗</a>
             <small>Espressif · Hardware guide</small>
             <span class="source-note">Find the board pinout, schematic and supported ESP-IDF target.</span>
+          </li>
+          <li data-kind="Docs" data-purpose="Technical reference" data-topics="electronics hardware-engineering" data-company="STMicroelectronics">
+            <a href="https://www.st.com/en/microcontrollers-microprocessors/stm32-32-bit-arm-cortex-mcUs/products.html">STM32 microcontroller selector</a>
+            <small>STMicroelectronics · Docs</small>
+            <span class="source-note">Pick a part based on timers, ADC channels and communication interfaces. Read the exact device datasheet before choosing pins or peripherals.</span>
+          </li>
+          <li data-kind="Tutorial" data-purpose="Build &amp; reproduce" data-topics="systems assurance" data-company="Memfault">
+            <a href="https://interrupt.memfault.com/blog/unit-testing-basics">Embedded C/C++ unit testing basics</a>
+            <small>Memfault Interrupt · Tutorial</small>
+            <span class="source-note">Test parsing, unit conversion or timeout logic on a host. Put board-specific I/O behind a testable interface.</span>
+          </li>
+          <li data-kind="Book" data-purpose="Foundations" data-topics="systems">
+            <a href="https://www.oreilly.com/library/view/making-embedded-systems/9781098151539/">Making Embedded Systems, 2nd edition</a>
+            <small>Elecia White · O’Reilly · Book</small>
+            <span class="source-note">Study timing, debugging and firmware architecture with a small board project. Commercial book.</span>
           </li>
         </ul>
       </details>
@@ -435,9 +455,9 @@
             <span class="source-note">Use the r39.2.2 overview to identify the Argus capture path and the interfaces for camera bring-up.</span>
           </li>
           <li data-kind="Docs" data-purpose="Technical reference">
-            <a href="https://github.com/opencv/opencv/tree/4.x/doc">OpenCV 4.x documentation source ↗</a>
+            <a href="https://docs.opencv.org/5.x/">OpenCV 5.x documentation ↗</a>
             <small>OpenCV project · Docs</small>
-            <span class="source-note">Read the upstream camera calibration, image processing and tracking references.</span>
+            <span class="source-note">Use the current OpenCV 5 series for new standalone experiments. For ROS and vendor integrations check which OpenCV major version the installed packages target.</span>
           </li>
           <li data-kind="Course" data-purpose="Foundations">
             <a href="https://github.com/OpenCV-University">OpenCV University course materials ↗</a>
@@ -508,6 +528,16 @@
             <a href="https://web.stanford.edu/class/cs231a/syllabus.html">Computer Vision (CS231A) · Open course notes</a>
             <small>Stanford University · Course</small>
             <span class="source-note">Use the public notes on camera models and epipolar geometry before trying a two-view reconstruction.</span>
+          </li>
+          <li data-kind="Book" data-purpose="Advanced methods" data-topics="estimation">
+            <a href="https://szeliski.org/Book/">Computer Vision: Algorithms and Applications, 2nd edition</a>
+            <small>Richard Szeliski · Book</small>
+            <span class="source-note">Use the free text to compare feature matching, stereo and reconstruction. Check where each method assumes a calibrated camera.</span>
+          </li>
+          <li data-kind="Tutorial" data-purpose="Build &amp; reproduce" data-topics="estimation navigation">
+            <a href="https://pcl.readthedocs.io/projects/tutorials/en/latest/voxel_grid.html">Point Cloud Library · VoxelGrid tutorial</a>
+            <small>Point Cloud Library project · Tutorial</small>
+            <span class="source-note">Vary voxel size and measure point count, processing time and loss of thin structures before registration.</span>
           </li>
         </ul>
       </details>
@@ -624,6 +654,53 @@
             <a href="https://docs.openvino.ai/2026/get-started/learn-openvino/openvino-samples/benchmark-tool.html">OpenVINO Benchmark Tool</a>
             <small>Intel · Tutorial</small>
             <span class="source-note">Measure latency and throughput under the same model, input shape and execution settings.</span>
+          </li>
+        </ul>
+      </details>
+      <details data-topic="mechanical-design">
+        <summary>Mechanical design &amp; CAD</summary>
+        <p>Start by estimating load and range of motion. Choose either CAD tool to model a bracket or mechanism, check assembly clearance and produce a dimensioned drawing.</p>
+        <ul class="reading">
+          <li data-kind="Course" data-purpose="Foundations" data-topics="control hardware-engineering" data-source-type="university">
+            <a href="https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/">Classical Mechanics (8.01SC)</a>
+            <small>MIT OpenCourseWare · Course</small>
+            <span class="source-note">Use force, torque, work and energy to check your model before comparing it with simulation.</span>
+          </li>
+          <li data-kind="Course" data-purpose="Build &amp; reproduce" data-topics="hardware-engineering control" data-source-type="university">
+            <a href="https://ocw.mit.edu/courses/2-007-design-and-manufacturing-i-spring-2009/">Design and Manufacturing I (2.007)</a>
+            <small>MIT OpenCourseWare · Course</small>
+            <span class="source-note">Use the design exercises to compare mechanisms and justify a choice using load, packaging and manufacturing constraints.</span>
+          </li>
+          <li data-kind="Tutorial" data-purpose="Build &amp; reproduce" data-topics="hardware-engineering">
+            <a href="https://github.com/FreeCAD/FreeCAD-documentation/blob/main/wiki/Creating_a_simple_part_with_PartDesign.md">FreeCAD Part Design tutorial</a>
+            <small>FreeCAD project · Tutorial</small>
+            <span class="source-note">Constrain a sketch, create a solid and add mounting holes. Change one dimension and check whether the part updates correctly.</span>
+          </li>
+          <li data-kind="Course" data-purpose="Build &amp; reproduce" data-topics="hardware-engineering" data-company="Onshape">
+            <a href="https://learn.onshape.com/learn/learning-path/introduction-to-cad">Onshape CAD Basics</a>
+            <small>Onshape · Course</small>
+            <span class="source-note">Use the browser-based course to make a parametric bracket and check fit in an assembly. Sign-in may be required.</span>
+          </li>
+        </ul>
+      </details>
+      <details data-topic="electronics">
+        <summary>Electronics &amp; PCB design</summary>
+        <p>Follow a signal from a sensor through conditioning to the microcontroller. Verify the input range and noise budget before turning a breadboard design into a PCB.</p>
+        <ul class="reading">
+          <li data-kind="Course" data-purpose="Foundations" data-topics="camera hardware-engineering" data-company="Texas Instruments">
+            <a href="https://www.ti.com/en-us/design-development/educational-resources/video/series/precision-labs/ti-precision-labs-op-amps">TI Precision Labs · Op amps</a>
+            <small>Texas Instruments · Course</small>
+            <span class="source-note">Study gain, bandwidth and output limits. Explain where a simple sensor amplifier would clip or amplify noise.</span>
+          </li>
+          <li data-kind="Tutorial" data-purpose="Advanced methods" data-topics="camera production" data-company="Analog Devices">
+            <a href="https://www.analog.com/media/en/training-seminars/tutorials/MT-001.pdf">ADC quantization and signal-to-noise ratio</a>
+            <small>Analog Devices · Tutorial</small>
+            <span class="source-note">Use this application tutorial to estimate ideal quantization noise, then compare it with measurements or the converter datasheet.</span>
+          </li>
+          <li data-kind="Tutorial" data-purpose="Build &amp; reproduce" data-topics="production hardware-engineering">
+            <a href="https://docs.kicad.org/10.0/en/getting_started_in_kicad/getting_started_in_kicad.html">Getting Started in KiCad 10</a>
+            <small>KiCad project · Tutorial</small>
+            <span class="source-note">Turn a low-voltage sensor interface into a schematic and PCB. Run electrical and design rule checks and save the revision.</span>
           </li>
         </ul>
       </details>
@@ -792,6 +869,16 @@
             <small>MIT OpenCourseWare · Course</small>
             <span class="source-note">Use the lecture notes and assignments to derive a feedback controller and measure step response and stability.</span>
           </li>
+          <li data-kind="Book" data-purpose="Foundations" data-topics="geometry" data-source-type="university">
+            <a href="https://www.cds.caltech.edu/~murray/FBS/Second_Edition.html">Feedback Systems, 2nd edition</a>
+            <small>Karl J. Åström and Richard M. Murray · Caltech · Book</small>
+            <span class="source-note">Use the freely available chapters on modeling, feedback and PID. Derive a closed-loop response before tuning in simulation.</span>
+          </li>
+          <li data-kind="Docs" data-purpose="Build &amp; reproduce" data-topics="simulation">
+            <a href="https://python-control.readthedocs.io/en/stable/">Python Control Systems Library</a>
+            <small>Python Control project · Docs</small>
+            <span class="source-note">Plot step responses and compare settling time and overshoot under the same plant and initial conditions.</span>
+          </li>
         </ul>
       </details>
       <details data-topic="simulation">
@@ -939,6 +1026,11 @@
             <small>Arizona State University · RAS 598 project team · Engineering article</small>
             <span class="source-note">Use the report as a portfolio example. Trace how the exploration node chooses a goal and document what happens when the robot cannot reach it.</span>
           </li>
+          <li data-kind="Tutorial" data-purpose="Build &amp; reproduce" data-topics="simulation">
+            <a href="https://jderobot.github.io/RoboticsAcademy/exercises/AutonomousCars/global_navigation/">Robotics Academy · Global Navigation</a>
+            <small>JdeRobot · Tutorial</small>
+            <span class="source-note">Compare planned paths on the exercise’s simulated map, then create a harder goal and explain the failure. Use the exercise’s documented environment.</span>
+          </li>
         </ul>
       </details>
       <details data-topic="driving">
@@ -1070,6 +1162,11 @@
             <a href="https://www.kuka.com/en-us/case-studies">KUKA automation case studies</a>
             <small>KUKA · Engineering hub</small>
             <span class="source-note">Pick a work cell and diagram the robot, tooling, fixtures and interfaces required to reproduce the workflow.</span>
+          </li>
+          <li data-kind="Engineering hub" data-purpose="Technical reference" data-topics="ros arms assurance">
+            <a href="https://rosindustrial.org/">ROS-Industrial</a>
+            <small>ROS-Industrial Consortium · Engineering hub</small>
+            <span class="source-note">Find integration projects and drivers for industrial robots. Check controller, driver and ROS distribution before reusing a setup.</span>
           </li>
         </ul>
       </details>
@@ -1248,6 +1345,16 @@
             <small>Figure · News feed</small>
             <span class="source-note">Follow company announcements about policy architecture, hardware and factory work. Read the underlying technical or operator source when available.</span>
           </li>
+          <li data-kind="Tutorial" data-purpose="Build &amp; reproduce" data-topics="arms datasets" data-company="Hugging Face">
+            <a href="https://huggingface.co/docs/lerobot/main/en/getting_started_real_world_robot">LeRobot · From demonstrations to a learned policy</a>
+            <small>Hugging Face · Tutorial</small>
+            <span class="source-note">Follow the recording, training and evaluation sequence. Keep test starts and object poses separate from demonstration collection.</span>
+          </li>
+          <li data-kind="Tutorial" data-purpose="Foundations" data-topics="control" data-company="OpenAI">
+            <a href="https://spinningup.openai.com/en/latest/">Spinning Up · Deep reinforcement learning concepts</a>
+            <small>OpenAI · Tutorial</small>
+            <span class="source-note">Read the explanations of value functions, policy gradients and exploration. Use the concepts with a maintained simulator for new experiments.</span>
+          </li>
         </ul>
       </details>
       <details data-topic="datasets">
@@ -1308,7 +1415,7 @@
       </details>
       <details data-topic="geometry">
         <summary>Geometry &amp; probability</summary>
-        <p>Start with coordinate frames and probability. Transform a noisy measurement into the world frame and explain which uncertainties propagate.</p>
+        <p>Review only the math prerequisites you need. Use vectors and least squares to work with frames and noisy measurements, calculus to reason about motion, and probability to track uncertainty.</p>
         <ul class="reading">
           <li data-kind="Book" data-purpose="Foundations" data-topics="navigation field" data-source-type="university">
             <a href="https://www.roboticsbook.org/intro.html">Introduction to Robotics and Perception</a>
@@ -1319,6 +1426,21 @@
             <a href="https://roboticsproceedings.org/">Robotics: Science and Systems proceedings</a>
             <small>RSS Foundation · Research collection</small>
             <span class="source-note">Choose a paper in your branch from the 2026 volume. Find its baseline, evaluation protocol and hardest failure before trying to reproduce a result.</span>
+          </li>
+          <li data-kind="Course" data-purpose="Foundations" data-topics="control" data-source-type="university">
+            <a href="https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/">Linear Algebra (18.06SC)</a>
+            <small>MIT OpenCourseWare · Course</small>
+            <span class="source-note">Work through vectors, projections and least squares before fitting a landmark or composing robot transforms.</span>
+          </li>
+          <li data-kind="Course" data-purpose="Foundations" data-topics="control" data-source-type="university">
+            <a href="https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/">Single Variable Calculus (18.01SC)</a>
+            <small>MIT OpenCourseWare · Course</small>
+            <span class="source-note">Use the derivatives and integration exercises to connect position, velocity and acceleration before studying Jacobians.</span>
+          </li>
+          <li data-kind="Course" data-purpose="Foundations" data-topics="estimation" data-source-type="university">
+            <a href="https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/">Applied Probability (6.041SC)</a>
+            <small>MIT OpenCourseWare · Course</small>
+            <span class="source-note">Study conditional probability, random variables and estimation. Predict how noisy observations change a pose estimate.</span>
           </li>
         </ul>
       </details>
@@ -1684,7 +1806,7 @@
       </a>
       <a class="research-card" href="sources.html?branch=design#library" style="--research-accent: #88501b">
         <h3>Robot design &amp; control</h3>
-        <p>Sensors, actuators, kinematics, dynamics and simulation.</p>
+        <p>Mechanisms, CAD, electronics, actuators, control and simulation.</p>
       </a>
       <a class="research-card" href="sources.html?branch=autonomy#library" style="--research-accent: #2f6758">
         <h3>Navigation &amp; system integration</h3>

@@ -118,8 +118,9 @@
           <h3>Start with these resources</h3>
           <ul class="reading">
             <li data-kind="Book" data-purpose="Foundations"><a href="https://www.roboticsbook.org/intro.html">Introduction to Robotics and Perception</a><small>Dellaert and Hutchinson · Book</small></li>
+            <li data-kind="Course" data-purpose="Foundations" data-source-type="university"><a href="https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/">Review linear algebra · MIT</a><small>MIT OpenCourseWare · Course</small></li>
           </ul>
-          <p class="stage-library"><a href="sources.html?topic=geometry#library">Browse related sources</a></p>
+          <p class="stage-library"><a href="sources.html?topic=geometry#library">Find calculus and probability refreshers</a></p>
           <label class="complete-area" hidden><input type="checkbox" data-stage="math"> Mark this stage complete</label>
         </div>
       </details>
@@ -143,6 +144,7 @@
           <ul class="reading">
             <li data-kind="Tutorial" data-purpose="Foundations"><a href="https://docs.ros.org/en/lyrical/Get-Started/Introducing-Turtlesim/Introducing-Turtlesim.html">ROS 2 Lyrical · First exercise with turtlesim</a><small>ROS 2 documentation · Tutorial</small></li>
             <li data-kind="Tutorial" data-purpose="Build &amp; reproduce"><a href="https://gazebosim.org/docs/jetty/tutorials/">Gazebo Jetty simulation tutorials</a><small>Gazebo · Tutorial</small></li>
+            <li data-kind="Docs" data-purpose="Build &amp; reproduce"><a href="https://docs.ros.org/en/lyrical/Developer-Tools/Visualization/RViz/RViz-User-Guide/RViz-User-Guide.html">RViz user guide · ROS 2 Lyrical</a><small>ROS 2 project · Docs</small></li>
           </ul>
           <p class="stage-library"><a href="sources.html?topic=ros#library">Browse related sources</a></p>
           <label class="complete-area" hidden><input type="checkbox" data-stage="robot-software"> Mark this stage complete</label>
@@ -171,8 +173,9 @@
           <h3>Start with these resources</h3>
           <ul class="reading">
             <li data-kind="Book" data-purpose="Foundations"><a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/">Modern Robotics · Northwestern</a><small>Northwestern University · Book</small></li>
+            <li data-kind="Course" data-purpose="Build &amp; reproduce" data-source-type="university"><a href="https://ocw.mit.edu/courses/2-007-design-and-manufacturing-i-spring-2009/">Design a mechanism · MIT 2.007</a><small>MIT OpenCourseWare · Course</small></li>
           </ul>
-          <p class="stage-library"><a href="sources.html?topic=control#library">Browse related sources</a></p>
+          <p class="stage-library"><a href="sources.html?topic=mechanical-design#library">Mechanical design and CAD</a> · <a href="sources.html?topic=control#library">Kinematics and dynamics</a></p>
           <label class="complete-area" hidden><input type="checkbox" data-stage="modeling"> Mark this stage complete</label>
         </div>
       </details>
@@ -196,6 +199,7 @@
           <ul class="reading">
             <li data-kind="Course" data-purpose="Foundations"><a href="https://ocw.mit.edu/courses/16-30-feedback-control-systems-fall-2010/">Feedback Control Systems · MIT</a><small>MIT OpenCourseWare · Course</small></li>
             <li data-kind="Book" data-purpose="Advanced methods"><a href="https://underactuated.mit.edu/">Underactuated Robotics · MIT</a><small>MIT · Book</small></li>
+            <li data-kind="Docs" data-purpose="Build &amp; reproduce"><a href="https://python-control.readthedocs.io/en/stable/">Python Control Systems Library</a><small>Python Control project · Docs</small></li>
           </ul>
           <p class="stage-library"><a href="sources.html?topic=control#library">Browse related sources</a></p>
           <label class="complete-area" hidden><input type="checkbox" data-stage="feedback"> Mark this stage complete</label>
@@ -220,6 +224,7 @@
           <h3>Start with these resources</h3>
           <ul class="reading">
             <li data-kind="Course" data-purpose="Advanced methods"><a href="https://web.stanford.edu/class/cs231a/syllabus.html">Computer Vision CS231A · Stanford</a><small>Stanford University · Course</small></li>
+            <li data-kind="Tutorial" data-purpose="Build &amp; reproduce"><a href="https://pcl.readthedocs.io/projects/tutorials/en/latest/voxel_grid.html">Point Cloud Library · VoxelGrid tutorial</a><small>Point Cloud Library project · Tutorial</small></li>
           </ul>
           <p class="stage-library"><a href="sources.html?topic=camera#library">Browse related sources</a></p>
           <label class="complete-area" hidden><input type="checkbox" data-stage="sensing"> Mark this stage complete</label>
@@ -332,7 +337,7 @@
           <h3>Robot learning &amp; embodied AI</h3>
           <p><strong>Start after</strong> · A classical baseline, logged data and a measurable task.</p>
           <p>Start with imitation learning or reinforcement learning. Compare a learned policy with your baseline under held-out starts. Add language conditioning when it changes the task.</p>
-          <p><a href="sources.html?topic=vla#library">Browse robot learning &amp; embodied ai sources</a></p>
+          <p><a href="sources.html?topic=vla#library">Browse robot learning &amp; embodied AI sources</a></p>
         </article>
         <article class="reference-box">
           <h3>Multi-robot systems</h3>
@@ -349,8 +354,8 @@
         <article class="reference-box">
           <h3>Embedded systems &amp; edge robotics</h3>
           <p><strong>Start after</strong> · Robot software, sensing and system integration.</p>
-          <p>Use the Jetson labs to bring up a camera, deploy inference and profile a complete pipeline for throughput, power and reliability.</p>
-          <p><a href="embedded.html">Open the embedded robotics labs</a></p>
+          <p>Choose either a microcontroller sensor path or an edge-computing path. Build a repeatable data pipeline and measure timing, power and recovery.</p>
+          <p><a href="sources.html?topic=electronics#library">Electronics and PCB design</a> · <a href="sources.html?topic=production#library">Firmware</a> · <a href="embedded.html">Jetson labs</a></p>
         </article>
       </div>
     </section>
