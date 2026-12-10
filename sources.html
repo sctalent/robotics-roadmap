@@ -45,7 +45,7 @@
           <h3 class="source-subject-heading">Choose a branch</h3>
           <button type="button" aria-pressed="true" data-domain=""><span>All branches</span><span class="collection-count" aria-hidden="true"></span></button>
           <button type="button" aria-pressed="false" data-domain="software" data-domain-topics="systems linux ros production deployment"><span>Software &amp; embedded systems</span><span class="collection-count" aria-hidden="true"></span></button>
-          <button type="button" aria-pressed="false" data-domain="sensing" data-domain-topics="camera jetson"><span>Sensing &amp; edge computing</span><span class="collection-count" aria-hidden="true"></span></button>
+          <button type="button" aria-pressed="false" data-domain="sensing" data-domain-topics="range-inertial camera jetson"><span>Sensing &amp; edge computing</span><span class="collection-count" aria-hidden="true"></span></button>
           <button type="button" aria-pressed="false" data-domain="design" data-domain-topics="mechanical-design electronics hardware-engineering control simulation"><span>Robot design &amp; control</span><span class="collection-count" aria-hidden="true"></span></button>
           <button type="button" aria-pressed="false" data-domain="autonomy" data-domain-topics="navigation driving industry"><span>Navigation &amp; system integration</span><span class="collection-count" aria-hidden="true"></span></button>
           <button type="button" aria-pressed="false" data-domain="learning" data-domain-topics="arms vla datasets"><span>Manipulation &amp; robot learning</span><span class="collection-count" aria-hidden="true"></span></button>
@@ -430,6 +430,37 @@
             <a href="https://docs.aws.amazon.com/iot/">AWS IoT documentation hub ↗</a>
             <small>Amazon Web Services · Engineering hub</small>
             <span class="source-note">Compare IoT services for provisioning, messaging and fleet management.</span>
+          </li>
+        </ul>
+      </details>
+      <details data-topic="range-inertial">
+        <summary>LiDAR, radar &amp; IMUs</summary>
+        <p>Start with the three sensor introductions. Use the calibration reference to investigate IMU error, then compare radar and LiDAR on an Oxford drive.</p>
+        <ul class="reading">
+          <li data-kind="Engineering article" data-purpose="Foundations" data-company="Ouster">
+            <a href="https://ouster.com/insights/what-is-lidar">How LiDAR measures range</a>
+            <small>Ouster · Engineering article</small>
+            <span class="source-note">Follow a laser pulse from emission to return, then identify a wall in a point cloud.</span>
+          </li>
+          <li data-kind="Course" data-purpose="Foundations" data-company="Texas Instruments">
+            <a href="https://www.ti.com/en-us/design-development/educational-resources/video/series/mmwave-training-series">FMCW radar fundamentals</a>
+            <small>Texas Instruments · Course</small>
+            <span class="source-note">Work through modules 1–3 on range, phase and radial velocity. Use module 5 for angle estimation.</span>
+          </li>
+          <li data-kind="Engineering article" data-purpose="Foundations" data-company="VectorNav">
+            <a href="https://www.vectornav.com/resources/inertial-navigation-primer/theory-of-operation/theory-inertial">IMU fundamentals</a>
+            <small>VectorNav · Engineering article</small>
+            <span class="source-note">Identify the accelerometer and gyroscope channels, then compare the effect of bias on each.</span>
+          </li>
+          <li data-kind="Hardware guide" data-purpose="Technical reference" data-company="VectorNav" data-topics="estimation">
+            <a href="https://www.vectornav.com/resources/inertial-navigation-primer/specifications--and--error-budgets/specs-imucal">IMU calibration and characterization</a>
+            <small>VectorNav · Hardware guide</small>
+            <span class="source-note">Use stationary measurements at known orientations to investigate accelerometer bias and scale.</span>
+          </li>
+          <li data-kind="Dataset" data-purpose="Build &amp; reproduce" data-github-pages data-topics="datasets navigation">
+            <a href="https://oxford-robotics-institute.github.io/radar-robotcar-dataset/">Oxford Radar RobotCar dataset</a>
+            <small>Oxford Robotics Institute · Dataset</small>
+            <span class="source-note">Compare radar and LiDAR observations from the same drive. Registration is required for downloads.</span>
           </li>
         </ul>
       </details>

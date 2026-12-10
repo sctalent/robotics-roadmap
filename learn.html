@@ -253,19 +253,27 @@
         <div class="stage-body">
           <p><strong>Prerequisites</strong> · Robot frames, simulation and data logging.</p>
           <h3>Study</h3>
-          <p>Learn what cameras, lidar, encoders and IMUs measure. Study intrinsics, extrinsics, synchronization, noise and bias, then build a geometric or learned perception baseline.</p>
+          <p>Use a LiDAR scan to locate a surface, then study how radar estimates range and motion along the line of sight. For an inertial measurement unit (IMU), distinguish angular rate from specific force and observe how tilting a stationary sensor changes its accelerometer readings. Relate each measurement to its timestamp, units and sensor frame.</p>
           <div class="lab">
             <h3>Build</h3>
-            <p>Estimate object pose or obstacle distance in a recorded or simulated scene. Change occlusion, lighting or sensor noise one variable at a time.</p>
+            <p>Choose one exercise. Compare a building edge in radar and LiDAR scans from the same Oxford drive using nearby timestamps and the supplied frame transforms. Or estimate obstacle distance in a camera scene and vary lighting or occlusion.</p>
             <h3>Show you’re ready</h3>
             <p>Report calibration and task error on data you did not use for tuning. Include failure examples, per-scenario results and latency.</p>
           </div>
-          <h3>Start with these resources</h3>
+          <h3>LiDAR, radar and IMU readings</h3>
+          <ul class="reading">
+            <li data-kind="Engineering article" data-purpose="Foundations" data-company="Ouster"><a href="https://ouster.com/insights/what-is-lidar">How LiDAR measures range</a><small>Ouster · Engineering article</small></li>
+            <li data-kind="Course" data-purpose="Foundations" data-company="Texas Instruments"><a href="https://www.ti.com/en-us/design-development/educational-resources/video/series/mmwave-training-series">FMCW radar fundamentals</a><small>Texas Instruments · Course</small></li>
+            <li data-kind="Engineering article" data-purpose="Foundations" data-company="VectorNav"><a href="https://www.vectornav.com/resources/inertial-navigation-primer/theory-of-operation/theory-inertial">IMU fundamentals</a><small>VectorNav · Engineering article</small></li>
+            <li data-kind="Hardware guide" data-purpose="Technical reference" data-company="VectorNav" data-topics="estimation"><a href="https://www.vectornav.com/resources/inertial-navigation-primer/specifications--and--error-budgets/specs-imucal">IMU calibration and characterization</a><small>VectorNav · Hardware guide</small></li>
+            <li data-kind="Dataset" data-purpose="Build &amp; reproduce" data-github-pages data-topics="datasets navigation"><a href="https://oxford-robotics-institute.github.io/radar-robotcar-dataset/">Oxford Radar RobotCar dataset</a><small>Oxford Robotics Institute · Dataset</small></li>
+          </ul>
+          <h3>Camera and point-cloud methods</h3>
           <ul class="reading">
             <li data-kind="Course" data-purpose="Advanced methods"><a href="https://web.stanford.edu/class/cs231a/syllabus.html">Computer Vision CS231A · Stanford</a><small>Stanford University · Course</small></li>
             <li data-kind="Tutorial" data-purpose="Build &amp; reproduce"><a href="https://pcl.readthedocs.io/projects/tutorials/en/latest/voxel_grid.html">Point Cloud Library · VoxelGrid tutorial</a><small>Point Cloud Library project · Tutorial</small></li>
           </ul>
-          <p class="stage-library"><a href="sources.html?topic=camera#library">Browse related sources</a></p>
+          <p class="stage-library"><a href="sources.html?topic=range-inertial#library">Browse LiDAR, radar and IMU sources</a> · <a href="sources.html?topic=camera#library">Camera and vision sources</a></p>
           <label class="complete-area" hidden><input type="checkbox" data-stage="sensing"> Mark this stage complete</label>
         </div>
       </details>
