@@ -530,3 +530,56 @@ progress::-moz-progress-bar { background: var(--teal); }
 .route-lab { margin: 18px 0; }
 .route-lab h4 { margin: 0 0 8px; }
 .route-lab > p:last-child { margin: 10px 0 0; }
+
+.section-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+.section-switcher a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 3px solid transparent;
+  color: var(--muted);
+  font-size: .94rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.section-switcher a[aria-current] { border-color: var(--teal); color: var(--ink); }
+.section-switcher a:hover { color: var(--teal); text-decoration: underline; }
+.home-directory {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+.home-directory article {
+  padding: clamp(18px, 2.4vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+}
+.home-directory h2 { margin-bottom: 10px; font-size: 1.4rem; }
+.home-directory h2 a { color: var(--ink); }
+.home-directory p, .project-group > p { color: var(--muted); }
+.home-directory ul { list-style: none; padding: 10px 0 0; border-top: 1px solid var(--line); }
+.home-directory li a { display: inline-block; padding: 5px 0; }
+.branch-group, .project-group { margin: 26px 0; }
+.project-group h2, .branch-group h2 { margin-bottom: 10px; font-size: 1.35rem; }
+.specialty-grid h2 { font-size: 1.13rem; }
+.course-next { margin: 12px 0 20px; padding-left: 14px; border-left: 3px solid #87b7ac; }
+.route-lab summary, .mobile-chapters summary { font-weight: 720; }
+.route-lab[open] > summary { margin-bottom: 12px; }
+.mobile-chapters { display: none; }
+@media (max-width: 760px) {
+  .home-directory { grid-template-columns: 1fr; }
+  .mobile-chapters { display: block; margin-bottom: 16px; }
+  .mobile-chapters a { display: inline-block; padding: 4px 0; }
+  .section-switcher { gap: 0 14px; }
+}
+@media print {
+  .section-switcher, .mobile-chapters { display: none; }
+}

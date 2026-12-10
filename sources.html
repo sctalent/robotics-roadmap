@@ -21,20 +21,23 @@
     </a>
     <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="page-nav" aria-expanded="false" hidden>Menu</button>
     <nav id="page-nav" aria-label="Main navigation">
-      <a href="./">Home</a>
-      <a href="learn.html">Learning paths</a>
-      <a href="sources.html" aria-current="page">Source library</a>
-      <a href="robots.html">See robots</a>
-      <a href="projects.html">Build projects</a>
+      <a href="learn.html">Curriculum</a>
+      <a href="projects.html">Projects</a>
+      <a href="sources.html" aria-current="page">Library</a>
     </nav>
   </div>
 </header>
 <main class="wrap content-page" id="main">
+  <nav class="section-switcher" aria-label="Library pages">
+    <a href="sources.html" aria-current="page">Source catalog</a>
+    <a href="branches.html" id="research">Branch map</a>
+    <a href="robots.html">Robots in action</a>
+  </nav>
   <section class="section" id="library" aria-labelledby="library-title">
     <div class="section-head">
-      <div><h1 id="library-title">Source library</h1><p>Find free university course materials and first-party company sources. Choose a publisher and a learning goal to find research papers, deployments, news, release notes or technical references.</p></div>
+      <div><h1 id="library-title">Source catalog</h1><p>Find free university course materials and first-party company sources. Choose a publisher and a learning goal to find research papers, deployments, news, release notes or technical references.</p></div>
     </div>
-    <p class="page-section-link"><a href="#research">Explore the branch map</a></p>
+
     <div class="library-panel" hidden>
       <details class="collection-menu" open>
         <summary>Choose a branch <span id="mobile-category">All branches</span></summary>
@@ -1791,58 +1794,6 @@
     </div>
   </section>
 
-  <section class="section" id="research" aria-labelledby="research-title">
-    <div class="section-head">
-      <div><h2 id="research-title">Branches of robotics</h2><p>Use this map to explore the branches in more depth. A hospital delivery robot, for example, connects navigation, fleet coordination, human interaction and safety.</p></div>
-    </div>
-    <div class="research-grid">
-      <a class="research-card" href="sources.html?branch=software#library" style="--research-accent: #246956">
-        <h3>Software &amp; embedded systems</h3>
-        <p>Programming, Linux drivers, ROS 2 middleware, firmware and deployment.</p>
-      </a>
-      <a class="research-card" href="sources.html?branch=sensing#library" style="--research-accent: #3457a7">
-        <h3>Sensing &amp; edge computing</h3>
-        <p>Camera integration, computer vision, Jetson, CUDA and TensorRT.</p>
-      </a>
-      <a class="research-card" href="sources.html?branch=design#library" style="--research-accent: #88501b">
-        <h3>Robot design &amp; control</h3>
-        <p>Mechanisms, CAD, electronics, actuators, control and simulation.</p>
-      </a>
-      <a class="research-card" href="sources.html?branch=autonomy#library" style="--research-accent: #2f6758">
-        <h3>Navigation &amp; system integration</h3>
-        <p>Localization, Nav2, automotive autonomy, industrial systems and fleets.</p>
-      </a>
-      <a class="research-card" href="sources.html?branch=learning#library" style="--research-accent: #60428d">
-        <h3>Manipulation &amp; robot learning</h3>
-        <p>Arm motion, teleoperation, imitation learning, VLA policies and datasets.</p>
-      </a>
-      <a class="research-card" href="sources.html?branch=methods#library">
-        <h3>Geometry, estimation &amp; planning</h3>
-        <p>Use linear algebra, probability and optimization to estimate state, plan motion and choose actions under uncertainty.</p>
-      </a>
-      <a class="research-card" href="sources.html?branch=embodiment#library">
-        <h3>Locomotion &amp; unconventional robots</h3>
-        <p>Study balance, terrain contact and how compliant bodies bend under load.</p>
-      </a>
-      <a class="research-card" href="sources.html?branch=hri#library">
-        <h3>Human–robot interaction</h3>
-        <p>Design shared control, teleoperation and assistive interfaces. Measure when a person needs to intervene.</p>
-      </a>
-      <a class="research-card" href="sources.html?branch=teams#library">
-        <h3>Multi-robot systems</h3>
-        <p>Coordinate a team, allocate tasks and resolve conflicts over shared space.</p>
-      </a>
-      <a class="research-card" href="sources.html?branch=assurance#library">
-        <h3>Safety, verification &amp; evaluation</h3>
-        <p>Identify hazards, specify expected behavior and test what happens when an assumption fails.</p>
-      </a>
-      <a class="research-card" href="sources.html?branch=applications#library">
-        <h3>Field &amp; service applications</h3>
-        <p>Explore space, marine and agricultural robots alongside manufacturing, logistics, care and surgery.</p>
-      </a>
-    </div>
-    <p class="branch-scope">These subjects are entry points. Some specialties such as micro/nanorobotics, wearable robots, construction and underwater manipulation warrant their own study plans. Find their research communities in the <a href="https://www.ieee-ras.org/technical-committees/list-of-technical-committees/">IEEE Robotics and Automation Society directory</a>.</p>
-  </section>
 </main>
 <footer class="wrap footer"><span>Robotics Field Guide</span><a href="#top">Back to top</a></footer>
 </body>

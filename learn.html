@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="A simulation-first general robotics curriculum from mathematics and engineering fundamentals to advanced specialization and research.">
-<title>Learning Paths | Robotics Field Guide</title>
+<title>Core Curriculum | Robotics Field Guide</title>
 <link rel="icon" href="robot-icon.png" type="image/png" sizes="64x64">
 <meta name="theme-color" content="#f3f7f8">
 <link rel="stylesheet" href="roadmap.css">
@@ -21,24 +21,34 @@
     </a>
     <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="page-nav" aria-expanded="false" hidden>Menu</button>
     <nav id="page-nav" aria-label="Main navigation">
-      <a href="./">Home</a>
-      <a href="learn.html" aria-current="page">Learning paths</a>
-      <a href="sources.html">Source library</a>
-      <a href="robots.html">See robots</a>
-      <a href="projects.html">Build projects</a>
+      <a href="learn.html" aria-current="page">Curriculum</a>
+      <a href="projects.html">Projects</a>
+      <a href="sources.html">Library</a>
     </nav>
   </div>
 </header>
 <main class="wrap content-page" id="main" data-progress-key="robotics-roadmap-general-progress-v1">
+  <nav class="section-switcher" aria-label="Curriculum pages">
+    <a href="learn.html" aria-current="page">Core curriculum</a>
+    <a href="specializations.html">Specializations</a>
+    <a href="embedded.html">Embedded labs</a>
+  </nav>
   <header class="section-head" id="roadmap">
     <div>
-      <h1 id="roadmap-title">General robotics learning path</h1>
-      <p>Build the skills shared by mobile robots, arms, legged systems and other platforms. Follow the numbered stages for a general route. You can add a hardware lab during modeling or choose an arm or mobile robot project after feedback control.</p>
+      <h1 id="roadmap-title">Core curriculum</h1>
+      <p>Start with the four-week plan, then follow stages 01–10 at your own pace. Each stage ends with a build and a way to check your work.</p>
     </div>
   </header>
-  <nav class="page-jumps" aria-label="Curriculum sections">
-    <a href="#starter">Four-week starter</a><a href="#fundamentals">Fundamentals</a><a href="#robotics-core">Robotics core</a><a href="#hardware-lab">Hardware lab</a><a href="#choose-route">Arm or mobile route</a><a href="#specializations">Specializations</a><a href="#research-capstone">Research capstone</a>
-  </nav>
+  <details class="mobile-chapters">
+    <summary>Jump to a chapter</summary>
+    <ul>
+      <li><a href="#starter">Four-week starter</a></li>
+      <li><a href="#fundamentals">01–03 · Foundations</a></li>
+      <li><a href="#robotics-core">04–05 · Mechanics and control</a></li>
+      <li><a href="#autonomy">06–09 · Sensing and autonomy</a></li>
+      <li><a href="#research-capstone">10 · Research capstone</a></li>
+    </ul>
+  </details>
   <div class="workspace">
     <aside class="side" aria-label="Learning progress">
       <div class="side-panel">
@@ -75,7 +85,7 @@
       </ol>
     </section>
     <section class="section learning-phase" id="fundamentals" aria-labelledby="fundamentals-title">
-      <div class="section-head"><div><h2 id="fundamentals-title">Fundamentals</h2><p>Build and test software, reason about coordinate frames, then put the pieces into a simulator.</p></div></div>
+      <div class="section-head"><div><h2 id="fundamentals-title">01–03 · Foundations</h2><p>Build and test software, reason about coordinate frames, then put the pieces into a simulator.</p></div></div>
       <details class="stage jetson" id="engineering" data-source-topics="systems" open>
         <summary>
           <span class="stage-number">01</span>
@@ -164,7 +174,7 @@
     </section>
 
     <section class="section learning-phase" id="robotics-core" aria-labelledby="robotics-core-title">
-      <div class="section-head"><div><h2 id="robotics-core-title">Robotics core</h2><p>Model the robot, close the feedback loop, interpret sensor data and plan actions from an estimate of the world.</p></div></div>
+      <div class="section-head"><div><h2 id="robotics-core-title">04–05 · Mechanics and control</h2><p>Predict how a robot will move, then use feedback to track a target.</p></div></div>
       <details class="stage nav" id="modeling" data-source-topics="control">
         <summary>
           <span class="stage-number">04</span>
@@ -190,15 +200,7 @@
           <label class="complete-area" hidden><input type="checkbox" data-stage="modeling"> Mark this stage complete</label>
         </div>
       </details>
-      <section class="reference-box route-lab" id="hardware-lab" aria-labelledby="hardware-title">
-        <h3 id="hardware-title">Optional hardware lab · One motor and an encoder</h3>
-        <p>Carry the same wheel from your model into a benchtop experiment across stages 04 and 05.</p>
-        <ol class="skills">
-          <li><strong>Size the drive.</strong> Use the wheel radius, target speed and required force to estimate output speed and torque. Use the motor and gearbox data sheets to select a motor, driver and current-limited supply for the load. <a href="sources.html?topic=mechanical-design#library">Mechanical design</a> · <a href="sources.html?topic=electronics#library">Electronics</a></li>
-          <li><strong>Check the encoder.</strong> With the drive disabled, turn the wheel one revolution in each direction. Log signed counts and use your measured counts per wheel revolution in the week 1 function. <a href="sources.html?topic=production#library">Firmware resources</a></li>
-          <li><strong>Test the model.</strong> Secure the assembly, set the driver current limit within component ratings and run a low-speed step under feedback. Plot predicted and measured wheel speed together. Record steady-state error and settling time, then repeat under a known load. <a href="#feedback">Feedback lab</a></li>
-        </ol>
-      </section>
+      <p class="course-next" id="hardware-lab">Working with physical parts? <a href="projects.html#hardware-lab">Test your model with a motor and encoder</a> during stages 04 and 05.</p>
       <details class="stage nav" id="feedback" data-source-topics="control">
         <summary>
           <span class="stage-number">05</span>
@@ -225,8 +227,8 @@
           <label class="complete-area" hidden><input type="checkbox" data-stage="feedback"> Mark this stage complete</label>
         </div>
       </details>
-      <section class="route-lab" id="choose-route" aria-labelledby="routes-title">
-        <h3 id="routes-title">After feedback control, choose a project route</h3>
+      <details class="reference-box route-lab" id="choose-route">
+        <summary id="routes-title">Choose an arm or mobile robot project after stage 05</summary>
         <div class="reference-grid">
           <article class="reference-box">
             <h4>Arm in a known workspace</h4>
@@ -238,7 +240,10 @@
           </article>
         </div>
         <p>Both routes meet at <a href="#system-integration">09 · System integration</a>, where you test the whole robot’s response to faults.</p>
-      </section>
+      </details>
+    </section>
+    <section class="section learning-phase" id="autonomy" aria-labelledby="autonomy-title">
+      <div class="section-head"><div><h2 id="autonomy-title">06–09 · Sensing and autonomy</h2><p>Turn measurements into a state estimate, plan a motion and test the integrated system.</p></div></div>
       <details class="stage nav" id="sensing" data-source-topics="camera">
         <summary>
           <span class="stage-number">06</span>
@@ -340,61 +345,9 @@
       </details>
     </section>
 
-    <section class="section learning-phase" id="specializations" aria-labelledby="specializations-title">
-      <div class="section-head"><div><h2 id="specializations-title">Advanced specializations</h2><p>Start an experiment when you meet its listed prerequisites. Bring the integrated result to your capstone.</p></div></div>
-      <div class="reference-grid specialty-grid">
-        <article class="reference-box">
-          <h3>Mobile navigation</h3>
-          <p><strong>Start after</strong> · State estimation, planning and system integration.</p>
-          <p>Study uncertainty-aware navigation and recovery. Compare route completion, clearance and relocalization across terrains or sensor outages.</p>
-          <p><a href="sources.html?topic=navigation#library">Browse mobile navigation sources</a></p>
-        </article>
-        <article class="reference-box">
-          <h3>Manipulation &amp; industrial robotics</h3>
-          <p><strong>Start after</strong> · Kinematics, feedback and motion planning.</p>
-          <p>Study task and motion planning, grasping and compliant control. Report grasp success and cycle time across unseen object poses.</p>
-          <p><a href="sources.html?topic=arms#library">Browse manipulation &amp; industrial robotics sources</a></p>
-        </article>
-        <article class="reference-box">
-          <h3>Legged &amp; soft robots</h3>
-          <p><strong>Start after</strong> · Dynamics, feedback and sensing.</p>
-          <p>Choose a platform. Explore whole-body control or deformation modeling. Compare tracking, stability or repeatability under controlled disturbances.</p>
-          <p><a href="sources.html?branch=embodiment#library">Browse legged and soft robot sources</a></p>
-        </article>
-        <article class="reference-box">
-          <h3>Aerial &amp; field robotics</h3>
-          <p><strong>Start after</strong> · Feedback, estimation and reliable mission execution.</p>
-          <p>Use a simulated inspection or survey mission. Compare trajectory tracking and mission completion under wind, degraded positioning or intermittent communications.</p>
-          <p><a href="sources.html?topic=field#library">Browse aerial and field robotics sources</a></p>
-        </article>
-        <article class="reference-box">
-          <h3>Robot learning &amp; embodied AI</h3>
-          <p><strong>Start after</strong> · A classical baseline, logged data and a measurable task.</p>
-          <p>Start with imitation learning or reinforcement learning. Compare a learned policy with your baseline under held-out starts. Add language conditioning when it changes the task.</p>
-          <p><a href="sources.html?topic=vla#library">Browse robot learning &amp; embodied AI sources</a></p>
-        </article>
-        <article class="reference-box">
-          <h3>Multi-robot systems</h3>
-          <p><strong>Start after</strong> · A repeatable single-robot task and measured communication delays.</p>
-          <p>Compare centralized scheduling with a distributed method under equal workloads and fixed delays. Report throughput, conflicts and recovery.</p>
-          <p><a href="sources.html?topic=fleets#library">Browse multi-robot systems sources</a></p>
-        </article>
-        <article class="reference-box">
-          <h3>Human–robot interaction</h3>
-          <p><strong>Start after</strong> · Safe task execution and a defined user need.</p>
-          <p>Compare interfaces or autonomy levels in a controlled study. Report task success, interventions and workload alongside what users say.</p>
-          <p><a href="sources.html?topic=interaction#library">Browse human–robot interaction sources</a></p>
-        </article>
-        <article class="reference-box">
-          <h3>Embedded systems &amp; edge robotics</h3>
-          <p><strong>Start after</strong> · Robot software, sensing and system integration.</p>
-          <p>Choose either a microcontroller sensor path or an edge-computing path. Build a repeatable data pipeline and measure timing, power and recovery.</p>
-          <p><a href="sources.html?topic=electronics#library">Electronics and PCB design</a> · <a href="sources.html?topic=production#library">Firmware</a> · <a href="embedded.html">Jetson labs</a></p>
-        </article>
-      </div>
-    </section>
+    <p class="course-next" id="specializations">Ready for a research question? <a href="specializations.html">Choose a specialization</a> before starting the capstone.</p>
     <section class="section learning-phase" id="research-capstone" aria-labelledby="research-capstone-title">
-      <div class="section-head"><div><h2 id="research-capstone-title">Research capstone</h2><p>Turn a working baseline into an experiment another engineer can repeat and critique.</p></div></div>
+      <div class="section-head"><div><h2 id="research-capstone-title">10 · Research capstone</h2><p>Turn a working baseline into an experiment another engineer can repeat and critique.</p></div></div>
       <details class="stage vla" id="capstone" data-source-topics="control">
         <summary>
           <span class="stage-number">10</span>

@@ -34,7 +34,8 @@
   const legacyPages = {
     "learn.html": ["roadmap", "roadmap-title"],
     "embedded.html": embeddedStages,
-    "sources.html": ["library", "library-title", "research", "research-title"],
+    "sources.html": ["library", "library-title"],
+    "branches.html": ["research", "research-title"],
     "robots.html": ["see-robots", "see-robots-title", "in-practice", "practice-title", "openpilot", "jetsonhacks", "gemini"],
     "projects.html": ["portfolio", "portfolio-title", "architecture", "architecture-title", "github-pages"],
   };
@@ -47,6 +48,14 @@
     const hasOldTrack = ["jetson", "navigation", "vla", "systems"].includes(requestedTrack);
     if (isLearningPage && (embeddedStages.includes(anchor) || hasOldTrack)) {
       location.replace("embedded.html" + location.search + location.hash);
+    } else if (isLearningPage && ["specializations", "specializations-title"].includes(anchor)) {
+      location.replace("specializations.html" + location.search + location.hash);
+    } else if (isLearningPage && ["hardware-lab", "hardware-title"].includes(anchor)) {
+      location.replace("projects.html" + location.search + location.hash);
+    } else if (location.pathname.endsWith("/sources.html") && ["research", "research-title"].includes(anchor)) {
+      location.replace("branches.html" + location.search + location.hash);
+    } else if (isLearningPage && ["choose-route", "routes-title"].includes(anchor)) {
+      document.getElementById("choose-route").open = true;
     } else if (isHome) {
       const page = Object.keys(legacyPages).find(name => legacyPages[name].includes(anchor));
       if (page) location.replace(page + location.search + location.hash);
