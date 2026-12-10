@@ -661,3 +661,14 @@ progress::-moz-progress-bar { background: var(--teal); }
   .bench input { grid-column: 1; }
   .bench output { grid-column: 2; grid-row: auto; }
 }
+
+.worked-figure {
+  margin: 16px 0 20px;
+  padding: clamp(8px, 2vw, 18px);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: white;
+}
+.worked-figure img { display: block; width: 100%; max-width: 580px; height: auto; margin: auto; }
+.worked-figure figcaption { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); font-size: .95rem; }
+.enlarge-figure { display: inline-block; white-space: nowrap; }

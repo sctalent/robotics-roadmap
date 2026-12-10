@@ -150,6 +150,10 @@
               <p class="course-eyebrow">Step 2 of 5</p>
               <h2 tabindex="-1">Worked example</h2>
               <h3>Trace a stop request</h3>
+              <figure class="worked-figure">
+                <img src="figures/robot-loop.svg" alt="Range samples cross the dashed stop threshold at 1.50 m." loading="lazy" decoding="async">
+                <figcaption>The controller requests a stop on 73 of these 100 recorded samples. Wheel motion needs its own observation. <a class="enlarge-figure" href="figures/robot-loop.svg">Enlarge figure</a></figcaption>
+              </figure>
               <ol class="worked-steps">
                 <li>The <a href="https://doi.org/10.24432/C57C8W">UCI wall-following recording</a> supplies range measurements from a SCITOS G5. The recorded front-sector value starts at 1.687 m. With a 1.50 m threshold the controller requests forward motion. A later reading below the threshold makes it request zero. The classroom drive model maps the two commands to 0.20 and 0 m/s.</li>
                 <li>Of the first 100 readings, 73 trigger a stop request. Count the observations with both a stop request and nonzero modeled wheel speed. The healthy model gives zero; a stuck drive gives 73. Both controllers issued exactly the same commands.</li>
@@ -303,6 +307,10 @@ motion during requested stops: 73</code>
               <p class="course-eyebrow">Step 2 of 5</p>
               <h2 tabindex="-1">Worked example</h2>
               <h3>Convert one wheel trace</h3>
+              <figure class="worked-figure">
+                <img src="figures/robot-programming.svg" alt="Four encoder readings of 300, 550, 550 and 500 give positions of 0, 0.50, 0.50 and 0.40 m." loading="lazy" decoding="async">
+                <figcaption>The last segment reverses direction. The wheel travels 0.60 m in all and ends 0.40 m ahead of its starting point. <a class="enlarge-figure" href="figures/robot-programming.svg">Enlarge figure</a></figcaption>
+              </figure>
               <ol class="worked-steps">
                 <li>Read 300, 550, 550 and 500 counts in order. Subtract adjacent samples to obtain +250, 0 and −50 counts. Divide by 100 counts per wheel turn, then multiply by a circumference of 0.20 m.</li>
                 <li>The three displacements are +0.50, 0 and −0.10 m. Net displacement is +0.40 m. Distance traveled is 0.60 m. Preserve the signed values until you know which output the application needs.</li>
@@ -458,6 +466,10 @@ segment distances (m): [0.5, 0.0, 0.1]</code>
               <p class="course-eyebrow">Step 2 of 5</p>
               <h2 tabindex="-1">Worked example</h2>
               <h3>A forward beam on a rotated mount</h3>
+              <figure class="worked-figure">
+                <img src="figures/robot-math.svg" alt="Two one-metre beams share an origin at (0.20, 0). One points along positive x, the other along positive y." loading="lazy" decoding="async">
+                <figcaption>Turning the sensor by 90° moves the return to (0.20, 1.00) m. The mounting point stays fixed. <a class="enlarge-figure" href="figures/robot-math.svg">Enlarge figure</a></figcaption>
+              </figure>
               <ol class="worked-steps">
                 <li>Put the mount at (0.20, 0) m in base coordinates. For a one-metre forward return, the base coordinates are x = 0.20 + cos θ and y = sin θ. The 0.20 m offset belongs to the base frame.</li>
                 <li>At zero yaw the return is (1.20, 0) m. At 90° it is (0.20, 1.00) m. Subtract (0.20, 0) and rotate by −90° to recover (1, 0) in sensor coordinates.</li>
@@ -618,6 +630,10 @@ at 90 degrees (m): (0.0, 1.2)</code>
               <p class="course-eyebrow">Step 2 of 5</p>
               <h2 tabindex="-1">Worked example</h2>
               <h3>Trace the mobile base command channel</h3>
+              <figure class="worked-figure">
+                <img src="figures/ros-interfaces.svg" alt="A ROS 2 node sends Twist velocity commands to the simulated base and receives Odometry messages in return." loading="lazy" decoding="async">
+                <figcaption>Follow the upper arrow to inspect the requested motion. Follow the lower arrow to check how the wheels responded. <a class="enlarge-figure" href="figures/ros-interfaces.svg">Enlarge figure</a></figcaption>
+              </figure>
               <ol class="worked-steps">
                 <li>Write the contract as /cmd_vel, geometry_msgs/msg/Twist, linear.x in m/s and angular.z in rad/s. A drive command of linear.x = 0.20 for two seconds requests 0.40 m of forward travel in the ideal straight-line model.</li>
                 <li>The wheel odometry stream has type nav_msgs/msg/Odometry. Use its header timestamp to interpret the sample interval and its pose field to measure the response. A received command by itself gives no measured displacement.</li>
@@ -783,6 +799,10 @@ python3 live_drive.py</code>
               <p class="course-eyebrow">Step 2 of 5</p>
               <h2 tabindex="-1">Worked example</h2>
               <h3>Compare wheel travel with model truth</h3>
+              <figure class="worked-figure">
+                <img src="figures/robot-simulation.svg" alt="Wheel odometry reaches 0.50 m in one second while modeled body travel reaches 0.40 m." loading="lazy" decoding="async">
+                <figcaption>In this slip fixture, the gap grows while the wheels turn. At one second the odometry overestimates travel by 0.10 m. <a class="enlarge-figure" href="figures/robot-simulation.svg">Enlarge figure</a></figcaption>
+              </figure>
               <ol class="worked-steps">
                 <li>Command 0.50 m/s for one simulated second. The encoder model reports 0.50 m. Under a teaching slip model, body travel is 80% of wheel travel, or 0.40 m. Signed odometry error equals estimate minus reference, hence +0.10 m.</li>
                 <li>At t = 0.5 s the same two traces read 0.25 and 0.20 m. A growing gap during movement suggests a scale or slip effect. A fixed offset present before movement suggests different origins.</li>
@@ -944,6 +964,10 @@ python3 live_drive.py</code>
               <p class="course-eyebrow">Step 2 of 5</p>
               <h2 tabindex="-1">Worked example</h2>
               <h3>Hold a link at two elevations</h3>
+              <figure class="worked-figure">
+                <img src="figures/mechanics.svg" alt="Two links carry downward forces of 2 N at the midpoint and 10 N at the tip. Their tip moment arms are 0.20 m and 0.10 m." loading="lazy" decoding="async">
+                <figcaption>At 60° the horizontal distance to each load halves. The holding torque drops from 2.20 to 1.10 N·m. <a class="enlarge-figure" href="figures/mechanics.svg">Enlarge figure</a></figcaption>
+              </figure>
               <ol class="worked-steps">
                 <li>A link supports a 10 N load 0.20 m from the pivot. Its own 2 N weight acts at 0.10 m. When horizontal, the gravity moment magnitude is 10 × 0.20 + 2 × 0.10 = 2.20 N·m.</li>
                 <li>At 60° above horizontal the perpendicular distances each shrink by cos(60°). Required holding torque falls to 1.10 N·m. At vertical alignment the ideal gravity moment vanishes even though the joint still bears a force.</li>
@@ -1095,6 +1119,10 @@ holding torque (N m): [2.2, 2.2, 2.2, 2.2]</code>
               <p class="course-eyebrow">Step 2 of 5</p>
               <h2 tabindex="-1">Worked example</h2>
               <h3>Check a two-hole bracket</h3>
+              <figure class="worked-figure">
+                <img src="figures/mechanical-design.svg" alt="A plate has two 3.4 mm holes with their centers 30 mm apart." loading="lazy" decoding="async">
+                <figcaption>Measure pitch between the hole centers. A 3.0 mm screw in a 3.4 mm hole has 0.20 mm of radial clearance. <a class="enlarge-figure" href="figures/mechanical-design.svg">Enlarge figure</a></figcaption>
+              </figure>
               <ol class="worked-steps">
                 <li>The included OpenSCAD model is a 44 × 20 × 3 mm plate with two 3.4 mm holes on 30 mm centers. For 3.0 mm screws the nominal radial clearance is (3.4 − 3.0)/2 = 0.20 mm.</li>
                 <li>A mating pitch of 31 mm creates 0.50 mm of center offset at each hole under the centered assumption. That exceeds the radial clearance by 0.30 mm. Forcing the screws would load the mount or shift the sensor axes.</li>
@@ -1249,6 +1277,10 @@ nominal centred fit: False</code>
               <p class="course-eyebrow">Step 2 of 5</p>
               <h2 tabindex="-1">Worked example</h2>
               <h3>Detect a missing acquisition</h3>
+              <figure class="worked-figure">
+                <img src="figures/embedded-electronics.svg" alt="Samples are spaced by 10 ms except between the arrivals at 40 and 60 ms. An open circle marks the expected 50 ms sample." loading="lazy" decoding="async">
+                <figcaption>The logger sees a 20 ms gap. A device counter or acquisition timestamp can help explain where it arose. <a class="enlarge-figure" href="figures/embedded-electronics.svg">Enlarge figure</a></figcaption>
+              </figure>
               <ol class="worked-steps">
                 <li>At 100 Hz the expected period is 1000/100 = 10 ms. For timestamps 30, 40, 60 and 70 ms the consecutive gaps are 10, 20 and 10 ms. A 15 ms gap threshold flags the middle interval.</li>
                 <li>A missing sample and delayed delivery can produce the same arrival gap. Examine source sequence numbers or device timestamps before assigning a cause. A long-term average can conceal both problems.</li>
@@ -1402,6 +1434,10 @@ gaps exceeding 15 ms: 1</code>
               <p class="course-eyebrow">Step 2 of 5</p>
               <h2 tabindex="-1">Worked example</h2>
               <h3>Compare what three instruments can tell you</h3>
+              <figure class="worked-figure">
+                <img src="figures/sensors-actuators.svg" alt="A 4 m/s target velocity makes a 60° angle to the radar line of sight. Its projection along the beam is 2 m/s." loading="lazy" decoding="async">
+                <figcaption>The dashed line projects the end of the velocity vector onto the beam. A single Doppler return gives this radial component. <a class="enlarge-figure" href="figures/sensors-actuators.svg">Enlarge figure</a></figcaption>
+              </figure>
               <ol class="worked-steps">
                 <li>A pulsed laser echo returning after 20 ns corresponds to about 3 m: distance is light speed × round-trip time / 2. To plot a return, combine range with beam direction and the mounting transform from Module 03.</li>
                 <li>A target moving at 4 m/s at 60° to the line of sight has a 2 m/s radial component. A strong radar return may come from an edge or reflector at a different location from a nearby LiDAR surface. Register the sensors and compare timestamps before matching detections.</li>
@@ -1581,6 +1617,10 @@ recorded IMU, integrated z-rate over excerpt: 0.041 degrees</code>
               <p class="course-eyebrow">Step 2 of 5</p>
               <h2 tabindex="-1">Worked example</h2>
               <h3>Locate the arm’s tool</h3>
+              <figure class="worked-figure">
+                <img src="figures/kinematics.svg" alt="The first arm link ends near (0.260, 0.150) m. The second points up and left to (0.110, 0.410) m." loading="lazy" decoding="async">
+                <figcaption>The elbow turns 90° relative to the first link. Its direction in the base frame is 30° + 90° = 120°. <a class="enlarge-figure" href="figures/kinematics.svg">Enlarge figure</a></figcaption>
+              </figure>
               <ol class="worked-steps">
                 <li>Set the shoulder to 30° and the elbow to 90°. The first link ends at (0.260, 0.150) m. The second link points at 120°, adding (−0.150, 0.260) m. The tool is at approximately (0.110, 0.410) m.</li>
                 <li>With both joints at zero the tool is at (0.600, 0) m. A target at (0.610, 0) m is unreachable. At full extension a tiny radial movement can demand a large joint change; use such poses to stress-test an inverse solver.</li>
@@ -1743,6 +1783,10 @@ elbow 90 deg: (0.260, 0.450) m</code>
               <p class="course-eyebrow">Step 2 of 5</p>
               <h2 tabindex="-1">Worked example</h2>
               <h3>Compare loaded and unloaded acceleration</h3>
+              <figure class="worked-figure">
+                <img src="figures/dynamics.svg" alt="Under the same torque, the loaded joint reaches 2 rad/s after 0.20 s and the bare joint reaches 4 rad/s." loading="lazy" decoding="async">
+                <figcaption>The slope of each line is angular acceleration. Doubling inertia halves that slope under the same net torque. <a class="enlarge-figure" href="figures/dynamics.svg">Enlarge figure</a></figcaption>
+              </figure>
               <ol class="worked-steps">
                 <li>The bare inertia is 0.020 kg·m². A 0.50 kg payload at 0.20 m adds 0.020 kg·m². Under 0.40 N·m the loaded joint accelerates at 0.40/0.040 = 10 rad/s². The unloaded prediction is 20 rad/s².</li>
                 <li>Starting at rest with constant torque, angular speed is αt and displacement is ½αt². At 0.20 s the loaded joint reaches 2 rad/s and 0.20 rad. The unloaded model incorrectly predicts twice that displacement for the loaded joint.</li>
@@ -1894,6 +1938,10 @@ acceleration: 20.00 rad/s^2; angle at 0.2 s: 0.400 rad</code>
               <p class="course-eyebrow">Step 2 of 5</p>
               <h2 tabindex="-1">Worked example</h2>
               <h3>Calculate the first update and the equilibrium</h3>
+              <figure class="worked-figure">
+                <img src="figures/feedback-control.svg" alt="Applied command starts at the 1.5 m/s limit, then falls toward 0.8. Wheel speed rises toward 0.6 against a 1.0 m/s target." loading="lazy" decoding="async">
+                <figcaption>The command initially clips, then comes off the limit. The remaining 0.40 m/s of error sustains the proportional command under load. <a class="enlarge-figure" href="figures/feedback-control.svg">Enlarge figure</a></figcaption>
+              </figure>
               <ol class="worked-steps">
                 <li>With r = 1 m/s, K = 2, limit = 1.5 m/s and v = 0, the requested command is 2 and the applied command is 1.5. For τ = 0.4 s, load = 0.2 and a 0.02 s tick, v₁ = 0 + 0.02(1.5 − 0 − 0.2)/0.4 = 0.065 m/s.</li>
                 <li>At an unsaturated equilibrium, speed stops changing, so K(1−v) = v + 0.2. Solve to obtain v = 0.60 m/s, u = 0.80. A proportional controller needs residual error to generate a holding command.</li>
@@ -2058,6 +2106,10 @@ speed at 3 s: 0.250 m/s; command: 0.450 m/s equivalent</code>
               <p class="course-eyebrow">Step 2 of 5</p>
               <h2 tabindex="-1">Worked example</h2>
               <h3>Quantify the effect of two missing pixels</h3>
+              <figure class="worked-figure">
+                <img src="figures/computer-vision.svg" alt="With two pixels missing from the marker width, reference depths of 1, 2 and 4 m are estimated as 1.053, 2.222 and 5 m." loading="lazy" decoding="async">
+                <figcaption>The gap above the diagonal is depth error. Losing two pixels has the largest effect when the distant marker is only ten pixels wide. <a class="enlarge-figure" href="figures/computer-vision.svg">Enlarge figure</a></figcaption>
+              </figure>
               <ol class="worked-steps">
                 <li>Use W = 0.10 m and f = 400 px. A 40 px marker implies 1.0 m depth. At 4.0 m the same marker spans 10 pixels. If an edge detector loses 2 px, the estimated depth becomes 40/8 = 5.0 m.</li>
                 <li>At 1.0 m the same loss gives 40/38 = 1.053 m. Equal pixel errors produce much larger depth errors at longer range. Summarize error by range bin before reporting an overall average.</li>
@@ -2209,6 +2261,10 @@ depth error (m): [0.053, 0.222, 1.0]</code>
               <p class="course-eyebrow">Step 2 of 5</p>
               <h2 tabindex="-1">Worked example</h2>
               <h3>From a drifting pose to a feasible route</h3>
+              <figure class="worked-figure">
+                <img src="figures/navigation-slam.svg" alt="A seven-column grid has a wall in column three and an opening in row zero. The route crosses there and returns to row two." loading="lazy" decoding="async">
+                <figcaption>The opening adds two moves down and two back up. Together with the six horizontal moves, the shortest route takes ten moves. <a class="enlarge-figure" href="figures/navigation-slam.svg">Enlarge figure</a></figcaption>
+              </figure>
               <ol class="worked-steps">
                 <li>Suppose odometry predicts x = 1.10 m and a mapped landmark implies x = 1.00 m. The innovation is −0.10 m. With a teaching gain of 0.6 the corrected estimate is 1.10 + 0.6 × (−0.10) = 1.04 m.</li>
                 <li>In the grid lab start at (0,2) and finish at (6,2). With the only wall opening at row 0, a four-neighbour route needs six horizontal moves and four vertical moves, or ten moves. Move the opening to row 2 and the minimum falls to six.</li>
@@ -2386,6 +2442,10 @@ route length: unreachable</code>
               <p class="course-eyebrow">Step 2 of 5</p>
               <h2 tabindex="-1">Worked example</h2>
               <h3>Evaluate a policy on a later segment</h3>
+              <figure class="worked-figure">
+                <img src="figures/robot-learning.svg" alt="The majority-action baseline matches 33 labels and the learned rule matches 71, both on the same 80 samples." loading="lazy" decoding="async">
+                <figcaption>The learned rule matches 38 more recorded actions. Measuring driving success would require a closed-loop trial. <a class="enlarge-figure" href="figures/robot-learning.svg">Enlarge figure</a></figcaption>
+              </figure>
               <ol class="worked-steps">
                 <li>For a feature vector s and training example t, sum the four squared differences and choose the smallest sum. Squaring prevents positive and negative errors from cancelling. All four sectors share the same range units.</li>
                 <li>Train on every fifth sample in rows 0–1999. Evaluate on every 25th sample in rows 3000–4999. The baseline matches 33 of 80 action labels and the learned rule matches 71. A later contiguous segment reduces frame overlap but still comes from the same recording.</li>
@@ -2537,6 +2597,10 @@ correct labels / 80 baseline: 30 learned: 80</code>
               <p class="course-eyebrow">Step 2 of 5</p>
               <h2 tabindex="-1">Worked example</h2>
               <h3>Trace an observation outage</h3>
+              <figure class="worked-figure">
+                <img src="figures/system-integration.svg" alt="Observation age reaches 30 ms at the 50 ms tick, exceeds it at 60 ms, and resets at 90 ms. The disabled interval is shaded." loading="lazy" decoding="async">
+                <figcaption>Equality is allowed by this watchdog. The drive is disabled at the 60, 70 and 80 ms ticks, then re-enabled when a fresh sample arrives. <a class="enlarge-figure" href="figures/system-integration.svg">Enlarge figure</a></figcaption>
+              </figure>
               <ol class="worked-steps">
                 <li>The controller ticks every 10 ms and accepts measurements with age ≤30 ms. The last update arrives at t = 20 ms. At 50 ms it is exactly 30 ms old and still accepted. At 60 ms it is 40 ms old and the controller disables the drive.</li>
                 <li>Fresh measurements resume at 90 ms. This classroom policy re-enables on a fresh observation. A real system may require a separate re-arm condition. Specify the state transition and test it intentionally.</li>
@@ -2688,6 +2752,10 @@ disabled at (ms): []</code>
               <p class="course-eyebrow">Step 2 of 5</p>
               <h2 tabindex="-1">Worked example</h2>
               <h3>Write and test a defensible result</h3>
+              <figure class="worked-figure">
+                <img src="figures/engineering-capstone.svg" alt="Across ten matched seeds, error reductions are positive for nominal observations and negative for biased observations." loading="lazy" decoding="async">
+                <figcaption>Read the sign relative to zero. A 0.20 m landmark bias reverses the benefit of fusion across these paired trials. <a class="enlarge-figure" href="figures/engineering-capstone.svg">Enlarge figure</a></figcaption>
+              </figure>
               <ol class="worked-steps">
                 <li>In one example trial let final absolute errors be 0.10 m for odometry and 0.02 m after correction. The paired reduction is 0.08 m. Compute this difference for every seed, then summarize across trials. Comparing the best trial from each method breaks the pairing.</li>
                 <li>Ten matched simulated trials in the starter produce a mean reduction of 0.0779 m with a sample standard deviation of 0.0105 m. The spread describes variability across these trials. It does not establish performance in an unseen building.</li>
