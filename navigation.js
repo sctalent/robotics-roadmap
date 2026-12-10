@@ -26,23 +26,31 @@
   window.addEventListener("pageshow", syncMenu);
   syncMenu();
 
-  if (!document.body.hasAttribute("data-home")) return;
-
-  // Keep the published anchors from the original single-page roadmap working.
+  // Keep the published anchors and track URLs from earlier versions working.
+  const embeddedStages = [
+    "foundation", "camera", "perception", "localization",
+    "navigation", "manipulation", "vla", "production",
+  ];
   const legacyPages = {
-    "learn.html": [
-      "roadmap", "roadmap-title", "foundation", "camera", "perception",
-      "localization", "navigation", "manipulation", "vla", "production",
-    ],
+    "learn.html": ["roadmap", "roadmap-title"],
+    "embedded.html": embeddedStages,
     "sources.html": ["library", "library-title", "research", "research-title"],
     "robots.html": ["see-robots", "see-robots-title", "in-practice", "practice-title", "openpilot", "jetsonhacks", "gemini"],
     "projects.html": ["portfolio", "portfolio-title", "architecture", "architecture-title", "github-pages"],
   };
+  const isHome = document.body.hasAttribute("data-home");
+  const isLearningPage = location.pathname.endsWith("/learn.html");
 
   function followLegacyLink() {
     const anchor = location.hash.slice(1);
-    const page = Object.keys(legacyPages).find(name => legacyPages[name].includes(anchor));
-    if (page) location.replace(page + location.search + location.hash);
+    const requestedTrack = new URLSearchParams(location.search).get("track");
+    const hasOldTrack = ["jetson", "navigation", "vla", "systems"].includes(requestedTrack);
+    if (isLearningPage && (embeddedStages.includes(anchor) || hasOldTrack)) {
+      location.replace("embedded.html" + location.search + location.hash);
+    } else if (isHome) {
+      const page = Object.keys(legacyPages).find(name => legacyPages[name].includes(anchor));
+      if (page) location.replace(page + location.search + location.hash);
+    }
   }
 
   window.addEventListener("hashchange", followLegacyLink);

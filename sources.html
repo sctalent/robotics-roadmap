@@ -239,35 +239,35 @@
       </details>
       <details data-topic="ros">
         <summary>ROS 2 &amp; middleware</summary>
-        <p>Follow the Jazzy tutorials through a package, launch file and rosbag. Read QoS and callback groups next, then reproduce a delay or message-drop problem.</p>
+        <p>Start with the Lyrical turtlesim exercise, then create a package and record a bag. Read QoS and callback groups next, then reproduce a delay or message-drop problem.</p>
         <ul class="reading">
           <li data-kind="Tutorial" data-purpose="Foundations">
-            <a href="https://docs.ros.org/en/jazzy/Tutorials.html">ROS 2 Jazzy step-by-step tutorials ↗</a>
+            <a href="https://docs.ros.org/en/lyrical/Get-Started/Introducing-Turtlesim/Introducing-Turtlesim.html">ROS 2 Lyrical · First exercise with turtlesim ↗</a>
             <small>Open Robotics · Tutorial</small>
-            <span class="source-note">Build packages and practice actions, launch files, TF2 and rosbag.</span>
+            <span class="source-note">Start turtlesim, inspect the ROS graph and try remapping a topic.</span>
           </li>
           <li data-kind="Docs" data-purpose="Foundations">
-            <a href="https://docs.ros.org/en/jazzy/Concepts.html">ROS 2 Jazzy concepts ↗</a>
+            <a href="https://docs.ros.org/en/lyrical/ROS-Framework/How-ROS-Works.html">How ROS 2 works · Lyrical ↗</a>
             <small>Open Robotics · Docs</small>
             <span class="source-note">Review nodes, executors, interfaces, discovery and middleware.</span>
           </li>
           <li data-kind="Docs" data-purpose="Build &amp; reproduce">
-            <a href="https://docs.ros.org/en/jazzy/How-To-Guides.html">ROS 2 Jazzy how-to guides ↗</a>
+            <a href="https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/Working-with-interfaces/Recording-And-Playing-Back-Data/Recording-And-Playing-Back-Data.html">Record and replay data · ROS 2 Lyrical ↗</a>
             <small>Open Robotics · Docs</small>
-            <span class="source-note">Find focused guides for packaging, synchronization and troubleshooting.</span>
+            <span class="source-note">Record selected ROS topics, inspect the bag and replay data into a node.</span>
           </li>
           <li data-kind="Docs" data-purpose="Advanced methods">
-            <a href="https://docs.ros.org/en/jazzy/How-To-Guides/DDS-tuning.html">DDS tuning ↗</a>
+            <a href="https://docs.ros.org/en/lyrical/Developer-Tools/Build/DDS-tuning.html">DDS tuning ↗</a>
             <small>Open Robotics · Docs</small>
             <span class="source-note">Understand middleware and OS transport settings before changing them.</span>
           </li>
           <li data-kind="Tutorial" data-purpose="Advanced methods">
-            <a href="https://docs.ros.org/en/jazzy/How-To-Guides/Using-callback-groups.html">Using callback groups ↗</a>
+            <a href="https://docs.ros.org/en/lyrical/ROS-Framework/nodes/Working-with-nodes/Using-callback-groups.html">Using callback groups ↗</a>
             <small>Open Robotics · Tutorial</small>
             <span class="source-note">Use small examples to learn mutual exclusion, reentrancy and deadlocks.</span>
           </li>
           <li data-kind="Docs" data-purpose="Advanced methods">
-            <a href="https://docs.ros.org/en/jazzy/Concepts/Intermediate/About-Quality-of-Service-Settings.html">ROS 2 QoS policies and compatibility ↗</a>
+            <a href="https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html">ROS 2 QoS policies and compatibility ↗</a>
             <small>Open Robotics · Docs</small>
             <span class="source-note">Test compatible and incompatible sensor-data profiles.</span>
           </li>
@@ -277,7 +277,7 @@
             <span class="source-note">Read the architecture decisions behind middleware, lifecycle and time.</span>
           </li>
           <li data-kind="Tutorial" data-purpose="Measure &amp; benchmark">
-            <a href="https://docs.ros.org/en/jazzy/Tutorials/Advanced/ROS2-Tracing-Trace-and-Analyze.html">ROS 2 tracing and latency analysis ↗</a>
+            <a href="https://docs.ros.org/en/lyrical/Developer-Tools/Introspection-and-analysis/Tracing/ROS2-Tracing-Trace-and-Analyze.html">ROS 2 tracing and latency analysis ↗</a>
             <small>Open Robotics · Tutorial</small>
             <span class="source-note">Collect a trace and compare callback durations under load.</span>
           </li>
@@ -430,9 +430,9 @@
             <span class="source-note">Build a capture pipeline and inspect caps, queues and latency.</span>
           </li>
           <li data-kind="Docs" data-purpose="Advanced methods" data-company="NVIDIA">
-            <a href="https://docs.nvidia.com/jetson/archives/r36.4.4/DeveloperGuide/SD/CameraDevelopment/CameraSoftwareDevelopmentSolution.html">Jetson camera architecture and API selection ↗</a>
-            <small>NVIDIA · Jetson Linux r36 · Docs</small>
-            <span class="source-note">Compare direct V4L2, Argus and GStreamer paths on an r36 system.</span>
+            <a href="https://docs.nvidia.com/jetson/archives/r39.2.2/DeveloperGuide/SD/CameraDevelopment/ArgusFramework/ArgusFramework.html">Jetson Argus camera framework ↗</a>
+            <small>NVIDIA · Jetson Linux r39.2.2 · Docs</small>
+            <span class="source-note">Use the r39.2.2 overview to identify the Argus capture path and the interfaces for camera bring-up.</span>
           </li>
           <li data-kind="Docs" data-purpose="Technical reference">
             <a href="https://github.com/opencv/opencv/tree/4.x/doc">OpenCV 4.x documentation source ↗</a>
@@ -728,8 +728,8 @@
             <span class="source-note">Use the lecture notes and assignments for manipulation, dynamics and control.</span>
           </li>
           <li data-kind="Docs" data-topics="ros" data-purpose="Build &amp; reproduce">
-            <a href="https://control.ros.org/jazzy/index.html">ROS 2 control documentation ↗</a>
-            <small>ros-controls community · Jazzy · Docs</small>
+            <a href="https://control.ros.org/lyrical/index.html">ROS 2 control documentation ↗</a>
+            <small>ros-controls community · Lyrical · Docs</small>
             <span class="source-note">Learn the hardware interface, controller manager and differential-drive controller.</span>
           </li>
           <li data-kind="Research collection" data-purpose="Foundations">
@@ -799,7 +799,7 @@
         <p>Start with Gazebo for ROS 2 integration, MuJoCo for contact and control, or Isaac Sim and Isaac Lab for synthetic sensing and robot learning. Choose based on the test you need to run.</p>
         <ul class="reading">
           <li data-kind="Tutorial" data-topics="navigation" data-purpose="Build &amp; reproduce">
-            <a href="https://turtlebot.github.io/turtlebot4-user-manual/software/turtlebot4_simulator.html">TurtleBot 4 simulation</a>
+            <a href="https://turtlebot.github.io/turtlebot4-user-manual/software/turtlebot4_simulator.html">TurtleBot 4 simulator · match your installed ROS release</a>
             <small>Clearpath Robotics · Canada · Tutorial</small>
             <span class="source-note">Use a reference ROS 2 mobile robot for mapping and navigation practice. Check the user manual’s release selector.</span>
           </li>
@@ -895,12 +895,12 @@
             <span class="source-note">Browse current courses and review each syllabus and access terms.</span>
           </li>
           <li data-kind="Docs" data-purpose="Technical reference">
-            <a href="https://docs.nav2.org/jazzy/">Nav2 documentation for Jazzy ↗</a>
+            <a href="https://docs.nav2.org/lyrical/">Nav2 documentation for Lyrical ↗</a>
             <small>Nav2 project · Docs</small>
             <span class="source-note">Start with the first-time setup guide, then read the costmap and tuning docs.</span>
           </li>
           <li data-kind="Docs" data-topics="simulation" data-purpose="Build &amp; reproduce">
-            <a href="https://gazebosim.org/docs/harmonic/">Gazebo Harmonic documentation ↗</a>
+            <a href="https://gazebosim.org/docs/jetty/">Gazebo Jetty documentation ↗</a>
             <small>Gazebo project · Docs</small>
             <span class="source-note">Build a world with simulated sensors and bridge it into ROS 2.</span>
           </li>
@@ -1078,9 +1078,9 @@
         <p>Start with frames, calibration and motion planning, then record a repeatable teleoperated task.</p>
         <ul class="reading">
           <li data-kind="Tutorial" data-topics="control" data-purpose="Build &amp; reproduce">
-            <a href="https://moveit.picknik.ai/main/doc/tutorials/tutorials.html">MoveIt 2 tutorials ↗</a>
+            <a href="https://moveit.ai/install-moveit2/binary/">MoveIt 2 · Lyrical binary installation ↗</a>
             <small>MoveIt project · Tutorial</small>
-            <span class="source-note">Practice planning scenes, IK and trajectories on a simulated arm. Select your distro.</span>
+            <span class="source-note">Select Lyrical to install the supported binaries. Verify the ROS distribution required by a specific robot configuration or example.</span>
           </li>
           <li data-kind="Tutorial" data-topics="interaction" data-purpose="Build &amp; reproduce" data-company="Hugging Face">
             <a href="https://huggingface.co/docs/lerobot/main/so101">SO-101 setup, calibration and teleoperation ↗</a>
@@ -1671,7 +1671,7 @@
 
   <section class="section" id="research" aria-labelledby="research-title">
     <div class="section-head">
-      <div><h2 id="research-title">Branches of robotics</h2><p>The eight study stages teach one embedded-robotics path. Use this map to explore the wider field. A hospital delivery robot, for example, connects navigation, fleet coordination, human interaction and safety.</p></div>
+      <div><h2 id="research-title">Branches of robotics</h2><p>Use this map to explore the branches in more depth. A hospital delivery robot, for example, connects navigation, fleet coordination, human interaction and safety.</p></div>
     </div>
     <div class="research-grid">
       <a class="research-card" href="sources.html?branch=software#library" style="--research-accent: #246956">

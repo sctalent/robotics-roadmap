@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Optional labs for Jetson cameras, edge inference, firmware and deployment.">
+<title>Embedded Robotics Labs | Robotics Field Guide</title>
+<link rel="icon" href="robot-icon.png" type="image/png" sizes="64x64">
+<meta name="theme-color" content="#f3f7f8">
+<link rel="stylesheet" href="roadmap.css">
+<script src="navigation.js" defer></script>
+<script src="learning.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true"><span class="robot-head"><span class="robot-eyes"></span></span></span>
+      <span>Robotics Field Guide</span>
+    </a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="page-nav" aria-expanded="false" hidden>Menu</button>
+    <nav id="page-nav" aria-label="Main navigation">
+      <a href="./">Home</a>
+      <a href="learn.html" aria-current="page">Learning paths</a>
+      <a href="sources.html">Source library</a>
+      <a href="robots.html">See robots</a>
+      <a href="projects.html">Build projects</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap content-page" id="main" data-progress-key="robotics-roadmap-progress-v1">
+  <div class="workspace">
+    <aside class="side" aria-label="Roadmap navigation">
+      <div class="side-panel">
+        <h2>Learning stages</h2>
+        <nav class="side-nav" aria-label="Learning stages">
+          <a href="#foundation"><span>01</span> Linux &amp; ROS 2</a>
+          <a href="#camera"><span>02</span> Camera bring-up</a>
+          <a href="#perception"><span>03</span> CUDA &amp; TensorRT</a>
+          <a href="#localization"><span>04</span> Localization &amp; SLAM</a>
+          <a href="#navigation"><span>05</span> Navigation &amp; control</a>
+          <a href="#manipulation"><span>06</span> Manipulation &amp; data</a>
+          <a href="#vla"><span>07</span> VLA policies</a>
+          <a href="#production"><span>08</span> Deployment &amp; firmware</a>
+        </nav>
+        <div class="progress-area" hidden>
+          <label for="progress">Your progress</label>
+          <progress id="progress" max="8" value="0">0 of 8</progress>
+          <div class="local-note" id="progress-label" role="status">0 of 8 stages complete</div>
+        </div>
+      </div>
+    </aside>
+    <div>
+      <section class="section" id="roadmap" aria-labelledby="roadmap-title">
+        <div class="section-head">
+          <div><h1 id="roadmap-title">Embedded robotics labs</h1><p>Practice Jetson camera integration, edge inference and deployment. Start with the <a href="learn.html">general robotics path</a> if you are building your first robot.</p></div>
+        </div>
+        <div class="platform">
+          <h3>Choose the stack for your hardware</h3>
+          <p>For simulator-only labs use the general track’s Ubuntu 26.04, ROS 2 Lyrical and Gazebo Jetty. On Jetson Orin, use the board and carrier’s supported BSP and check NVIDIA’s stack separately. NVIDIA lists JetPack 7.2.2 for supported Orin hardware and Isaac ROS 5.1 on the JetPack 7.2 family with Lyrical via NVIDIA’s build and setup instructions. Match the exact JetPack, CUDA, TensorRT and Isaac ROS requirements before choosing an installation method.</p>
+          <p>Rebuild TensorRT engines for the deployment runtime. For older boards or projects, use the vendor archive to reproduce their pinned stack.</p>
+          <div class="inline-links">
+            <a data-purpose="Technical reference" data-company="NVIDIA" href="https://developer.nvidia.com/embedded/jetpack-archive">NVIDIA JetPack archive ↗</a>
+            <a data-purpose="Release notes" data-company="NVIDIA" href="https://developer.nvidia.com/embedded/jetpack/downloads/archive-7.2.2">JetPack 7.2.2 notes ↗</a>
+            <a data-purpose="Technical reference" href="https://github.com/ros-infrastructure/rep/blob/master/rep-2000.rst">ROS target platforms ↗</a>
+            <a data-topics="simulation" data-purpose="Technical reference" href="https://gazebosim.org/docs/jetty/ros_installation/">Gazebo compatibility ↗</a>
+            <a data-purpose="Build &amp; reproduce" data-company="NVIDIA" href="https://nvidia-isaac-ros.github.io/v/release-5.1/getting_started/index.html">Isaac ROS 5.1 setup and platform matrix ↗</a>
+            <a data-topics="jetson ros" data-purpose="Release notes" data-company="NVIDIA" href="https://nvidia-isaac-ros.github.io/v/release-5.1/releases/index.html">Isaac ROS 5.1 release notes</a>
+          </div>
+        </div>
+        <div class="filters" role="group" aria-label="Filter learning paths" hidden>
+          <button type="button" data-filter="all" aria-pressed="true">All stages</button>
+          <button type="button" data-filter="jetson" aria-pressed="false">Cameras &amp; edge AI</button>
+          <button type="button" data-filter="navigation" aria-pressed="false">Mobile navigation</button>
+          <button type="button" data-filter="vla" aria-pressed="false">Manipulation &amp; learning</button>
+          <button type="button" data-filter="systems" aria-pressed="false">Production</button>
+        </div>
+        <p id="mobile-progress" role="status" hidden></p>
+        <p id="visible-count" class="visible-count" role="status" hidden></p>
+        <details id="foundation" class="stage jetson" data-tracks="jetson navigation vla systems" open>
+          <summary>
+            <span class="stage-number">01</span>
+            <span><span class="stage-heading">Linux, C++ &amp; ROS 2</span><span class="stage-desc">Build packages, inspect the ROS graph and debug timing with recorded data.</span></span>
+            <span class="badge">Shared foundation</span><span class="chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="stage-body">
+            <h3>What to learn</h3>
+            <ul class="skills">
+              <li><b>Systems:</b> Ubuntu shell, Git, modern C++ (RAII, threads and ownership), Python, CMake, GDB, systemd logs and TCP/UDP basics. Use units, consistent clocks and explicit coordinate conventions.</li>
+              <li><b>ROS 2:</b> <code>rclcpp</code>, <code>rclpy</code>, ament/colcon, rosdep, messages, services, actions, parameters, launch, lifecycle nodes, TF2, URDF/Xacro, RViz and rosbag2.</li>
+              <li><b>Performance:</b> DDS discovery and RMW, reliable vs. best-effort QoS, history/depth, executors, callback groups, composition and intra-process transport. Measure message age, loss and jitter under load before changing settings.</li>
+            </ul>
+            <div class="lab">
+              <p><b>Build it.</b> Write a timestamped C++ publisher and a Python metrics node. Record and replay a bag. Intentionally create a QoS mismatch, fix it, and trace a slow subscriber under CPU load.</p>
+              <p><b>Show your work.</b> A one-command launch, a replayable bag and a short report with p50/p95/p99 age, drops and the configuration that reproduced them. Compare timestamps only across a known time base.</p>
+            </div>
+            <h3>Read and practice in this order</h3>
+            <ul class="reading">
+              <li data-kind="Tutorial" data-purpose="Foundations"><a href="https://docs.ros.org/en/lyrical/Get-Started/Introducing-Turtlesim/Introducing-Turtlesim.html">ROS 2 Lyrical · First exercise with turtlesim ↗</a><small>Open Robotics · Tutorial</small></li>
+              <li data-kind="Docs" data-purpose="Advanced methods"><a href="https://docs.ros.org/en/lyrical/ROS-Framework/interfaces/topics/About-Quality-of-Service-Settings.html">ROS 2 QoS policies and compatibility ↗</a><small>Open Robotics · Docs</small></li>
+              <li data-kind="Tutorial" data-purpose="Measure &amp; benchmark"><a href="https://docs.ros.org/en/lyrical/Developer-Tools/Introspection-and-analysis/Tracing/ROS2-Tracing-Trace-and-Analyze.html">ROS 2 tracing and latency analysis ↗</a><small>Open Robotics · Tutorial</small></li>
+              <li data-kind="Course" data-purpose="Foundations" data-source-type="university"><a href="https://missing.csail.mit.edu/">The Missing Semester ↗</a><small>MIT course materials · Course</small></li>
+              <li data-kind="Tutorial" data-purpose="Build &amp; reproduce"><a href="https://cmake.org/cmake/help/latest/guide/tutorial/index.html">Modern CMake tutorial ↗</a><small>Kitware · Tutorial</small></li>
+              <li data-kind="Docs" data-purpose="Technical reference"><a href="https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines">C++ Core Guidelines ↗</a><small>Standard C++ Foundation authors · Docs</small></li>
+            </ul>
+            <p class="stage-library"><a href="sources.html?topic=systems#library">C++, Python and systems sources ↗</a> · <a href="sources.html?topic=ros#library">ROS 2 sources ↗</a></p>
+            <label class="complete-area" hidden><input type="checkbox" data-stage="foundation"> Mark 01 complete</label>
+          </div>
+        </details>
+        <details id="camera" class="stage jetson" data-tracks="jetson">
+          <summary>
+            <span class="stage-number">02</span>
+            <span><span class="stage-heading">Jetson BSP, CSI &amp; camera drivers</span><span class="stage-desc">Work from a known-good stream to a custom sensor and a calibrated ROS topic.</span></span>
+            <span class="badge">Jetson</span><span class="chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="stage-body">
+            <h3>What to learn</h3>
+            <ul class="skills">
+              <li><b>Start in user space:</b> UVC camera, <code>v4l2-ctl</code>, <code>media-ctl</code>, GStreamer caps and queues, <code>v4l2src</code>, frame formats (Bayer, YUYV, NV12), buffering and timestamp provenance.</li>
+              <li><b>Go below the ROS wrapper:</b> module and carrier BSP, kernel/device tree, clocks, regulators, reset GPIO, I²C sensor registers, CSI-2 lanes and link frequency, V4L2 subdevices, media graph and sensor mode tables. Inspect kernel logs and compare against a known-good mode.</li>
+              <li><b>Jetson camera paths:</b> check raw capture through V4L2 first. Use Argus and <code>nvarguscamerasrc</code> when the supported sensor path needs NVIDIA ISP processing. Add camera calibration, <code>Image</code>/<code>CameraInfo</code>, optical-frame TF and synchronized stamps.</li>
+            </ul>
+            <div class="lab">
+              <p><b>Build it.</b> Publish a calibrated USB camera into ROS 2. Repeat with a supported CSI module. For custom-driver proof, port a sensor or an additional sensor mode to a matching BSP and document the driver and device-tree changes.</p>
+              <p><b>Show your work.</b> Keep a report of requested vs. measured modes, sustained frame rate, drops and capture-to-publish latency. Include reboot, long capture and recovery results. A ROS camera wrapper demonstrates integration. A sensor/DT port demonstrates kernel bring-up.</p>
+            </div>
+            <h3>Read and practice in this order</h3>
+            <ul class="reading">
+              <li data-kind="Docs" data-purpose="Advanced methods" data-company="NVIDIA"><a href="https://docs.nvidia.com/jetson/archives/r39.2.2/DeveloperGuide/SD/CameraDevelopment/ArgusFramework/ArgusFramework.html">Jetson Argus camera framework ↗</a><small>NVIDIA · Jetson Linux r36 docs · Docs</small></li>
+              <li data-kind="Docs" data-purpose="Advanced methods" data-company="NVIDIA"><a href="https://docs.nvidia.com/jetson/archives/r39.2.2/DeveloperGuide/SD/CameraDevelopment/ArgusFramework/SensorSoftwareDriverProgramming.html">Sensor driver programming for Jetson Linux r39.2.2 ↗</a><small>NVIDIA · Jetson Linux r39 docs · Docs</small></li>
+              <li data-kind="Docs" data-purpose="Technical reference"><a href="https://docs.kernel.org/userspace-api/media/index.html">V4L2 and Media Controller API ↗</a><small>Linux kernel documentation · Docs</small></li>
+              <li data-kind="Tutorial" data-purpose="Foundations"><a href="https://gstreamer.freedesktop.org/documentation/tutorials/basic/index.html">GStreamer basic tutorials ↗</a><small>GStreamer project · Tutorial</small></li>
+              <li data-kind="Tutorial" data-purpose="Build &amp; reproduce"><a href="https://docs.ros.org/en/lyrical/p/camera_calibration/doc/tutorial_mono.html">ROS camera calibration how-to ↗</a><small>ROS Perception · image_pipeline · Tutorial</small></li>
+            </ul>
+            <p class="stage-library"><a href="sources.html?topic=linux#library">Linux and kernel sources ↗</a> · <a href="sources.html?topic=camera#library">camera and vision sources ↗</a></p>
+            <label class="complete-area" hidden><input type="checkbox" data-stage="camera"> Mark 02 complete</label>
+          </div>
+        </details>
+        <details id="perception" class="stage jetson" data-tracks="jetson">
+          <summary>
+            <span class="stage-number">03</span>
+            <span><span class="stage-heading">Perception, CUDA &amp; TensorRT</span><span class="stage-desc">Deploy a model on Orin and find where camera-to-result latency goes.</span></span>
+            <span class="badge">Jetson</span><span class="chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="stage-body">
+            <h3>What to learn</h3>
+            <ul class="skills">
+              <li><b>Computer vision:</b> OpenCV, intrinsics/extrinsics, rectification, resizing and normalization. Add detection or segmentation first, then tracking or depth with a clear metric. Use a labeled holdout set.</li>
+              <li><b>Deployment:</b> PyTorch → ONNX → TensorRT, dynamic shapes and optimization profiles, C++ inference, CUDA streams/events, memory copies, pinned memory and Nsight timelines. Apply CUDA kernel work after profiling identifies a bottleneck.</li>
+              <li><b>Optimization:</b> compare FP32 and FP16 first. Evaluate INT8 using representative data and the quantization workflow for your TensorRT release. Measure accuracy, p95/p99, FPS, drops, memory, temperature, power mode and available power telemetry.</li>
+            </ul>
+            <div class="lab">
+              <p><b>Build it.</b> Turn an exported detector into a ROS node that consumes the Stage 02 stream. Benchmark model-only inference with <code>trtexec</code>, then instrument capture, preprocess, inference, postprocess and publish under the same workload.</p>
+              <p><b>Show your work.</b> Publish a reproducible before/after benchmark on your named Orin and software stack. Show warmup, fixed input size, batch size, power mode, test duration and accuracy. Save the ONNX and target-engine build instructions.</p>
+            </div>
+            <h3>Read and practice in this order</h3>
+            <ul class="reading">
+              <li data-kind="Docs" data-purpose="Measure &amp; benchmark" data-source-type="company" data-company="NVIDIA"><a href="https://docs.nvidia.com/deeplearning/tensorrt/latest/performance/best-practices.html">TensorRT benchmarking, optimization and profiling ↗</a><small>NVIDIA · use the installed version selector · Docs</small></li>
+              <li data-kind="Docs" data-purpose="Advanced methods" data-source-type="company" data-company="NVIDIA"><a href="https://docs.nvidia.com/cuda/cuda-programming-guide/">CUDA Programming Guide ↗</a><small>NVIDIA · Docs</small></li>
+              <li data-kind="Docs" data-purpose="Measure &amp; benchmark" data-company="NVIDIA"><a href="https://docs.nvidia.com/nsight-systems/UserGuide/index.html">Nsight Systems User Guide ↗</a><small>NVIDIA · Docs</small></li>
+              <li data-kind="Tutorial" data-purpose="Build &amp; reproduce"><a href="https://docs.pytorch.org/tutorials/beginner/onnx/intro_onnx.html">Export a PyTorch model to ONNX ↗</a><small>PyTorch · Tutorial</small></li>
+              <li data-kind="Tutorial" data-purpose="Foundations"><a href="https://github.com/opencv/opencv/tree/4.x/doc/py_tutorials">OpenCV Python tutorials ↗</a><small>OpenCV project · Tutorial</small></li>
+              <li data-kind="Docs" data-purpose="Advanced methods" data-company="NVIDIA"><a href="https://nvidia-isaac-ros.github.io/v/release-5.1/concepts/rosidl_buffer/index.html">ROS 2 buffer backends in Isaac ROS 5.1 ↗</a><small>NVIDIA · accelerated ROS transport · Docs</small></li>
+            </ul>
+            <p class="stage-library"><a href="sources.html?topic=jetson#library">Jetson and GPU sources ↗</a> · <a href="sources.html?topic=camera#library">camera and vision sources ↗</a></p>
+            <label class="complete-area" hidden><input type="checkbox" data-stage="perception"> Mark 03 complete</label>
+          </div>
+        </details>
+        <details id="localization" class="stage nav" data-tracks="navigation">
+          <summary>
+            <span class="stage-number">04</span>
+            <span><span class="stage-heading">Odometry, sensor fusion &amp; SLAM</span><span class="stage-desc">Estimate motion locally, build a map, then localize on a saved map.</span></span>
+            <span class="badge">Navigation</span><span class="chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="stage-body">
+            <h3>What to learn</h3>
+            <ul class="skills">
+              <li><b>Math and geometry:</b> 2D poses in SE(2), 3D transforms and quaternions, covariance, sensor noise and bias, Bayesian estimation, the EKF, particle filters and pose-graph loop closure.</li>
+              <li><b>Local estimate:</b> calibrate wheel radius and track width, IMU axes and covariances. Fuse wheel odometry and IMU in <code>robot_localization</code>. Trace timestamps, sensor frames and TF. Assign one publisher per transform.</li>
+              <li><b>Global estimate:</b> map via LiDAR and SLAM Toolbox, save the occupancy grid, then use <code>map_server</code> and AMCL for known-map localization. Use consistent <code>map → odom → base_link → sensors</code> frame ownership. For 3D or GNSS use cases, explore visual-inertial odometry and GNSS fusion after the 2D baseline.</li>
+            </ul>
+            <div class="lab">
+              <p><b>Build it.</b> In Gazebo, replay or drive with wheel encoders, IMU and a 2D scan. Compare wheel-only and fused trajectories to simulator ground truth. Map a loop, save it, relaunch with AMCL and test several initial poses.</p>
+              <p><b>Show your work.</b> Deliver the map, bag, TF tree and time-aligned trajectory plots. Report translation and heading error, drift over distance, and time to relocalize. Simulate a dropped scan or biased odometry and document what changes.</p>
+            </div>
+            <h3>Read and practice in this order</h3>
+            <ul class="reading">
+              <li data-kind="Book" data-purpose="Foundations" data-source-type="university"><a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/">Modern Robotics textbook and videos ↗</a><small>Northwestern · rigid motions and mobile robots · Book</small></li>
+              <li data-kind="Course" data-topics="estimation" data-purpose="Advanced methods"><a href="https://underactuated.mit.edu/state_estimation.html">State estimation notes ↗</a><small>MIT · Underactuated Robotics · Course</small></li>
+              <li data-kind="Docs" data-purpose="Technical reference"><a href="https://github.com/ros-infrastructure/rep/blob/master/rep-0105.rst">REP 105 mobile robot frames ↗</a><small>ROS community specification · Docs</small></li>
+              <li data-kind="Repository" data-purpose="Build &amp; reproduce"><a href="https://github.com/cra-ros-pkg/robot_localization">robot_localization source and setup ↗</a><small>ROS package maintainers · Repository</small></li>
+              <li data-kind="Repository" data-purpose="Build &amp; reproduce"><a href="https://github.com/SteveMacenski/slam_toolbox">SLAM Toolbox ↗</a><small>ROS navigation community · Repository</small></li>
+              <li data-kind="Tutorial" data-purpose="Build &amp; reproduce"><a href="https://docs.nav2.org/lyrical/configuration_and_development/first_time_robot_setup_guide/sensors/mapping_localization/">Nav2 mapping and localization ↗</a><small>Nav2 documentation · Lyrical · Tutorial</small></li>
+              <li data-kind="Docs" data-purpose="Advanced methods" data-company="NVIDIA"><a href="https://nvidia-isaac-ros.github.io/v/release-5.1/repositories_and_packages/isaac_ros_visual_slam/index.html">Visual SLAM ↗</a><small>NVIDIA · optional visual-inertial branch · Docs</small></li>
+            </ul>
+            <p class="stage-library"><a href="sources.html?topic=navigation#library">localization and navigation sources ↗</a></p>
+            <label class="complete-area" hidden><input type="checkbox" data-stage="localization"> Mark 04 complete</label>
+          </div>
+        </details>
+        <details id="navigation" class="stage nav" data-tracks="navigation">
+          <summary>
+            <span class="stage-number">05</span>
+            <span><span class="stage-heading">Nav2, planning &amp; mobile robot control</span><span class="stage-desc">Tune an autonomous mobile robot to reach goals and recover consistently.</span></span>
+            <span class="badge">Navigation</span><span class="chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="stage-body">
+            <h3>What to learn</h3>
+            <ul class="skills">
+              <li><b>Robot interface:</b> differential-drive kinematics, encoders and motor PID, URDF/Xacro, <code>ros2_control</code>, Gazebo, <code>robot_state_publisher</code>, LiDAR/depth sensing and the <code>cmd_vel</code> interface for your distro.</li>
+              <li><b>Nav2:</b> planner, controller, behavior tree, lifecycle manager, global/local costmaps, footprint, obstacle and inflation layers, collision monitor, recovery and goal/progress checks.</li>
+              <li><b>Choose a baseline:</b> try NavFn plus Regulated Pure Pursuit on a differential-drive robot. Compare a controller such as MPPI when the requirements warrant it, and kinematically feasible planners such as Smac Hybrid-A* for car-like motion. Tune against logged trials.</li>
+            </ul>
+            <div class="lab">
+              <p><b>Build it.</b> Create a repeatable Gazebo navigation scenario with narrow passages, a blocked route and obstacle appear/disappear tests. Run saved waypoints, inspect the costmaps and replay one failed run. Carry the same stack onto a small differential-drive base when available.</p>
+              <p><b>Show your work.</b> Record completion rate, travel time, minimum clearance, recoveries and stall/stop behavior across multiple runs. For physical trials, demonstrate a supervised stop and a controller watchdog for stale commands.</p>
+            </div>
+            <h3>Read and practice in this order</h3>
+            <ul class="reading">
+              <li data-kind="Tutorial" data-purpose="Build &amp; reproduce"><a href="https://docs.nav2.org/lyrical/configuration_and_development/first_time_robot_setup_guide/">Nav2 first-time robot setup ↗</a><small>Nav2 documentation · Tutorial</small></li>
+              <li data-kind="Docs" data-purpose="Advanced methods"><a href="https://docs.nav2.org/lyrical/configuration_and_development/tuning_guide/">Nav2 navigation plugin selection ↗</a><small>Nav2 documentation · Docs</small></li>
+              <li data-kind="Tutorial" data-purpose="Build &amp; reproduce"><a href="https://gazebosim.org/docs/jetty/tutorials/">Gazebo Jetty simulation tutorials ↗</a><small>Gazebo project · Tutorial</small></li>
+              <li data-kind="Tutorial" data-purpose="Build &amp; reproduce"><a href="https://docs.nav2.org/lyrical/getting_started/quickstart/quickstart/">Nav2 Lyrical simulator quickstart</a><small>Nav2 project · Tutorial</small></li>
+              <li data-kind="Docs" data-purpose="Build &amp; reproduce"><a href="https://control.ros.org/lyrical/index.html">ROS 2 control documentation ↗</a><small>ros-controls community · Lyrical · Docs</small></li>
+            </ul>
+            <p class="stage-library"><a href="sources.html?topic=navigation#library">localization and navigation sources ↗</a> · <a href="sources.html?topic=simulation#library">Simulation sources</a></p>
+            <label class="complete-area" hidden><input type="checkbox" data-stage="navigation"> Mark 05 complete</label>
+          </div>
+        </details>
+        <details id="manipulation" class="stage vla" data-tracks="vla">
+          <summary>
+            <span class="stage-number">06</span>
+            <span><span class="stage-heading">Manipulation, teleoperation &amp; datasets</span><span class="stage-desc">Build a reliable control baseline and collect demonstrations worth training on.</span></span>
+            <span class="badge">Robot learning</span><span class="chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="stage-body">
+            <h3>What to learn</h3>
+            <ul class="skills">
+              <li><b>Arm basics:</b> frames, forward and inverse kinematics, Jacobians, joint limits, gripper state, workspace collision checks, position/velocity control and camera-to-robot calibration.</li>
+              <li><b>Robot interface:</b> use MoveIt 2 to practice IK, planning scenes and trajectories, and <code>ros2_control</code> to study joint commands and feedback. For a learning project, LeRobot's native SO-101 path is a separate entry point.</li>
+              <li><b>Data:</b> teleoperate a simple pick-and-place. Record time-aligned camera frames, joint state, actions and instructions. Inspect each episode, document action units and control rate, and split by episode/session or scene to reduce leakage.</li>
+            </ul>
+            <div class="lab">
+              <p><b>Build it.</b> Replicate a fixed pick-and-place in simulation or on a small arm, then replay a recorded demonstration. Train an ACT imitation-learning baseline and score complete rollouts from held-out starts.</p>
+              <p><b>Show your work.</b> Save calibration, dataset specification, train/eval splits, a checkpoint and success/failure videos. Report results by scene, with simple failure categories such as grasp miss, placement error or timeout.</p>
+            </div>
+            <h3>Read and practice in this order</h3>
+            <ul class="reading">
+              <li data-kind="Tutorial" data-purpose="Build &amp; reproduce"><a href="https://moveit.ai/install-moveit2/binary/">MoveIt 2 · Lyrical binary installation ↗</a><small>MoveIt project · Lyrical · Tutorial</small></li>
+              <li data-kind="Tutorial" data-purpose="Build &amp; reproduce" data-company="Hugging Face"><a href="https://huggingface.co/docs/lerobot/main/so101">SO-101 setup, calibration and teleoperation ↗</a><small>Hugging Face · LeRobot · Tutorial</small></li>
+              <li data-kind="Docs" data-purpose="Technical reference" data-company="Hugging Face"><a href="https://huggingface.co/docs/lerobot/main/lerobot-dataset-v3">LeRobotDataset v3 ↗</a><small>Hugging Face · LeRobot · Docs</small></li>
+              <li data-kind="Tutorial" data-purpose="Build &amp; reproduce" data-company="Hugging Face"><a href="https://huggingface.co/docs/lerobot/main/act">ACT imitation-learning baseline ↗</a><small>Hugging Face · LeRobot · Tutorial</small></li>
+              <li data-kind="Docs" data-purpose="Build &amp; reproduce" data-company="NVIDIA"><a href="https://isaac-sim.github.io/IsaacLab/main/index.html">Isaac Lab learning and simulation ↗</a><small>NVIDIA · optional simulation environment · Docs</small></li>
+            </ul>
+            <p class="stage-library"><a href="sources.html?topic=arms#library">Arm motion and teleoperation sources</a></p>
+            <label class="complete-area" hidden><input type="checkbox" data-stage="manipulation"> Mark 06 complete</label>
+          </div>
+        </details>
+        <details id="vla" class="stage vla" data-tracks="vla">
+          <summary>
+            <span class="stage-number">07</span>
+            <span><span class="stage-heading">Vision-language-action models</span><span class="stage-desc">Compare a language-conditioned policy to your baseline and measure deployment limits.</span></span>
+            <span class="badge">Robot learning</span><span class="chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="stage-body">
+            <h3>What to learn</h3>
+            <ul class="skills">
+              <li><b>ML foundations:</b> PyTorch training and inference, behavior cloning, image encoders, language tokenization, transformers, action chunks and normalization. Learn diffusion or flow matching after reproducing a baseline.</li>
+              <li><b>First VLA:</b> run or fine-tune SmolVLA on a compatible task and dataset. Inspect the checkpoint's camera inputs, robot embodiment, action layout and control frequency. Compare against ACT with the same tasks, held-out starts and evaluation protocol.</li>
+              <li><b>Deployment:</b> start with workstation inference. Benchmark single-step and chunk latency, controller update rate, action age, observation freshness and memory. Test Jetson only if the model and runtime fit. Use a bounded command interface, operating limits, stop handling and a timeout that rejects stale actions.</li>
+              <li><b>Research branches:</b> OpenVLA, Physical Intelligence openpi and NVIDIA GR00T for model comparisons. For language-guided mobile robotics, map recognized destinations to Nav2 goals and let localization and control handle execution. Learned visual navigation is a separate research direction.</li>
+            </ul>
+            <div class="lab">
+              <p><b>Build it.</b> Evaluate two instruction-conditioned tasks with held-out object placements and paraphrases. Test language conditioning by changing only the instruction while holding the scene fixed. Compare the VLA and baseline on the shared tasks, and record where the VLA adds capability.</p>
+              <p><b>Show your work.</b> Write a policy card with task-by-task successes over total trials, p95 action age, policy/hardware versions, known failures, stop conditions and videos. Rehearse simulation or supervised low-speed trials before expanding the workspace.</p>
+            </div>
+            <h3>Read and practice in this order</h3>
+            <ul class="reading">
+              <li data-kind="Tutorial" data-purpose="Build &amp; reproduce" data-company="Hugging Face"><a href="https://huggingface.co/docs/lerobot/main/smolvla">SmolVLA fine-tuning and deployment ↗</a><small>Hugging Face · LeRobot · Tutorial</small></li>
+              <li data-kind="Tutorial" data-purpose="Foundations"><a href="https://docs.pytorch.org/tutorials/beginner/basics/intro.html">PyTorch learning basics ↗</a><small>PyTorch · Tutorial</small></li>
+              <li data-kind="Repository" data-purpose="Build &amp; reproduce"><a href="https://github.com/openvla/openvla">OpenVLA reference implementation ↗</a><small>OpenVLA research team · Repository</small></li>
+              <li data-kind="Repository" data-purpose="Build &amp; reproduce" data-company="Physical Intelligence"><a href="https://github.com/Physical-Intelligence/openpi">openpi and π-series checkpoints ↗</a><small>Physical Intelligence · Repository</small></li>
+              <li data-kind="Repository" data-purpose="Build &amp; reproduce" data-company="NVIDIA"><a href="https://github.com/NVIDIA/Isaac-GR00T">Isaac GR00T models and tooling ↗</a><small>NVIDIA · Repository</small></li>
+              <li data-kind="Dataset" data-purpose="Measure &amp; benchmark"><a href="https://droid-dataset.github.io/">DROID robot demonstrations ↗</a><small>DROID research collaborators · Dataset</small></li>
+              <li data-kind="Repository" data-purpose="Measure &amp; benchmark"><a href="https://github.com/Lifelong-Robot-Learning/LIBERO">LIBERO manipulation benchmark ↗</a><small>Lifelong Robot Learning researchers · Repository</small></li>
+              <li data-kind="Repository" data-purpose="Build &amp; reproduce"><a href="https://github.com/robodhruv/visualnav-transformer">Visual Navigation Transformer models ↗</a><small>VisualNav researchers · optional mobile branch · Repository</small></li>
+            </ul>
+            <p class="stage-library"><a href="sources.html?topic=vla#library">manipulation and VLA sources ↗</a> · <a href="sources.html?topic=datasets#library">Datasets and benchmarks</a></p>
+            <label class="complete-area" hidden><input type="checkbox" data-stage="vla"> Mark 07 complete</label>
+          </div>
+        </details>
+        <details id="production" class="stage systems" data-tracks="jetson navigation vla systems">
+          <summary>
+            <span class="stage-number">08</span>
+            <span><span class="stage-heading">Deployable Jetson systems &amp; firmware</span><span class="stage-desc">Deliver a repeatable build, useful diagnostics and a recovery path.</span></span>
+            <span class="badge">Production</span><span class="chevron" aria-hidden="true"></span>
+          </summary>
+          <div class="stage-body">
+            <h3>What to learn</h3>
+            <ul class="skills">
+              <li><b>Jetson release:</b> pin JetPack/L4T, kernel/DTB, CUDA, TensorRT, ROS/RMW and the container digest. Use ARM64 builds, explicit device access, launch configs and CI. Keep BSP/image changes separate from the containerized app release.</li>
+              <li><b>Operations and timing:</b> systemd supervision, structured logging, diagnostics, CPU/GPU/thermal monitoring, and soak/boot/recovery tests. Characterize scheduling jitter under load before choosing priorities, CPU affinity or a real-time kernel.</li>
+              <li><b>Firmware extension:</b> embedded C/C++, Cortex-M or ESP32, timers, interrupts, DMA, FreeRTOS, watchdogs and UART/CAN/I²C/SPI. Add timestamped transport and sequence counters. For IoT work, use MQTT over TLS, per-device credentials and staged OTA with rollback.</li>
+            </ul>
+            <div class="lab">
+              <p><b>Build it.</b> Recreate the camera/perception demo on a clean target using a pinned image and container. Exercise cold boot, app crash, camera failure/recovery and network loss. As a separate firmware lab, bridge MCU sensor data into ROS 2 and prove recovery from a failed app update.</p>
+              <p><b>Show your work.</b> Hand over a compatibility table, reproducible flash/build/run steps, a smoke test, an update/restore procedure and a short soak report with resource use, temperature, errors and measured restart time.</p>
+            </div>
+            <h3>Read and practice in this order</h3>
+            <ul class="reading">
+              <li data-kind="Docs" data-purpose="Build &amp; reproduce" data-company="NVIDIA"><a href="https://docs.nvidia.com/jetson/archives/r39.2.2/DeveloperGuide/SD/FlashingSupport/BasicFlashing.html">Jetson flashing support ↗</a><small>NVIDIA · match the guide to your L4T release · Docs</small></li>
+              <li data-kind="Docs" data-purpose="Build &amp; reproduce" data-source-type="company" data-company="NVIDIA"><a href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/index.html">NVIDIA Container Toolkit ↗</a><small>NVIDIA · Docs</small></li>
+              <li data-kind="Docs" data-purpose="Build &amp; reproduce" data-company="Docker"><a href="https://docs.docker.com/build/building/best-practices/">Docker build best practices ↗</a><small>Docker · Docs</small></li>
+              <li data-kind="Tutorial" data-purpose="Advanced methods"><a href="https://docs.ros.org/en/lyrical/Capabilities/Motion-planning/Real-Time-Programming.html">ROS 2 real-time programming ↗</a><small>Open Robotics · Tutorial</small></li>
+              <li data-kind="Docs" data-purpose="Technical reference" data-company="Espressif"><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/freertos.html">ESP-IDF FreeRTOS ↗</a><small>Espressif · Docs</small></li>
+              <li data-kind="Docs" data-purpose="Build &amp; reproduce" data-company="Espressif"><a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/ota.html">ESP-IDF over-the-air updates and rollback ↗</a><small>Espressif · Docs</small></li>
+              <li data-kind="Docs" data-purpose="Technical reference" data-company="Arm"><a href="https://arm-software.github.io/CMSIS_6/latest/General/index.html">Arm CMSIS documentation ↗</a><small>Arm · Docs</small></li>
+              <li data-kind="Docs" data-purpose="Technical reference" data-company="Amazon · AWS"><a href="https://docs.aws.amazon.com/iot/latest/developerguide/mqtt.html">AWS IoT Core MQTT ↗</a><small>Amazon Web Services · Docs</small></li>
+            </ul>
+            <p class="stage-library"><a href="sources.html?topic=production#library">Firmware sources</a> · <a href="sources.html?topic=deployment#library">Deployment sources</a> · <a href="sources.html?topic=hardware-engineering#library">Hardware and actuator sources</a></p>
+            <label class="complete-area" hidden><input type="checkbox" data-stage="production"> Mark 08 complete</label>
+          </div>
+        </details>
+      </section>
+
+    </div>
+  </div>
+</main>
+<footer class="wrap footer"><span>Robotics Field Guide</span><a href="#top">Back to top</a></footer>
+</body>
+</html>

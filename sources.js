@@ -32,7 +32,7 @@
     ["jetsonhacks", {title: "JetsonHacks", subject: "sensing"}],
     ["gemini", {title: "Gemini Robotics", subject: "learning"}],
   ]);
-  const stageTopics = {
+  const embeddedStageTopics = {
     foundation: ["systems"],
     camera: ["camera", "linux"],
     perception: ["jetson", "camera"],
@@ -294,19 +294,23 @@
   refreshSourceIndex();
   selectSubject(activeSubject, activeTopic, activeCase);
 
-  // The learning page is the source of truth for stage readings and platform links.
-  async function loadLearningSources() {
-    const response = await fetch("learn.html");
+  // Index reading lists from the learning pages without duplicating them in the catalog.
+  async function getLearningPage(page) {
+    const response = await fetch(page);
     if (!response.ok) throw new Error("Learning page unavailable");
     const learningPage = new DOMParser().parseFromString(await response.text(), "text/html");
     if (!learningPage.querySelector(".stage")) throw new Error("Learning stages unavailable");
+    return learningPage;
+  }
+
+  function indexLearningPage(learningPage) {
     learningPage.querySelectorAll(".stage").forEach(stage => {
       const stageName = stage.querySelector(".stage-heading").textContent;
       stage.querySelectorAll(".reading li").forEach(item => {
         const link = item.querySelector("a");
         const key = sourceURL(link);
         const url = new URL(key);
-        let tags = stageTopics[stage.id];
+        let tags = embeddedStageTopics[stage.id] || words(stage.dataset.sourceTopics);
         if (stage.id === "foundation" && url.hostname === "docs.ros.org") tags = ["ros"];
         if (stage.id === "production" && (url.hostname.endsWith(".espressif.com") || url.hostname === "arm-software.github.io")) tags = ["production"];
         if (stage.id === "production" && url.hostname === "docs.ros.org") tags = ["ros", "production"];
@@ -314,14 +318,22 @@
         addSource(item, [...(sources.has(key) ? [] : tags), ...words(item.dataset.topics)], [], stageName);
       });
     });
-    learningPage.querySelectorAll(".inline-links a").forEach(link => addSource(link, ["deployment"]));
-    refreshSourceIndex();
-    updateLibrary();
+    learningPage.querySelectorAll(".inline-links a").forEach(link => {
+      const tags = words(link.dataset.topics);
+      addSource(link, tags.length ? tags : ["deployment"]);
+    });
   }
 
-  loadLearningSources().catch(() => {
-    const message = document.querySelector("#learning-source-status");
-    message.textContent = "The library is available. Additional readings from the learning stages could not be loaded.";
-    message.hidden = false;
+  Promise.allSettled(["learn.html", "embedded.html"].map(getLearningPage)).then(results => {
+    results.forEach(result => {
+      if (result.status === "fulfilled") indexLearningPage(result.value);
+    });
+    refreshSourceIndex();
+    updateLibrary();
+    if (results.some(result => result.status === "rejected")) {
+      const message = document.querySelector("#learning-source-status");
+      message.textContent = "Some additional readings from the learning stages could not be loaded.";
+      message.hidden = false;
+    }
   });
 })();

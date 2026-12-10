@@ -5,6 +5,7 @@
   const visibleCount = document.querySelector("#visible-count");
 
   function setTrack(track) {
+    if (!filters.length) return;
     filters.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.filter === track)));
     let total = 0;
     stages.forEach((stage, index) => {
@@ -27,8 +28,10 @@
     });
   }
 
-  document.querySelector(".filters").hidden = false;
-  visibleCount.hidden = false;
+  if (filters.length) {
+    document.querySelector(".filters").hidden = false;
+    visibleCount.hidden = false;
+  }
   filters.forEach(button => button.addEventListener("click", () => setTrack(button.dataset.filter)));
   document.querySelectorAll('a[href^="#"]').forEach(link => {
     link.addEventListener("click", () => {
@@ -43,7 +46,7 @@
     requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
   }
 
-  const storageKey = "robotics-roadmap-progress-v1";
+  const storageKey = document.querySelector("main").dataset.progressKey;
   const checkboxes = [...document.querySelectorAll("[data-stage]")];
   let completed = new Set();
   try {
