@@ -1,0 +1,125 @@
+$ python3 01_loop.py
+stop requests: 73
+motion during requested stops: 0
+
+$ python3 01_loop.py --fault
+stop requests: 73
+motion during requested stops: 73
+
+$ python3 02_encoder.py
+segment distances (m): [0.5, 0.0, -0.1]
+
+$ python3 02_encoder.py --fault
+segment distances (m): [0.5, 0.0, 0.1]
+
+$ python3 03_frames.py
+at 90 degrees (m): (0.2, 1.0)
+
+$ python3 03_frames.py --fault
+at 90 degrees (m): (0.0, 1.2)
+
+$ python3 04_interfaces.py
+topic /cmd_vel /cmd_vel
+type geometry_msgs/msg/Twist geometry_msgs/msg/Twist
+reliability reliable reliable
+compatible: True
+
+$ python3 04_interfaces.py --fault
+topic /cmd_vel /cmd_vel
+type geometry_msgs/msg/Twist geometry_msgs/msg/TwistStamped
+reliability reliable reliable
+compatible: False
+
+$ python3 05_simulation.py
+final odometry error: 0.000 m
+recorded Gazebo odometry: 0.400 m
+
+$ python3 05_simulation.py --fault
+final odometry error: 0.100 m
+recorded Gazebo odometry: 0.400 m
+
+$ python3 06_statics.py
+holding torque (N m): [2.2, 1.905, 1.1, 0.0]
+
+$ python3 06_statics.py --fault
+holding torque (N m): [2.2, 2.2, 2.2, 2.2]
+
+$ python3 07_fit.py
+per-hole offset: 0.00 mm, radial clearance: 0.20 mm
+nominal centred fit: True
+
+$ python3 07_fit.py --fault
+per-hole offset: 0.50 mm, radial clearance: 0.20 mm
+nominal centred fit: False
+
+$ python3 08_timing.py
+largest gap (ms): 10
+gaps exceeding 15 ms: 0
+
+$ python3 08_timing.py --fault
+largest gap (ms): 20
+gaps exceeding 15 ms: 1
+
+$ python3 09_sensors.py
+measured ultrasound, first 100 front-sector minima: 0.576 to 1.687 m
+stationary gyro model, final yaw error: 0.0 degrees
+recorded IMU, integrated z-rate over excerpt: 0.041 degrees
+
+$ python3 09_sensors.py --fault
+measured ultrasound, first 100 front-sector minima: 0.576 to 1.687 m
+stationary gyro model, final yaw error: 10.0 degrees
+recorded IMU, integrated z-rate over excerpt: 0.041 degrees
+
+$ python3 10_arm.py
+elbow 90 deg: (0.110, 0.410) m
+
+$ python3 10_arm.py --fault
+elbow 90 deg: (0.260, 0.450) m
+
+$ python3 11_inertia.py
+acceleration: 10.00 rad/s^2; angle at 0.2 s: 0.200 rad
+
+$ python3 11_inertia.py --fault
+acceleration: 20.00 rad/s^2; angle at 0.2 s: 0.400 rad
+
+$ python3 12_control.py
+speed at 3 s: 0.600 m/s; command: 0.800 m/s equivalent
+
+$ python3 12_control.py --fault
+speed at 3 s: 0.250 m/s; command: 0.450 m/s equivalent
+
+$ python3 13_camera.py
+depth error (m): [0.0, 0.0, 0.0]
+
+$ python3 13_camera.py --fault
+depth error (m): [0.053, 0.222, 1.0]
+
+$ python3 14_localize.py
+final corrected pose: 0.00 m; final wall: 4.00 m
+
+$ python3 14_localize.py --fault
+final corrected pose: 1.00 m; final wall: 5.00 m
+
+$ python3 14_plan.py
+route length: 10 moves
+
+$ python3 14_plan.py --fault
+route length: unreachable
+
+$ python3 15_policy.py
+correct labels / 80 baseline: 33 learned: 71
+
+$ python3 15_policy.py --fault
+correct labels / 80 baseline: 30 learned: 80
+
+$ python3 16_watchdog.py
+disabled at (ms): [60, 70, 80]
+
+$ python3 16_watchdog.py --fault
+disabled at (ms): []
+
+$ python3 17_capstone.py
+mean paired error reduction: 0.0779 m; sample SD: 0.0105 m
+
+$ python3 17_capstone.py --fault
+mean paired error reduction: -0.1167 m; sample SD: 0.0105 m

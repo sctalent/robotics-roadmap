@@ -625,3 +625,39 @@ progress::-moz-progress-bar { background: var(--teal); }
   .lesson-finish { margin-top: 16px; }
 }
 .course-brief a { color: #b6f3dd; }
+
+.step-nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 20px; }
+.step-nav a { display: inline-flex; gap: 7px; align-items: center; padding: 8px 11px; border: 1px solid var(--line); background: white; text-decoration: none; font-weight: 650; border-radius: 6px; }
+.step-nav a[aria-current] { color: white; background: #185b50; border-color: #185b50; }
+.step-nav span { font: .78rem var(--mono); }
+.course-step > p, .worked-steps li, .observation p { max-width: 76ch; }
+.course-step > h2 { font-size: 1.65rem; margin-bottom: 16px; }
+.course-step h3 { margin: 22px 0 8px; }
+.course-step .course-quiz + .course-quiz, .course-step .course-quiz ~ .course-quiz { border-top: 1px solid var(--line); margin-top: 18px; padding-top: 18px; }
+.course-step .lesson-finish { margin-top: 22px; }
+.course-step .lesson-finish nav { flex: 1 1 100%; justify-content: space-between; }
+.model-flow, .bench, .entry-skill { background: #eef6f4; border-radius: 8px; padding: 14px; margin: 12px 0 18px; }
+.model-flow figcaption { font-size: .86rem; font-weight: 700; margin-bottom: 8px; }
+.model-flow div { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; }
+.model-flow span { color: #174e43; font-weight: 650; }
+.model-flow span + span::before { content: "→ "; color: var(--muted); }
+.worked-steps { padding-left: 1.6em; }
+.worked-steps li { padding-left: 5px; margin: 0 0 14px; }
+.observation { padding: 12px 0; border-top: 1px solid var(--line); }
+.observation summary { cursor: pointer; font-weight: 700; }
+.observation[open] summary { margin-bottom: 8px; }
+.bench label { display: grid; grid-template-columns: minmax(9em,1fr) minmax(60px,1fr) 3em; align-items: center; gap: 8px; margin: 10px 0; }
+.bench input { width: 100%; accent-color: var(--teal); }
+.bench output { font: .9rem var(--mono); text-align: right; }
+.bench canvas { display: block; width: min(100%,560px); height: auto; margin: 15px auto; background: white; }
+.experiment-reading { font-weight: 650; }
+.course-step pre { padding: 14px; color: #daf6ed; background: #143630; border-radius: 8px; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.course-step { min-width: 0; }
+.kit-link { display: inline-block; }
+@media (max-width: 540px) {
+  .step-nav { gap: 4px; }
+  .step-nav a { font-size: .86rem; padding: 6px 8px; }
+  .bench label { grid-template-columns: 1fr 3em; }
+  .bench input { grid-column: 1; }
+  .bench output { grid-column: 2; grid-row: auto; }
+}
