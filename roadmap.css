@@ -526,3 +526,7 @@ progress::-moz-progress-bar { background: var(--teal); }
 @media (max-width: 505px) {
   .learning-phase .stage summary { grid-template-columns: 36px minmax(0, 1fr) 12px; }
 }
+
+.route-lab { margin: 18px 0; }
+.route-lab h4 { margin: 0 0 8px; }
+.route-lab > p:last-child { margin: 10px 0 0; }

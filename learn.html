@@ -33,11 +33,11 @@
   <header class="section-head" id="roadmap">
     <div>
       <h1 id="roadmap-title">General robotics learning path</h1>
-      <p>Build the skills shared by mobile robots, arms, legged systems and other platforms. Complete the core in order, then choose a specialization and test a research question.</p>
+      <p>Build the skills shared by mobile robots, arms, legged systems and other platforms. Follow the numbered stages for a general route. You can add a hardware lab during modeling or choose an arm or mobile robot project after feedback control.</p>
     </div>
   </header>
   <nav class="page-jumps" aria-label="Curriculum sections">
-    <a href="#fundamentals">Fundamentals</a><a href="#robotics-core">Robotics core</a><a href="#specializations">Specialize</a><a href="#research-capstone">Research capstone</a>
+    <a href="#starter">Four-week starter</a><a href="#fundamentals">Fundamentals</a><a href="#robotics-core">Robotics core</a><a href="#hardware-lab">Hardware lab</a><a href="#choose-route">Arm or mobile route</a><a href="#specializations">Specializations</a><a href="#research-capstone">Research capstone</a>
   </nav>
   <div class="workspace">
     <aside class="side" aria-label="Learning progress">
@@ -64,15 +64,16 @@
     </aside>
     <div>
       <p id="mobile-progress" role="status" hidden></p>
-    <div class="platform">
-      <h2>Simulation setup</h2>
-      <p>For a fresh desktop install, use <strong>Ubuntu 26.04, ROS 2 Lyrical Luth and Gazebo Jetty</strong>. Lyrical is the latest stable ROS 2 LTS checked on 10 December 2026. Use the same distribution’s Nav2, MoveIt 2 and ros2_control packages when a lab uses them. Check the upstream support matrix when working on hardware or running an existing project.</p>
-      <div class="inline-links">
-        <a data-topics="ros" data-purpose="Build &amp; reproduce" href="https://docs.ros.org/en/lyrical/Get-Started/Installation/Ubuntu-Install-Debs.html">Install ROS 2 Lyrical</a>
-        <a data-topics="simulation" data-purpose="Technical reference" href="https://gazebosim.org/docs/jetty/ros_installation/">Install Gazebo with ROS</a>
-        <a data-topics="ros" data-purpose="Technical reference" href="https://github.com/ros2/ros2_documentation/blob/lyrical/source/Releases/lyrical/supported-platforms.rst">Lyrical support matrix</a>
-      </div>
-    </div>
+    <section class="reference-box" id="starter" aria-labelledby="starter-title">
+      <h2 id="starter-title">Your first four weeks</h2>
+      <p>Start with Python and a few sample readings. You’ll use the simulator in week 3.</p>
+      <ol class="skills">
+        <li><strong>Week 1 · Measure distance.</strong> Write a Python function for a wheel that travels 0.20 m per revolution and reports 100 counts per wheel revolution. A change of 250 counts is 2.5 turns, so expect 0.50 m. Check zero and reverse motion too. <a href="#engineering">Programming lab</a></li>
+        <li><strong>Week 2 · Locate a sensor.</strong> Give the sensor a known offset on the robot. Transform one observation into the world frame and back, then plot what changes when you add noise. <a href="#math">Robot math lab</a></li>
+        <li><strong>Week 3 · Record a run.</strong> Launch a simulated base, drive it forward and replay the recorded wheel readings. <a href="#simulation-setup">Simulation setup</a> · <a href="#robot-software">ROS 2 lab</a></li>
+        <li><strong>Week 4 · Reproduce it.</strong> Replay the run from a clean workspace. Save the commands, versions, expected distance and one error you diagnosed.</li>
+      </ol>
+    </section>
     <section class="section learning-phase" id="fundamentals" aria-labelledby="fundamentals-title">
       <div class="section-head"><div><h2 id="fundamentals-title">Fundamentals</h2><p>Build and test software, reason about coordinate frames, then put the pieces into a simulator.</p></div></div>
       <details class="stage jetson" id="engineering" data-source-topics="systems" open>
@@ -84,7 +85,7 @@
         <div class="stage-body">
           <p><strong>Prerequisites</strong> · Basic algebra. Start here if you have never shipped a small program.</p>
           <h3>Study</h3>
-          <p>Use the shell and Git, write and test Python, then use C++ for a small component. Learn dependency pinning, units, timestamps and structured logs.</p>
+          <p>Start with Python functions, arithmetic and a test with a known answer. Once your distance calculation works, run it from the shell and save it in Git. When you revisit this lab with recorded data, add timestamps, pin dependencies and port the tested function to C++ for practice.</p>
           <div class="lab">
             <h3>Build</h3>
             <p>Write a command-line tool that ingests wheel encoder readings and outputs distance with units. Add tests for malformed rows, zero motion and a known straight-line run.</p>
@@ -93,6 +94,7 @@
           </div>
           <h3>Start with these resources</h3>
           <ul class="reading">
+            <li data-kind="Course" data-purpose="Foundations" data-source-type="university"><a href="https://cs50.harvard.edu/python/weeks/0/">Functions and variables · Harvard CS50P</a><small>Harvard University · Free course</small></li>
             <li data-kind="Course" data-purpose="Foundations"><a href="https://missing.csail.mit.edu/">The Missing Semester · MIT</a><small>MIT CSAIL · Course</small></li>
           </ul>
           <p class="stage-library"><a href="sources.html?topic=systems#library">Browse related sources</a></p>
@@ -124,6 +126,15 @@
           <label class="complete-area" hidden><input type="checkbox" data-stage="math"> Mark this stage complete</label>
         </div>
       </details>
+    <div class="platform" id="simulation-setup">
+      <h2>Simulation setup</h2>
+      <p>For a fresh desktop install, use <strong>Ubuntu 26.04, ROS 2 Lyrical Luth and Gazebo Jetty</strong>. Lyrical is the latest stable ROS 2 LTS checked on 10 December 2026. Use the same distribution’s Nav2, MoveIt 2 and ros2_control packages when a lab uses them. Check the upstream support matrix when working on hardware or running an existing project.</p>
+      <div class="inline-links">
+        <a data-topics="ros" data-purpose="Build &amp; reproduce" href="https://docs.ros.org/en/lyrical/Get-Started/Installation/Ubuntu-Install-Debs.html">Install ROS 2 Lyrical</a>
+        <a data-topics="simulation" data-purpose="Technical reference" href="https://gazebosim.org/docs/jetty/ros_installation/">Install Gazebo with ROS</a>
+        <a data-topics="ros" data-purpose="Technical reference" href="https://github.com/ros2/ros2_documentation/blob/lyrical/source/Releases/lyrical/supported-platforms.rst">Lyrical support matrix</a>
+      </div>
+    </div>
       <details class="stage jetson" id="robot-software" data-source-topics="ros">
         <summary>
           <span class="stage-number">03</span>
@@ -179,6 +190,15 @@
           <label class="complete-area" hidden><input type="checkbox" data-stage="modeling"> Mark this stage complete</label>
         </div>
       </details>
+      <section class="reference-box route-lab" id="hardware-lab" aria-labelledby="hardware-title">
+        <h3 id="hardware-title">Optional hardware lab · One motor and an encoder</h3>
+        <p>Carry the same wheel from your model into a benchtop experiment across stages 04 and 05.</p>
+        <ol class="skills">
+          <li><strong>Size the drive.</strong> Use the wheel radius, target speed and required force to estimate output speed and torque. Use the motor and gearbox data sheets to select a motor, driver and current-limited supply for the load. <a href="sources.html?topic=mechanical-design#library">Mechanical design</a> · <a href="sources.html?topic=electronics#library">Electronics</a></li>
+          <li><strong>Check the encoder.</strong> With the drive disabled, turn the wheel one revolution in each direction. Log signed counts and use your measured counts per wheel revolution in the week 1 function. <a href="sources.html?topic=production#library">Firmware resources</a></li>
+          <li><strong>Test the model.</strong> Secure the assembly, set the driver current limit within component ratings and run a low-speed step under feedback. Plot predicted and measured wheel speed together. Record steady-state error and settling time, then repeat under a known load. <a href="#feedback">Feedback lab</a></li>
+        </ol>
+      </section>
       <details class="stage nav" id="feedback" data-source-topics="control">
         <summary>
           <span class="stage-number">05</span>
@@ -205,6 +225,20 @@
           <label class="complete-area" hidden><input type="checkbox" data-stage="feedback"> Mark this stage complete</label>
         </div>
       </details>
+      <section class="route-lab" id="choose-route" aria-labelledby="routes-title">
+        <h3 id="routes-title">After feedback control, choose a project route</h3>
+        <div class="reference-grid">
+          <article class="reference-box">
+            <h4>Arm in a known workspace</h4>
+            <p>Use simulated joint positions, a fixed target and known obstacles. Go to <a href="#planning">08 · Motion planning</a> and test whether the arm reaches its target without a collision. When the target pose must be measured, return to <a href="#sensing">06 · Sensing</a> and <a href="#state-estimation">07 · Estimation</a> before integration.</p>
+          </article>
+          <article class="reference-box">
+            <h4>Mobile robot with uncertain position</h4>
+            <p>Follow <a href="#sensing">06 · Sensing</a>, then <a href="#state-estimation">07 · Estimation</a>. Compare wheel-only and fused trajectories on the same run. Use the estimated pose in <a href="#planning">08 · Motion planning</a> and measure how drift affects goal completion.</p>
+          </article>
+        </div>
+        <p>Both routes meet at <a href="#system-integration">09 · System integration</a>, where you test the whole robot’s response to faults.</p>
+      </section>
       <details class="stage nav" id="sensing" data-source-topics="camera">
         <summary>
           <span class="stage-number">06</span>
@@ -261,7 +295,7 @@
           <span class="chevron" aria-hidden="true"></span>
         </summary>
         <div class="stage-body">
-          <p><strong>Prerequisites</strong> · Kinematics, feedback and state estimation.</p>
+          <p><strong>Prerequisites</strong> · Kinematics and feedback for an arm with known joint states and obstacles. For mobile navigation with uncertain position, complete state estimation first.</p>
           <h3>Study</h3>
           <p>Learn configuration space, collision checking, graph search, sampling and trajectory optimization. Distinguish task sequencing, geometric feasibility and control.</p>
           <div class="lab">
@@ -307,7 +341,7 @@
     </section>
 
     <section class="section learning-phase" id="specializations" aria-labelledby="specializations-title">
-      <div class="section-head"><div><h2 id="specializations-title">Advanced specializations</h2><p>Choose one route after the core. Use its experiment as the starting point for your capstone.</p></div></div>
+      <div class="section-head"><div><h2 id="specializations-title">Advanced specializations</h2><p>Start an experiment when you meet its listed prerequisites. Bring the integrated result to your capstone.</p></div></div>
       <div class="reference-grid specialty-grid">
         <article class="reference-box">
           <h3>Mobile navigation</h3>
