@@ -39,7 +39,7 @@
   </nav>
     <section id="examples" class="project-group">
       <h2>Core projects</h2>
-      <p>Start after <a href="learn.html#feedback">feedback control</a> for a motor or joint, or <a href="learn.html#planning">motion planning</a> for navigation.</p>
+      <p>Start after <a href="embedded.html#control">feedback control</a> for a motor or joint, or <a href="embedded.html#navigation">motion planning</a> for navigation.</p>
       <div class="portfolio-list">
       <article class="project nav">
         <p class="kicker">Dynamics &amp; feedback</p>
@@ -60,7 +60,7 @@
         <ol class="skills">
           <li><strong>Size the drive.</strong> Use the wheel radius, target speed and required force to estimate output speed and torque. Use the motor and gearbox data sheets to select a motor, driver and current-limited supply for the load. <a href="sources.html?topic=mechanical-design#library">Mechanical design</a> · <a href="sources.html?topic=electronics#library">Electronics</a></li>
           <li><strong>Check the encoder.</strong> With the drive disabled, turn the wheel one revolution in each direction. Log signed counts and use your measured counts per wheel revolution in the week 1 function. <a href="sources.html?topic=production#library">Firmware resources</a></li>
-          <li><strong>Test the model.</strong> Secure the assembly, set the driver current limit within component ratings and run a low-speed step under feedback. Plot predicted and measured wheel speed together. Record steady-state error and settling time, then repeat under a known load. <a href="learn.html#feedback">Feedback lab</a></li>
+          <li><strong>Test the model.</strong> Secure the assembly, set the driver current limit within component ratings and run a low-speed step under feedback. Plot predicted and measured wheel speed together. Record steady-state error and settling time, then repeat under a known load. <a href="embedded.html#control">Feedback lab</a></li>
         </ol>
       </section>
     </section>
@@ -115,7 +115,22 @@
       </ul>
       <p><a href="sources.html?collection=github-pages#library">Browse all GitHub Pages examples</a></p>
     </div>
-    <p class="page-section-link"><a href="learn.html#research-capstone">See the research capstone criteria</a></p>
+  </section>
+
+  <section class="section" id="research-capstone" aria-labelledby="research-capstone-title">
+    <div class="section-head">
+      <div><h2 id="research-capstone-title">Research capstone</h2><p>Turn a working baseline into an experiment another engineer can repeat and critique.</p></div>
+    </div>
+    <div class="reference-box">
+      <p><strong>Prerequisites</strong> · A working integrated baseline and one chosen specialization.</p>
+      <h3>Study</h3>
+      <p>Form a testable question. Read the closest work, implement a baseline, vary one method, and define operating conditions, metrics and acceptance thresholds before collecting final results.</p>
+      <h3>Build</h3>
+      <p>Run repeated trials on conditions held out during tuning. Compare the baseline and your change, run an ablation, record failure cases and document the expected limits of simulation results.</p>
+      <h3>Show you’re ready</h3>
+      <p>Publish exact versions, commands, seeds, splits, logs and a small set of representative failures. Report uncertainty or variation across trials and state which conclusions your evidence supports.</p>
+      <p><a href="https://roboticsproceedings.org/">Robotics: Science and Systems proceedings</a></p>
+    </div>
   </section>
 
   <section class="section" id="architecture" aria-labelledby="architecture-title">

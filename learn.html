@@ -2,390 +2,47 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A simulation-first general robotics curriculum from mathematics and engineering fundamentals to advanced specialization and research.">
-<title>Stage Labs | Robotics Field Guide</title>
-<link rel="icon" href="robot-icon.png" type="image/png" sizes="64x64">
-<meta name="theme-color" content="#f3f7f8">
-<link rel="stylesheet" href="roadmap.css">
-<script src="navigation.js" defer></script>
-<script src="learning.js" defer></script>
+<script>
+  const moved = {
+    "autonomy": "embedded.html#localization",
+    "camera": "embedded.html#sensors",
+    "capstone": "projects.html#research-capstone",
+    "control": "embedded.html#control",
+    "electronics": "embedded.html#electronics",
+    "engineering": "embedded.html#foundation",
+    "feedback": "embedded.html#control",
+    "foundation": "embedded.html#foundation",
+    "fundamentals": "embedded.html#foundation",
+    "hardware-lab": "projects.html#hardware-lab",
+    "hardware-title": "projects.html#hardware-title",
+    "kinematics": "embedded.html#kinematics",
+    "localization": "embedded.html#localization",
+    "manipulation": "embedded.html#manipulation",
+    "math": "embedded.html#kinematics",
+    "modeling": "embedded.html#kinematics",
+    "motors": "embedded.html#motors",
+    "navigation": "embedded.html#navigation",
+    "perception": "embedded.html#perception",
+    "planning": "embedded.html#navigation",
+    "production": "embedded.html#production",
+    "research-capstone": "projects.html#research-capstone",
+    "robot-software": "embedded.html#foundation",
+    "robotics-core": "embedded.html#control",
+    "sensing": "embedded.html#sensors",
+    "sensors": "embedded.html#sensors",
+    "simulation-setup": "embedded.html#foundation",
+    "specializations": "specializations.html",
+    "specializations-title": "specializations.html",
+    "state-estimation": "embedded.html#localization",
+    "system-integration": "embedded.html#production",
+    "vla": "embedded.html#vla",
+  };
+  const [page, anchor] = (moved[location.hash.slice(1)] || "embedded.html").split("#");
+  location.replace(page + location.search + (anchor ? "#" + anchor : ""));
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=embedded.html"></noscript>
+<link rel="canonical" href="embedded.html">
+<title>Moved to the learning path</title>
 </head>
-<body id="top">
-<a class="skip" href="#main">Skip to main content</a>
-<header class="site-header">
-  <div class="wrap header-inner">
-    <a class="brand" href="./">
-      <span class="brand-mark" aria-hidden="true"><span class="robot-head"><span class="robot-eyes"></span></span></span>
-      <span>Robotics Field Guide</span>
-    </a>
-    <button class="menu-toggle" id="menu-toggle" type="button" aria-controls="page-nav" aria-expanded="false" hidden>Menu</button>
-    <nav id="page-nav" aria-label="Main navigation">
-      <a href="embedded.html" aria-current="true">Learning path</a>
-      <a href="projects.html">Projects</a>
-      <a href="sources.html">Library</a>
-    </nav>
-  </div>
-</header>
-<main class="wrap content-page" id="main" data-progress-key="robotics-roadmap-general-progress-v1">
-  <nav class="section-switcher" aria-label="Curriculum pages">
-    <a href="embedded.html">Learning path</a>
-    <a href="learn.html" aria-current="page">Stage labs</a>
-    <a href="specializations.html">Specializations</a>
-  </nav>
-  <header class="section-head" id="roadmap">
-    <div>
-      <h1 id="roadmap-title">Stage labs</h1>
-      <p>Use these ten labs alongside the <a href="embedded.html">learning path</a>. Each lab lists prerequisites, a build and acceptance criteria.</p>
-    </div>
-  </header>
-  <details class="mobile-chapters">
-    <summary>Jump to a chapter</summary>
-    <ul>
-      <li><a href="#starter">Four-week starter</a></li>
-      <li><a href="#fundamentals">01–03 · Foundations</a></li>
-      <li><a href="#robotics-core">04–05 · Mechanics and control</a></li>
-      <li><a href="#autonomy">06–09 · Sensing and autonomy</a></li>
-      <li><a href="#research-capstone">10 · Research capstone</a></li>
-    </ul>
-  </details>
-  <div class="workspace">
-    <aside class="side" aria-label="Learning progress">
-      <div class="side-panel">
-        <h2>Stage index</h2>
-        <nav class="side-nav" aria-label="Learning stages">
-        <a href="#engineering"><span>01</span> Programming &amp; tests</a>
-        <a href="#math"><span>02</span> Robot math</a>
-        <a href="#robot-software"><span>03</span> ROS 2 &amp; simulation</a>
-        <a href="#modeling"><span>04</span> Kinematics &amp; dynamics</a>
-        <a href="#feedback"><span>05</span> Feedback control</a>
-        <a href="#sensing"><span>06</span> Sensing &amp; perception</a>
-        <a href="#state-estimation"><span>07</span> Localization &amp; mapping</a>
-        <a href="#planning"><span>08</span> Planning &amp; decisions</a>
-        <a href="#system-integration"><span>09</span> Reliability &amp; safety</a>
-        <a href="#capstone"><span>10</span> Research capstone</a>
-        </nav>
-        <div class="progress-area" hidden>
-          <label for="progress">Your progress</label>
-          <progress id="progress" max="10" value="0">0 of 10</progress>
-          <div class="local-note" id="progress-label" role="status">0 of 10 stages complete</div>
-        </div>
-      </div>
-    </aside>
-    <div>
-      <p id="mobile-progress" role="status" hidden></p>
-    <section class="reference-box" id="starter" aria-labelledby="starter-title">
-      <h2 id="starter-title">Your first four weeks</h2>
-      <p>Start with Python and a few sample readings. You’ll use the simulator in week 3.</p>
-      <ol class="skills">
-        <li><strong>Week 1 · Measure distance.</strong> Write a Python function for a wheel that travels 0.20 m per revolution and reports 100 counts per wheel revolution. A change of 250 counts is 2.5 turns, so expect 0.50 m. Check zero and reverse motion too. <a href="#engineering">Programming lab</a></li>
-        <li><strong>Week 2 · Locate a sensor.</strong> Give the sensor a known offset on the robot. Transform one observation into the world frame and back, then plot what changes when you add noise. <a href="#math">Robot math lab</a></li>
-        <li><strong>Week 3 · Record a run.</strong> Launch a simulated base, drive it forward and replay the recorded wheel readings. <a href="#simulation-setup">Simulation setup</a> · <a href="#robot-software">ROS 2 lab</a></li>
-        <li><strong>Week 4 · Reproduce it.</strong> Replay the run from a clean workspace. Save the commands, versions, expected distance and one error you diagnosed.</li>
-      </ol>
-    </section>
-    <section class="section learning-phase" id="fundamentals" aria-labelledby="fundamentals-title">
-      <div class="section-head"><div><h2 id="fundamentals-title">01–03 · Foundations</h2><p>Build and test software, reason about coordinate frames, then put the pieces into a simulator.</p></div></div>
-      <details class="stage jetson" id="engineering" data-source-topics="systems" open>
-        <summary>
-          <span class="stage-number">01</span>
-          <span class="stage-heading">Programming &amp; reproducible experiments</span>
-          <span class="chevron" aria-hidden="true"></span>
-        </summary>
-        <div class="stage-body">
-          <p><strong>Prerequisites</strong> · Basic algebra. Start here if you have never shipped a small program.</p>
-          <h3>Study</h3>
-          <p>Start with Python functions, arithmetic and a test with a known answer. Once your distance calculation works, run it from the shell and save it in Git. When you revisit this lab with recorded data, add timestamps, pin dependencies and port the tested function to C++ for practice.</p>
-          <div class="lab">
-            <h3>Build</h3>
-            <p>Write a command-line tool that ingests wheel encoder readings and outputs distance with units. Add tests for malformed rows, zero motion and a known straight-line run.</p>
-            <h3>Show you’re ready</h3>
-            <p>A clean checkout reproduces the test output. Your README records the command, inputs, software versions and one diagnosed failure.</p>
-          </div>
-          <h3>Start with these resources</h3>
-          <ul class="reading">
-            <li data-kind="Course" data-purpose="Foundations" data-source-type="university"><a href="https://cs50.harvard.edu/python/weeks/0/">Functions and variables · Harvard CS50P</a><small>Harvard University · Free course</small></li>
-            <li data-kind="Course" data-purpose="Foundations"><a href="https://missing.csail.mit.edu/">The Missing Semester · MIT</a><small>MIT CSAIL · Course</small></li>
-          </ul>
-          <p class="stage-library"><a href="sources.html?topic=systems#library">Browse related sources</a></p>
-          <label class="complete-area" hidden><input type="checkbox" data-stage="engineering"> Mark this stage complete</label>
-        </div>
-      </details>
-      <details class="stage jetson" id="math" data-source-topics="geometry">
-        <summary>
-          <span class="stage-number">02</span>
-          <span class="stage-heading">Math for robotic motion and uncertainty</span>
-          <span class="chevron" aria-hidden="true"></span>
-        </summary>
-        <div class="stage-body">
-          <p><strong>Prerequisites</strong> · Programming &amp; reproducible experiments.</p>
-          <h3>Study</h3>
-          <p>Work through vectors, matrices, derivatives, probability, covariance and least squares. Compose and invert rigid transforms in 2D before moving to 3D rotations and Jacobians.</p>
-          <div class="lab">
-            <h3>Build</h3>
-            <p>From a robot pose and a sensor mount pose, transform synthetic range observations into a world frame. Inject measurement noise, fit a known landmark and compare uncertainty with ground truth.</p>
-            <h3>Show you’re ready</h3>
-            <p>Show transform round-trip tests, error distributions and a short explanation of what changes when the frame order is reversed.</p>
-          </div>
-          <h3>Start with these resources</h3>
-          <ul class="reading">
-            <li data-kind="Book" data-purpose="Foundations"><a href="https://www.roboticsbook.org/intro.html">Introduction to Robotics and Perception</a><small>Dellaert and Hutchinson · Book</small></li>
-            <li data-kind="Course" data-purpose="Foundations" data-source-type="university"><a href="https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/">Review linear algebra · MIT</a><small>MIT OpenCourseWare · Course</small></li>
-          </ul>
-          <p class="stage-library"><a href="sources.html?topic=geometry#library">Find calculus and probability refreshers</a></p>
-          <label class="complete-area" hidden><input type="checkbox" data-stage="math"> Mark this stage complete</label>
-        </div>
-      </details>
-    <div class="platform" id="simulation-setup">
-      <h2>Simulation setup</h2>
-      <p>For a fresh desktop install, use <strong>Ubuntu 26.04, ROS 2 Lyrical Luth and Gazebo Jetty</strong>. Lyrical is the latest stable ROS 2 LTS checked on 10 December 2026. Use the same distribution’s Nav2, MoveIt 2 and ros2_control packages when a lab uses them. Check the upstream support matrix when working on hardware or running an existing project.</p>
-      <div class="inline-links">
-        <a data-topics="ros" data-purpose="Build &amp; reproduce" href="https://docs.ros.org/en/lyrical/Get-Started/Installation/Ubuntu-Install-Debs.html">Install ROS 2 Lyrical</a>
-        <a data-topics="simulation" data-purpose="Technical reference" href="https://gazebosim.org/docs/jetty/ros_installation/">Install Gazebo with ROS</a>
-        <a data-topics="ros" data-purpose="Technical reference" href="https://github.com/ros2/ros2_documentation/blob/lyrical/source/Releases/lyrical/supported-platforms.rst">Lyrical support matrix</a>
-      </div>
-    </div>
-      <details class="stage jetson" id="robot-software" data-source-topics="ros">
-        <summary>
-          <span class="stage-number">03</span>
-          <span class="stage-heading">ROS 2, simulation &amp; robot interfaces</span>
-          <span class="chevron" aria-hidden="true"></span>
-        </summary>
-        <div class="stage-body">
-          <p><strong>Prerequisites</strong> · Programming, coordinate frames and unit tests.</p>
-          <h3>Study</h3>
-          <p>Learn ROS 2 nodes, topics, services, actions, launch, QoS, TF2, URDF and rosbag. Distinguish wall time from simulation time.</p>
-          <div class="lab">
-            <h3>Build</h3>
-            <p>Launch a simulated mobile robot in Gazebo. Publish a simple command, visualize the transform tree in RViz and record and replay the sensor stream.</p>
-            <h3>Show you’re ready</h3>
-            <p>Another learner can launch the world and replay your bag. Show the frame tree, expected message rate and one QoS or timestamp mismatch you reproduced and resolved.</p>
-          </div>
-          <h3>Start with these resources</h3>
-          <ul class="reading">
-            <li data-kind="Tutorial" data-purpose="Foundations"><a href="https://docs.ros.org/en/lyrical/Get-Started/Introducing-Turtlesim/Introducing-Turtlesim.html">ROS 2 Lyrical · First exercise with turtlesim</a><small>ROS 2 documentation · Tutorial</small></li>
-            <li data-kind="Tutorial" data-purpose="Build &amp; reproduce"><a href="https://gazebosim.org/docs/jetty/tutorials/">Gazebo Jetty simulation tutorials</a><small>Gazebo · Tutorial</small></li>
-            <li data-kind="Docs" data-purpose="Build &amp; reproduce"><a href="https://docs.ros.org/en/lyrical/Developer-Tools/Visualization/RViz/RViz-User-Guide/RViz-User-Guide.html">RViz user guide · ROS 2 Lyrical</a><small>ROS 2 project · Docs</small></li>
-          </ul>
-          <p class="stage-library"><a href="sources.html?topic=ros#library">Browse related sources</a></p>
-          <label class="complete-area" hidden><input type="checkbox" data-stage="robot-software"> Mark this stage complete</label>
-        </div>
-      </details>
-    </section>
-
-    <section class="section learning-phase" id="robotics-core" aria-labelledby="robotics-core-title">
-      <div class="section-head"><div><h2 id="robotics-core-title">04–05 · Mechanics and control</h2><p>Predict how a robot will move, then use feedback to track a target.</p></div></div>
-      <details class="stage nav" id="modeling" data-source-topics="control">
-        <summary>
-          <span class="stage-number">04</span>
-          <span class="stage-heading">Mechanisms, kinematics &amp; dynamics</span>
-          <span class="chevron" aria-hidden="true"></span>
-        </summary>
-        <div class="stage-body">
-          <p><strong>Prerequisites</strong> · Coordinate transforms and basic simulation.</p>
-          <h3>Study</h3>
-          <p>Model joints, transmissions, actuators, sensors, power and payload constraints. Derive forward and inverse kinematics, velocity Jacobians, singularities and a simple dynamics model.</p>
-          <div class="lab">
-            <h3>Build</h3>
-            <p>Model a two-link arm and a differential-drive base. Compare an analytic prediction with simulation and explain what changes when mass, geometry or friction changes.</p>
-            <h3>Show you’re ready</h3>
-            <p>Publish a model with units and parameter assumptions, a workspace plot, and at least one failure near a reach or motion limit.</p>
-          </div>
-          <h3>Start with these resources</h3>
-          <ul class="reading">
-            <li data-kind="Book" data-purpose="Foundations"><a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/">Modern Robotics · Northwestern</a><small>Northwestern University · Book</small></li>
-            <li data-kind="Course" data-purpose="Build &amp; reproduce" data-source-type="university"><a href="https://ocw.mit.edu/courses/2-007-design-and-manufacturing-i-spring-2009/">Design a mechanism · MIT 2.007</a><small>MIT OpenCourseWare · Course</small></li>
-          </ul>
-          <p class="stage-library"><a href="sources.html?topic=mechanical-design#library">Mechanical design and CAD</a> · <a href="sources.html?topic=control#library">Kinematics and dynamics</a></p>
-          <label class="complete-area" hidden><input type="checkbox" data-stage="modeling"> Mark this stage complete</label>
-        </div>
-      </details>
-      <p class="course-next" id="hardware-lab">Working with physical parts? <a href="projects.html#hardware-lab">Test your model with a motor and encoder</a> during stages 04 and 05.</p>
-      <details class="stage nav" id="feedback" data-source-topics="control">
-        <summary>
-          <span class="stage-number">05</span>
-          <span class="stage-heading">Feedback control &amp; trajectory tracking</span>
-          <span class="chevron" aria-hidden="true"></span>
-        </summary>
-        <div class="stage-body">
-          <p><strong>Prerequisites</strong> · Robot models and calculus.</p>
-          <h3>Study</h3>
-          <p>Learn discrete-time feedback, PID, feedforward, saturation and stability. Study state-space models, LQR and model predictive control after measuring a simple controller.</p>
-          <div class="lab">
-            <h3>Build</h3>
-            <p>Track the same reference on the same simulated joint or base with a baseline controller and one improvement. Repeat with load changes, noise and actuator limits.</p>
-            <h3>Show you’re ready</h3>
-            <p>Compare tracking error, overshoot, settling time and control effort using the same disturbances. Explain where your model or timing assumptions fail.</p>
-          </div>
-          <h3>Start with these resources</h3>
-          <ul class="reading">
-            <li data-kind="Course" data-purpose="Foundations"><a href="https://ocw.mit.edu/courses/16-30-feedback-control-systems-fall-2010/">Feedback Control Systems · MIT</a><small>MIT OpenCourseWare · Course</small></li>
-            <li data-kind="Book" data-purpose="Advanced methods"><a href="https://underactuated.mit.edu/">Underactuated Robotics · MIT</a><small>MIT · Book</small></li>
-            <li data-kind="Docs" data-purpose="Build &amp; reproduce"><a href="https://python-control.readthedocs.io/en/stable/">Python Control Systems Library</a><small>Python Control project · Docs</small></li>
-          </ul>
-          <p class="stage-library"><a href="sources.html?topic=control#library">Browse related sources</a></p>
-          <label class="complete-area" hidden><input type="checkbox" data-stage="feedback"> Mark this stage complete</label>
-        </div>
-      </details>
-      <details class="reference-box route-lab" id="choose-route">
-        <summary id="routes-title">Choose an arm or mobile robot project after stage 05</summary>
-        <div class="reference-grid">
-          <article class="reference-box">
-            <h4>Arm in a known workspace</h4>
-            <p>Use simulated joint positions, a fixed target and known obstacles. Go to <a href="#planning">08 · Motion planning</a> and test whether the arm reaches its target without a collision. When the target pose must be measured, return to <a href="#sensing">06 · Sensing</a> and <a href="#state-estimation">07 · Estimation</a> before integration.</p>
-          </article>
-          <article class="reference-box">
-            <h4>Mobile robot with uncertain position</h4>
-            <p>Follow <a href="#sensing">06 · Sensing</a>, then <a href="#state-estimation">07 · Estimation</a>. Compare wheel-only and fused trajectories on the same run. Use the estimated pose in <a href="#planning">08 · Motion planning</a> and measure how drift affects goal completion.</p>
-          </article>
-        </div>
-        <p>Both routes meet at <a href="#system-integration">09 · System integration</a>, where you test the whole robot’s response to faults.</p>
-      </details>
-    </section>
-    <section class="section learning-phase" id="autonomy" aria-labelledby="autonomy-title">
-      <div class="section-head"><div><h2 id="autonomy-title">06–09 · Sensing and autonomy</h2><p>Turn measurements into a state estimate, plan a motion and test the integrated system.</p></div></div>
-      <details class="stage nav" id="sensing" data-source-topics="camera">
-        <summary>
-          <span class="stage-number">06</span>
-          <span class="stage-heading">Sensors, calibration &amp; perception</span>
-          <span class="chevron" aria-hidden="true"></span>
-        </summary>
-        <div class="stage-body">
-          <p><strong>Prerequisites</strong> · Robot frames, simulation and data logging.</p>
-          <h3>Study</h3>
-          <p>Use a LiDAR scan to locate a surface, then study how radar estimates range and motion along the line of sight. For an inertial measurement unit (IMU), distinguish angular rate from specific force and observe how tilting a stationary sensor changes its accelerometer readings. Relate each measurement to its timestamp, units and sensor frame.</p>
-          <div class="lab">
-            <h3>Build</h3>
-            <p>Choose one exercise. Compare a building edge in radar and LiDAR scans from the same Oxford drive using nearby timestamps and the supplied frame transforms. Or estimate obstacle distance in a camera scene and vary lighting or occlusion.</p>
-            <h3>Show you’re ready</h3>
-            <p>Report calibration and task error on data you did not use for tuning. Include failure examples, per-scenario results and latency.</p>
-          </div>
-          <h3>LiDAR, radar and IMU readings</h3>
-          <ul class="reading">
-            <li data-kind="Engineering article" data-purpose="Foundations" data-company="Ouster"><a href="https://ouster.com/insights/what-is-lidar">How LiDAR measures range</a><small>Ouster · Engineering article</small></li>
-            <li data-kind="Course" data-purpose="Foundations" data-company="Texas Instruments"><a href="https://www.ti.com/en-us/design-development/educational-resources/video/series/mmwave-training-series">FMCW radar fundamentals</a><small>Texas Instruments · Course</small></li>
-            <li data-kind="Engineering article" data-purpose="Foundations" data-company="VectorNav"><a href="https://www.vectornav.com/resources/inertial-navigation-primer/theory-of-operation/theory-inertial">IMU fundamentals</a><small>VectorNav · Engineering article</small></li>
-            <li data-kind="Hardware guide" data-purpose="Technical reference" data-company="VectorNav" data-topics="estimation"><a href="https://www.vectornav.com/resources/inertial-navigation-primer/specifications--and--error-budgets/specs-imucal">IMU calibration and characterization</a><small>VectorNav · Hardware guide</small></li>
-            <li data-kind="Dataset" data-purpose="Build &amp; reproduce" data-github-pages data-topics="datasets navigation"><a href="https://oxford-robotics-institute.github.io/radar-robotcar-dataset/">Oxford Radar RobotCar dataset</a><small>Oxford Robotics Institute · Dataset</small></li>
-          </ul>
-          <h3>Camera and point-cloud methods</h3>
-          <ul class="reading">
-            <li data-kind="Course" data-purpose="Advanced methods"><a href="https://web.stanford.edu/class/cs231a/syllabus.html">Computer Vision CS231A · Stanford</a><small>Stanford University · Course</small></li>
-            <li data-kind="Tutorial" data-purpose="Build &amp; reproduce"><a href="https://pcl.readthedocs.io/projects/tutorials/en/latest/voxel_grid.html">Point Cloud Library · VoxelGrid tutorial</a><small>Point Cloud Library project · Tutorial</small></li>
-          </ul>
-          <p class="stage-library"><a href="sources.html?topic=range-inertial#library">Browse LiDAR, radar and IMU sources</a> · <a href="sources.html?topic=camera#library">Camera and vision sources</a></p>
-          <label class="complete-area" hidden><input type="checkbox" data-stage="sensing"> Mark this stage complete</label>
-        </div>
-      </details>
-      <details class="stage nav" id="state-estimation" data-source-topics="estimation">
-        <summary>
-          <span class="stage-number">07</span>
-          <span class="stage-heading">State estimation, localization &amp; mapping</span>
-          <span class="chevron" aria-hidden="true"></span>
-        </summary>
-        <div class="stage-body">
-          <p><strong>Prerequisites</strong> · Probability, coordinate frames and calibrated sensor observations.</p>
-          <h3>Study</h3>
-          <p>Distinguish dead reckoning, localization and mapping. Start with a Kalman filter, then study particle filters, observability, loop closure and factor graphs.</p>
-          <div class="lab">
-            <h3>Build</h3>
-            <p>Replay an odometry run. Compare an odometry-only estimate with a fused estimate, then use a loop closure to correct drift on a pose graph.</p>
-            <h3>Show you’re ready</h3>
-            <p>Plot both trajectories against a reference and report absolute or relative trajectory error. Explain failure under dropped measurements or a bad loop closure.</p>
-          </div>
-          <h3>Start with these resources</h3>
-          <ul class="reading">
-            <li data-kind="Tutorial" data-purpose="Advanced methods"><a href="https://gtsam.org/tutorials/intro.html">Factor Graphs and GTSAM</a><small>GTSAM · Tutorial</small></li>
-          </ul>
-          <p class="stage-library"><a href="sources.html?topic=estimation#library">Browse related sources</a></p>
-          <label class="complete-area" hidden><input type="checkbox" data-stage="state-estimation"> Mark this stage complete</label>
-        </div>
-      </details>
-      <details class="stage nav" id="planning" data-source-topics="motion">
-        <summary>
-          <span class="stage-number">08</span>
-          <span class="stage-heading">Motion planning &amp; decision making</span>
-          <span class="chevron" aria-hidden="true"></span>
-        </summary>
-        <div class="stage-body">
-          <p><strong>Prerequisites</strong> · Kinematics and feedback for an arm with known joint states and obstacles. For mobile navigation with uncertain position, complete state estimation first.</p>
-          <h3>Study</h3>
-          <p>Learn configuration space, collision checking, graph search, sampling and trajectory optimization. Distinguish task sequencing, geometric feasibility and control.</p>
-          <div class="lab">
-            <h3>Build</h3>
-            <p>Implement A* on a grid, then compare two motion planners for a robot arm or base with fixed start-goal pairs, identical collision checks and the same time budget.</p>
-            <h3>Show you’re ready</h3>
-            <p>Report success, planning time, clearance and path quality. Show one case where replanning or a changed task constraint is needed.</p>
-          </div>
-          <h3>Start with these resources</h3>
-          <ul class="reading">
-            <li data-kind="Book" data-purpose="Advanced methods"><a href="https://lavalle.pl/planning/">Planning Algorithms · Steven LaValle</a><small>Steven M. LaValle · Book</small></li>
-            <li data-kind="Tutorial" data-purpose="Measure &amp; benchmark"><a href="https://ompl.kavrakilab.org/benchmark.html">OMPL benchmarking</a><small>OMPL · Tutorial</small></li>
-          </ul>
-          <p class="stage-library"><a href="sources.html?topic=motion#library">Browse related sources</a></p>
-          <label class="complete-area" hidden><input type="checkbox" data-stage="planning"> Mark this stage complete</label>
-        </div>
-      </details>
-      <details class="stage nav" id="system-integration" data-source-topics="assurance">
-        <summary>
-          <span class="stage-number">09</span>
-          <span class="stage-heading">Autonomy, reliability &amp; safety verification</span>
-          <span class="chevron" aria-hidden="true"></span>
-        </summary>
-        <div class="stage-body">
-          <p><strong>Prerequisites</strong> · Robot software, feedback, sensing, estimation and planning.</p>
-          <h3>Study</h3>
-          <p>Connect a perception-to-action loop. Define interfaces, a fault state, operator override and safe stop behavior. Learn lifecycle handling, watchdogs, logging and regression tests.</p>
-          <div class="lab">
-            <h3>Build</h3>
-            <p>Integrate a simulated mobile robot or arm. Inject a stale sensor stream, an infeasible goal and a restart. Trace which component catches each fault and how the robot recovers.</p>
-            <h3>Show you’re ready</h3>
-            <p>Write acceptance criteria before running. Deliver a test matrix with task success, p95 end-to-end delay, stop or recovery time, and logs for any missed criterion.</p>
-          </div>
-          <h3>Start with these resources</h3>
-          <ul class="reading">
-            <li data-kind="Research collection" data-purpose="Measure &amp; benchmark"><a href="https://www.nist.gov/programs-projects/performance-assessment-framework-robotic-systems">Performance assessment for robotic systems · NIST</a><small>NIST · Research collection</small></li>
-            <li data-kind="Book" data-purpose="Foundations"><a href="https://psas.mit.edu/getting-started">System safety methods · MIT</a><small>MIT PSAS · Book</small></li>
-          </ul>
-          <p class="stage-library"><a href="sources.html?topic=assurance#library">Browse related sources</a></p>
-          <label class="complete-area" hidden><input type="checkbox" data-stage="system-integration"> Mark this stage complete</label>
-        </div>
-      </details>
-    </section>
-
-    <p class="course-next" id="specializations">Ready for a research question? <a href="specializations.html">Choose a specialization</a> before starting the capstone.</p>
-    <section class="section learning-phase" id="research-capstone" aria-labelledby="research-capstone-title">
-      <div class="section-head"><div><h2 id="research-capstone-title">10 · Research capstone</h2><p>Turn a working baseline into an experiment another engineer can repeat and critique.</p></div></div>
-      <details class="stage vla" id="capstone" data-source-topics="control">
-        <summary>
-          <span class="stage-number">10</span>
-          <span class="stage-heading">Research capstone &amp; reproducibility</span>
-          <span class="chevron" aria-hidden="true"></span>
-        </summary>
-        <div class="stage-body">
-          <p><strong>Prerequisites</strong> · A working integrated baseline and one chosen specialization.</p>
-          <h3>Study</h3>
-          <p>Form a testable question. Read the closest work, implement a baseline, vary one method, and define operating conditions, metrics and acceptance thresholds before collecting final results.</p>
-          <div class="lab">
-            <h3>Build</h3>
-            <p>Run repeated trials on conditions held out during tuning. Compare the baseline and your change, run an ablation, record failure cases and document the expected limits of simulation results.</p>
-            <h3>Show you’re ready</h3>
-            <p>Publish exact versions, commands, seeds, splits, logs and a small set of representative failures. Report uncertainty or variation across trials and state which conclusions your evidence supports.</p>
-          </div>
-          <h3>Start with these resources</h3>
-          <ul class="reading">
-            <li data-kind="Research collection" data-purpose="Research papers &amp; labs"><a href="https://roboticsproceedings.org/">Robotics: Science and Systems proceedings</a><small>RSS Foundation · Research collection</small></li>
-          </ul>
-          <p class="stage-library"><a href="sources.html?topic=control#library">Browse related sources</a></p>
-          <label class="complete-area" hidden><input type="checkbox" data-stage="capstone"> Mark this stage complete</label>
-        </div>
-      </details>
-    </section>
-
-    <p class="page-section-link"><a href="projects.html">See portfolio project examples</a></p>
-    </div>
-  </div>
-</main>
-<footer class="wrap footer"><span>Robotics Field Guide</span><a href="#top">Back to top</a></footer>
-</body>
+<body><p>The stage labs are now part of the <a href="embedded.html">robotics learning path</a>.</p></body>
 </html>

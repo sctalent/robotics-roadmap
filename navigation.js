@@ -31,30 +31,18 @@
     "foundation", "sensors", "electronics", "motors", "control", "kinematics", "perception", "localization", "navigation", "manipulation", "vla", "production", "camera",
   ];
   const legacyPages = {
-    "learn.html": ["roadmap", "roadmap-title"],
-    "embedded.html": embeddedStages,
+    "embedded.html": [...embeddedStages, "roadmap", "roadmap-title"],
     "sources.html": ["library", "library-title"],
     "branches.html": ["research", "research-title"],
     "robots.html": ["see-robots", "see-robots-title", "in-practice", "practice-title", "openpilot", "jetsonhacks", "gemini"],
     "projects.html": ["portfolio", "portfolio-title", "architecture", "architecture-title", "github-pages"],
   };
   const isHome = document.body.hasAttribute("data-home");
-  const isLearningPage = location.pathname.endsWith("/learn.html");
 
   function followLegacyLink() {
     const anchor = location.hash.slice(1);
-    const requestedTrack = new URLSearchParams(location.search).get("track");
-    const hasOldTrack = ["jetson", "navigation", "vla", "systems"].includes(requestedTrack);
-    if (isLearningPage && (embeddedStages.includes(anchor) || hasOldTrack)) {
-      location.replace("embedded.html" + location.search + location.hash);
-    } else if (isLearningPage && ["specializations", "specializations-title"].includes(anchor)) {
-      location.replace("specializations.html" + location.search + location.hash);
-    } else if (isLearningPage && ["hardware-lab", "hardware-title"].includes(anchor)) {
-      location.replace("projects.html" + location.search + location.hash);
-    } else if (location.pathname.endsWith("/sources.html") && ["research", "research-title"].includes(anchor)) {
+    if (location.pathname.endsWith("/sources.html") && ["research", "research-title"].includes(anchor)) {
       location.replace("branches.html" + location.search + location.hash);
-    } else if (isLearningPage && ["choose-route", "routes-title"].includes(anchor)) {
-      document.getElementById("choose-route").open = true;
     } else if (isHome) {
       const page = Object.keys(legacyPages).find(name => legacyPages[name].includes(anchor));
       if (page) location.replace(page + location.search + location.hash);

@@ -328,7 +328,7 @@
     });
   }
 
-  Promise.allSettled(["learn.html", "embedded.html"].map(getLearningPage)).then(results => {
+  Promise.allSettled(["embedded.html"].map(getLearningPage)).then(results => {
     results.forEach(result => {
       if (result.status === "fulfilled") indexLearningPage(result.value);
     });
