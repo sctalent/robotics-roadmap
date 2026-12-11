@@ -1,6 +1,6 @@
 # Robotics engineering lab kit
 
-Extract the complete archive. From the extracted folder run the numbered Python file shown in your lesson with Python 3.8 or later. Each numbered program runs independently using the Python standard library. Run it again with `--fault` to investigate a changed assumption. Scripts producing traces write a named CSV in the current folder. Save a copy before comparing runs. The input files stay in the data folder. Published reference results are in reference.txt.
+Extract the complete archive. From the extracted folder run the numbered Python file shown in your learning path stage with Python 3.8 or later. Each numbered program runs independently using the Python standard library. Run it again with `--fault` to investigate a changed assumption. Scripts producing traces write a named CSV in the current folder. Save a copy before comparing runs. The input files stay in the data folder. Published reference results are in reference.txt.
 
 The mobile-base experiments share the same topics, frame conventions and trace formats. Teaching models state their own wheel scale, load and slip assumptions. The two-link arm uses 0.30 m links for the workspace exercise. The single-joint experiments isolate gravity or inertia under their stated loads. See data/README.txt for recording sources, units and licenses.
 

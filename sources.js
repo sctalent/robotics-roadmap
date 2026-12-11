@@ -33,14 +33,18 @@
     ["gemini", {title: "Gemini Robotics", subject: "learning"}],
   ]);
   const embeddedStageTopics = {
-    foundation: ["systems"],
-    camera: ["camera", "linux"],
+    foundation: ["systems", "ros"],
+    sensors: ["camera", "range-inertial"],
+    electronics: ["electronics", "production"],
+    motors: ["hardware-engineering", "mechanical-design"],
+    control: ["control"],
+    kinematics: ["simulation", "motion"],
     perception: ["jetson", "camera"],
-    localization: ["navigation"],
-    navigation: ["navigation"],
+    localization: ["estimation", "navigation"],
+    navigation: ["navigation", "motion"],
     manipulation: ["arms"],
     vla: ["vla"],
-    production: ["deployment"],
+    production: ["deployment", "assurance"],
   };
 
   function words(value) {
@@ -312,7 +316,7 @@
         const url = new URL(key);
         let tags = embeddedStageTopics[stage.id] || words(stage.dataset.sourceTopics);
         if (stage.id === "foundation" && url.hostname === "docs.ros.org") tags = ["ros"];
-        if (stage.id === "production" && (url.hostname.endsWith(".espressif.com") || url.hostname === "arm-software.github.io")) tags = ["production"];
+        if (stage.id === "electronics" && (url.hostname.endsWith(".espressif.com") || url.hostname === "arm-software.github.io")) tags = ["production"];
         if (stage.id === "production" && url.hostname === "docs.ros.org") tags = ["ros", "production"];
         if (stage.id === "vla" && item.dataset.kind === "Dataset") tags = ["datasets", "vla"];
         addSource(item, [...(sources.has(key) ? [] : tags), ...words(item.dataset.topics)], [], stageName);

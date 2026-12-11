@@ -28,8 +28,7 @@
 
   // Keep the published anchors and track URLs from earlier versions working.
   const embeddedStages = [
-    "foundation", "camera", "perception", "localization",
-    "navigation", "manipulation", "vla", "production",
+    "foundation", "sensors", "electronics", "motors", "control", "kinematics", "perception", "localization", "navigation", "manipulation", "vla", "production", "camera",
   ];
   const legacyPages = {
     "learn.html": ["roadmap", "roadmap-title"],
@@ -63,5 +62,15 @@
   }
 
   window.addEventListener("hashchange", followLegacyLink);
+
+  // A link to a branch guide opens it.
+  function openGuide() {
+    if (location.hash.startsWith("#learn-")) {
+      const guide = document.getElementById(location.hash.slice(1));
+      if (guide) guide.open = true;
+    }
+  }
+  window.addEventListener("hashchange", openGuide);
+  openGuide();
   followLegacyLink();
 })();

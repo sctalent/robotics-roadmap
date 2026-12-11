@@ -17,8 +17,11 @@
     visibleCount.textContent = `${total} of ${stages.length} stages`;
   }
 
+  // Stage 02 grew from cameras to all sensors; keep old links working.
+  const aliases = {"#camera": "#sensors"};
+
   function revealStage(hash) {
-    const stage = stages.find(item => "#" + item.id === hash);
+    const stage = stages.find(item => "#" + item.id === (aliases[hash] || hash));
     if (!stage) return;
     if (stage.hidden) setTrack("all");
     stage.open = true;
@@ -39,9 +42,24 @@
     });
   });
   window.addEventListener("hashchange", () => revealStage(location.hash));
+
+  // A link to a section inside a stage opens the stage and scrolls to it.
+  function openSection(hash) {
+    const target = aliases[hash] ? document.querySelector(aliases[hash])
+      : hash.startsWith("#s-") && document.getElementById(hash.slice(1));
+    if (!target) return;
+    const stage = target.closest(".stage");
+    if (stage) revealStage("#" + stage.id);
+    requestAnimationFrame(() => target.scrollIntoView());
+  }
+  document.querySelectorAll('a[href^="#s-"]').forEach(link => {
+    link.addEventListener("click", () => openSection(link.hash));
+  });
+  window.addEventListener("hashchange", () => openSection(location.hash));
   const requestedTrack = new URLSearchParams(location.search).get("track");
   setTrack(filters.some(button => button.dataset.filter === requestedTrack) ? requestedTrack : "all");
   revealStage(location.hash);
+  openSection(location.hash);
   if (stages.some(stage => "#" + stage.id === location.hash)) {
     requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
   }
@@ -89,14 +107,18 @@
   updateProgress();
 
   let printState;
+  let closedForPrint = [];
   window.addEventListener("beforeprint", () => {
     printState = stages.map(stage => [stage.hidden, stage.open]);
+    closedForPrint = [...document.querySelectorAll(".check:not([open]), .more:not([open])")];
+    closedForPrint.forEach(item => { item.open = true; });
     stages.forEach(stage => {
       stage.hidden = false;
       stage.open = true;
     });
   });
   window.addEventListener("afterprint", () => {
+    closedForPrint.forEach(item => { item.open = false; });
     printState?.forEach(([hidden, open], i) => {
       stages[i].hidden = hidden;
       stages[i].open = open;
