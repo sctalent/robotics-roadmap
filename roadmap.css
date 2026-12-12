@@ -685,3 +685,42 @@ progress::-moz-progress-bar { background: var(--teal); }
 .kit p { margin: 0; font-weight: 720; }
 .reading.lectures { margin-bottom: 14px; }
 .reading .source-note { display: block; font-size: .8rem; color: var(--muted); }
+.mark-foundations { --mk: #0b5d4d; --mk-bg: #e3f4ed; }
+.mark-advanced { --mk: #55337f; --mk-bg: #f0e9f8; }
+.mark-build { --mk: #7a4616; --mk-bg: #fbefe2; }
+.mark-measure { --mk: #2c4a91; --mk-bg: #e7edfa; }
+.mark-reference { --mk: #3f5262; --mk-bg: #edf2f6; }
+.mark-research { --mk: #8a2751; --mk-bg: #fbe9f0; }
+.mark-news { --mk: #9a3a19; --mk-bg: #fdece4; }
+.mark-release { --mk: #0b6179; --mk-bg: #e2f3f8; }
+.mark-practice { --mk: #4a6410; --mk-bg: #eef4dc; }
+.mark-other { --mk: #3f5262; --mk-bg: #edf2f6; }
+
+.mk-icon { width: 1em; height: 1em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.library-list li.has-mark { grid-template-columns: 38px minmax(0, 1fr); align-items: start; gap: 12px; }
+.source-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; color: var(--mk); background: var(--mk-bg); font-size: 1.35rem; margin-top: 2px; }
+.library-list .source-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 7px; margin: 3px 0 2px; }
+.chip { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px 1px 6px; border-radius: 999px; font: 700 .72rem/1.5 var(--display); white-space: nowrap; }
+.chip .mk-icon { font-size: .95em; }
+.chip-purpose { color: var(--mk); background: var(--mk-bg); }
+.chip-kind { color: #3f5262; background: #fff; border: 1px solid var(--line); font-weight: 650; }
+.mark-legend-wrap { margin: 16px 0 10px; }
+.mark-legend-title { margin: 0 0 7px; color: var(--muted); font-size: .82rem; }
+.mark-legend { display: flex; flex-wrap: wrap; gap: 6px; }
+.mark-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px 3px 8px; border-radius: 999px; border: 1px solid transparent; color: var(--mk); background: var(--mk-bg); font: 700 .78rem/1.4 var(--display); }
+.mark-chip:hover { border-color: var(--mk); }
+.mark-chip[aria-pressed="true"] { color: #fff; background: var(--mk); }
+.mark-help { margin-top: 6px; font-size: .82rem; }
+.mark-help summary { color: var(--muted); font-weight: 650; display: inline-block; }
+.mark-help dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 5px 14px; margin: 8px 0 0; align-items: center; }
+.mark-help dt { display: inline-flex; align-items: center; gap: 5px; color: var(--mk); font-weight: 720; }
+.mark-help dd { margin: 0; color: var(--ink); }
+.resource-group h4 { display: flex; align-items: center; gap: 8px; }
+.resource-group h4.mark-foundations, .resource-group h4[class^="mark-"] { color: var(--mk); background: var(--mk-bg); }
+@media (max-width: 505px) {
+  .library-list li.has-mark { grid-template-columns: 32px minmax(0, 1fr); gap: 9px; }
+  .source-mark { width: 32px; height: 32px; font-size: 1.15rem; border-radius: 9px; }
+  .mark-help dl { grid-template-columns: 1fr; gap: 1px; }
+  .mark-help dd { margin: 0 0 6px 22px; }
+}
+@media print { .mark-legend-wrap { display: none; } }

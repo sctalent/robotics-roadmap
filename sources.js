@@ -47,6 +47,45 @@
     production: ["deployment", "assurance"],
   };
 
+  // Each source shows what it is for (coloured mark) and what kind of thing it is (small icon).
+  const MARKS = new Map([
+    ["Foundations", {key: "foundations", icon: "mk-sprout", meaning: "Start here. Explains the idea from first principles."}],
+    ["Advanced methods", {key: "advanced", icon: "mk-stairs", meaning: "Go deeper once the basics work."}],
+    ["Build & reproduce", {key: "build", icon: "mk-blocks", meaning: "Follow along to build or reproduce something."}],
+    ["Measure & benchmark", {key: "measure", icon: "mk-ruler", meaning: "Data, metrics and tools to test your result."}],
+    ["Research papers & labs", {key: "research", icon: "mk-flask", meaning: "Papers and lab pages for original work."}],
+    ["News & announcements", {key: "news", icon: "mk-megaphone", meaning: "Follow changes and announcements."}],
+    ["Release notes", {key: "release", icon: "mk-tag", meaning: "See what changed in a version."}],
+    ["Recent applications", {key: "practice", icon: "mk-pin", meaning: "Real deployments, dated and with evidence."}],
+    ["Technical reference", {key: "reference", icon: "mk-lookup", meaning: "Look up exact specifications, interfaces and standards."}],
+  ]);
+  const OTHER_MARK = {key: "other", icon: "mk-lookup", meaning: ""};
+  const KIND_ICONS = {
+    "Docs": "mk-doc", "Tutorial": "mk-steps", "Course": "mk-cap", "Book": "mk-book", "Repository": "mk-branch",
+    "Dataset": "mk-db", "Engineering article": "mk-pencil", "Engineering hub": "mk-grid",
+    "Research collection": "mk-stack", "Research paper": "mk-paper", "News feed": "mk-rss", "Hardware guide": "mk-chip",
+  };
+  const SVG_NS = "http://www.w3.org/2000/svg";
+
+  function markIcon(id) {
+    const svg = document.createElementNS(SVG_NS, "svg");
+    const use = document.createElementNS(SVG_NS, "use");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    svg.setAttribute("focusable", "false");
+    svg.classList.add("mk-icon");
+    use.setAttribute("href", "#" + id);
+    svg.append(use);
+    return svg;
+  }
+
+  function markChip(className, iconId, label) {
+    const chip = document.createElement("span");
+    chip.className = className;
+    chip.append(markIcon(iconId), label);
+    return chip;
+  }
+
   function words(value) {
     return value ? value.split(/\s+/) : [];
   }
@@ -120,10 +159,19 @@
     const meta = document.createElement("small");
     const link = source.link.cloneNode(true);
     link.textContent = link.textContent.replace(/ ↗$/, "");
+    const mark = MARKS.get(source.purpose) || OTHER_MARK;
+    const tile = document.createElement("span");
+    tile.className = "source-mark";
+    tile.setAttribute("aria-hidden", "true");
+    if (mark.meaning) tile.title = `${source.purpose}: ${mark.meaning}`;
+    tile.append(markIcon(mark.icon));
+    item.className = `has-mark mark-${mark.key}`;
     const firstTopic = [...source.topics].find(key => !subject || topicSubjects.get(key) === subject);
     const topicName = topics.get(firstTopic)?.name;
-    meta.textContent = !topic && !caseStudy && topicName ? `${source.publisher} · ${topicName}` : source.publisher;
-    meta.textContent += ` · ${source.kind} · ${source.purpose}`;
+    const where = document.createElement("span");
+    where.textContent = !topic && !caseStudy && topicName ? `${source.publisher} · ${topicName}` : source.publisher;
+    meta.className = "source-meta";
+    meta.append(markChip("chip chip-purpose", mark.icon, source.purpose), markChip("chip chip-kind", KIND_ICONS[source.kind] || "mk-doc", source.kind), where);
     main.append(link, meta);
     if (source.note) {
       const note = document.createElement("span");
@@ -131,7 +179,7 @@
       note.textContent = source.note;
       main.append(note);
     }
-    item.append(main);
+    item.append(tile, main);
     return item;
   }
 
@@ -163,14 +211,43 @@
       const section = document.createElement("section");
       const title = document.createElement("h4");
       section.className = "resource-group";
-      title.textContent = value;
+      const groupMark = MARKS.get(value) || OTHER_MARK;
+      title.className = `mark-${groupMark.key}`;
+      title.append(markIcon(groupMark.icon), value);
       section.append(title, resultList(sectionItems));
       sections.push(section);
     }
     list.replaceChildren(...sections);
   }
 
+  const legend = document.querySelector("#mark-legend");
+  const legendHelp = document.querySelector("#mark-help-list");
+  purposes.forEach(value => {
+    const mark = MARKS.get(value) || OTHER_MARK;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = `mark-chip mark-${mark.key}`;
+    button.dataset.purpose = value;
+    button.title = mark.meaning;
+    button.setAttribute("aria-pressed", "false");
+    button.append(markIcon(mark.icon), value);
+    button.addEventListener("click", () => {
+      purpose.value = purpose.value === value ? "" : value;
+      purpose.dispatchEvent(new Event("change"));
+    });
+    legend.append(button);
+    const term = document.createElement("dt");
+    const meaning = document.createElement("dd");
+    term.className = `mark-${mark.key}`;
+    term.append(markIcon(mark.icon), value);
+    meaning.textContent = mark.meaning;
+    legendHelp.append(term, meaning);
+  });
+
   function updateLibrary() {
+    legend.querySelectorAll("button").forEach(button => {
+      button.setAttribute("aria-pressed", String(button.dataset.purpose === purpose.value));
+    });
     const publisher = publisherSelect.value;
     const terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
     clearSourceFilters.disabled = !Boolean(topic || search.value || kind.value || purpose.value || publisherSelect.value || githubPages.checked);
