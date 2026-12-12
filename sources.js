@@ -46,6 +46,7 @@
     vla: ["vla"],
     production: ["deployment", "assurance"],
     architecture: ["systems", "fleets"],
+    tools: ["systems", "simulation"],
   };
 
   // Each source shows what it is for (coloured mark) and what kind of thing it is (small icon).

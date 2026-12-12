@@ -28,7 +28,7 @@
 
   // Keep the published anchors and track URLs from earlier versions working.
   const embeddedStages = [
-    "foundation", "sensors", "electronics", "motors", "control", "kinematics", "perception", "localization", "navigation", "manipulation", "vla", "production", "architecture", "camera",
+    "foundation", "sensors", "electronics", "motors", "control", "kinematics", "perception", "localization", "navigation", "manipulation", "vla", "production", "architecture", "tools", "camera",
   ];
   const legacyPages = {
     "embedded.html": [...embeddedStages, "roadmap", "roadmap-title"],
