@@ -45,6 +45,7 @@
     manipulation: ["arms"],
     vla: ["vla"],
     production: ["deployment", "assurance"],
+    architecture: ["systems", "fleets"],
   };
 
   // Each source shows what it is for (coloured mark) and what kind of thing it is (small icon).

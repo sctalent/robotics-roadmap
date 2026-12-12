@@ -123,3 +123,9 @@ mean paired error reduction: 0.0779 m; sample SD: 0.0105 m
 
 $ python3 17_capstone.py --fault
 mean paired error reduction: -0.1167 m; sample SD: 0.0105 m
+
+$ python3 18_fleet.py
+duplicate-work seconds: 0; uncovered seconds: 1
+
+$ python3 18_fleet.py --fault
+duplicate-work seconds: 2; uncovered seconds: 0
