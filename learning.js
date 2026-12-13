@@ -17,7 +17,7 @@
     visibleCount.textContent = `${total} of ${stages.length} stages`;
   }
 
-  // Stage 02 grew from cameras to all sensors; keep old links working.
+  // The sensors stage grew from cameras to all sensors; keep old links working.
   const aliases = {"#camera": "#sensors"};
 
   function revealStage(hash) {
