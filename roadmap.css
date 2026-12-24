@@ -734,3 +734,5 @@ progress::-moz-progress-bar { background: var(--teal); }
 .primer-body .math-used { margin: 14px 0 0; }
 .primer-body .math-used b { font-weight: 700; color: var(--ink); }
 .primer-body .math-used + .primer-links { margin-top: 6px; }
+/* From a stage to the branch guides that go one level further. */
+.go-deeper { margin: 14px 0 0; padding: 9px 12px; font-size: .86rem; background: var(--route-wash, #e6f5ef); border-radius: 8px; }
