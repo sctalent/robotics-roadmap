@@ -730,3 +730,7 @@ progress::-moz-progress-bar { background: var(--teal); }
 .math-used { font-size: .82rem; color: var(--muted); margin: 0 0 10px; }
 .lesson-body .math-used b { font-weight: 700; color: var(--ink); }
 .lesson-body .doit + .math-used, .lesson-body .check + .math-used { margin: 12px 0 0; }
+.primer-body .doit h4 { margin: 0 0 6px; color: var(--route, var(--teal)); }
+.primer-body .math-used { margin: 14px 0 0; }
+.primer-body .math-used b { font-weight: 700; color: var(--ink); }
+.primer-body .math-used + .primer-links { margin-top: 6px; }
