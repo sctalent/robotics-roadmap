@@ -1,7 +1,10 @@
 (() => {
-  const stages = [...document.querySelectorAll(".stage")];
+  // The math primer is a reference block, not a stage: it is never filtered or counted.
+  const stages = [...document.querySelectorAll(".stage:not(.prelude)")];
+  const preludes = [...document.querySelectorAll(".stage.prelude")];
   const filters = [...document.querySelectorAll("[data-filter]")];
-  const sideLinks = [...document.querySelectorAll(".side-nav a")];
+  const sideLinks = [...document.querySelectorAll(".side-nav a:not(.prelude-link)")];
+  const allSideLinks = [...document.querySelectorAll(".side-nav a")];
   const visibleCount = document.querySelector("#visible-count");
 
   function setTrack(track) {
@@ -21,11 +24,11 @@
   const aliases = {"#camera": "#sensors"};
 
   function revealStage(hash) {
-    const stage = stages.find(item => "#" + item.id === (aliases[hash] || hash));
+    const stage = [...preludes, ...stages].find(item => "#" + item.id === (aliases[hash] || hash));
     if (!stage) return;
     if (stage.hidden) setTrack("all");
     stage.open = true;
-    sideLinks.forEach(link => {
+    allSideLinks.forEach(link => {
       if (link.hash === hash) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
     });
@@ -60,7 +63,7 @@
   setTrack(filters.some(button => button.dataset.filter === requestedTrack) ? requestedTrack : "all");
   revealStage(location.hash);
   openSection(location.hash);
-  if (stages.some(stage => "#" + stage.id === location.hash)) {
+  if ([...preludes, ...stages].some(stage => "#" + stage.id === location.hash)) {
     requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
   }
 
@@ -110,7 +113,7 @@
   let closedForPrint = [];
   window.addEventListener("beforeprint", () => {
     printState = stages.map(stage => [stage.hidden, stage.open]);
-    closedForPrint = [...document.querySelectorAll(".check:not([open]), .more:not([open])")];
+    closedForPrint = [...document.querySelectorAll(".check:not([open]), .more:not([open]), .stage.prelude:not([open])")];
     closedForPrint.forEach(item => { item.open = true; });
     stages.forEach(stage => {
       stage.hidden = false;

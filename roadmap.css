@@ -724,3 +724,9 @@ progress::-moz-progress-bar { background: var(--teal); }
   .mark-help dd { margin: 0 0 6px 22px; }
 }
 @media print { .mark-legend-wrap { display: none; } }
+/* Math primer: a reference block before Stage 01, and the pointers that lead to it. */
+.stage.prelude { --route: #5b7285; --route-wash: #edf2f6; border-left-style: dashed; }
+.side-nav a.prelude-link { border-bottom: 1px dashed var(--line); border-radius: 6px 6px 0 0; margin-bottom: 3px; }
+.math-used { font-size: .82rem; color: var(--muted); margin: 0 0 10px; }
+.lesson-body .math-used b { font-weight: 700; color: var(--ink); }
+.lesson-body .doit + .math-used, .lesson-body .check + .math-used { margin: 12px 0 0; }
