@@ -129,3 +129,9 @@ duplicate-work seconds: 0; uncovered seconds: 1
 
 $ python3 18_fleet.py --fault
 duplicate-work seconds: 2; uncovered seconds: 0
+
+$ python3 measure.py success 16 20
+16 of 20: 80%, true rate probably between 58% and 92%
+
+$ python3 measure.py success 14 20
+14 of 20: 70%, true rate probably between 48% and 85%

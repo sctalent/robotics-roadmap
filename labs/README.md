@@ -4,6 +4,17 @@ Extract the complete archive. From the extracted folder run the numbered Python 
 
 The mobile-base experiments share the same topics, frame conventions and trace formats. Teaching models state their own wheel scale, load and slip assumptions. The two-link arm uses 0.30 m links for the workspace exercise. The single-joint experiments isolate gravity or inertia under their stated loads. See data/README.txt for recording sources, units and licenses.
 
+## Tools for your own measurements
+
+The practice guides on the learning path use these files.
+
+- `measure.py` turns a CSV file into numbers: offset and spread, message rate and age, step response, trajectory error, success rate with its interval. Standard library only. Run `python3 measure.py demo` to write example files, and `python3 measure.py` to see all commands.
+- `log_topic.py` writes chosen fields of any ROS 2 topic to a CSV file for `measure.py`. Needs a sourced ROS 2 Lyrical terminal.
+- `log_path.py` logs the robot's position from odometry next to the corrected one from the map, so that `measure.py path` can report the drift.
+- `replay_tf.py` lets you use a bag again that was recorded during SLAM: it leaves out the old `map -> odom` correction and can make the odometry wrong on purpose (`--scale 1.03`).
+- `nav_trials.py` drives the same Nav2 course several times and records result, time, recoveries and closest distance. Needs a running Nav2 and `ros-lyrical-nav2-simple-commander`. Use it in simulation first. On a real robot keep a person next to the stop button.
+- `base.urdf` is a small two-wheeled robot with a LiDAR for RViz and `check_urdf`.
+
 ## Run the ROS 2 and Gazebo integration
 
 Use ROS 2 Lyrical, Gazebo Jetty and ros_gz_bridge in a sourced ROS environment. Use the same ROS domain in three terminals, isolated from other robots. Run commands from the extracted kit. This exercise commands only the included simulated world.
